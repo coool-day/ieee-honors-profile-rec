@@ -1,0 +1,343 @@
+"""Run only against an in-memory demo, or an explicitly generated disposable cluster."""
+
+import json
+import os
+import socket
+import sys
+import tempfile
+import threading
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+import uvicorn
+
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP))
+os.environ["IEEE_FORCE_DEMO"] = "1"
+
+
+@contextmanager
+def server():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        url = f"http://127.0.0.1:{port}"
+        service = uvicorn.Server(
+            uvicorn.Config(
+                "backend.main:app", log_level="error", host="127.0.0.1", port=port
+            )
+        )
+        thread = threading.Thread(
+            target=service.run, kwargs={"sockets": [sock]}, daemon=True
+        )
+        thread.start()
+        try:
+            for _ in range(200):
+                if service.started:
+                    break
+                if not thread.is_alive():
+                    raise RuntimeError("Startup failed")
+                time.sleep(0.05)
+            assert service.started
+            yield url
+        finally:
+            service.should_exit = True
+            thread.join(10)
+            sock.close()
+            assert not thread.is_alive()
+            with socket.socket() as probe:
+                probe.settimeout(0.4)
+                assert probe.connect_ex(("127.0.0.1", port)) != 0
+            print(f"STOP {port} listening=False")
+
+
+def call(url, path, body=None, method=None, expected=200):
+    data = json.dumps(body).encode() if body is not None else None
+    req = Request(
+        url + "/api/" + path, data, {"Content-Type": "application/json"}, method=method
+    )
+    try:
+        with urlopen(req, timeout=30) as r:
+            assert r.status == expected
+            return json.load(r)
+    except HTTPError as e:
+        assert e.code == expected, (path, e.code, e.read())
+        return None
+
+
+def smoke(url, mode="demo"):
+    def api(*args, **kw):
+        return call(url, *args, **kw)
+
+    with urlopen(url + "/") as r:
+        assert (
+            r.status == 200
+            and "text/html" in r.headers["Content-Type"]
+            and b'id="root"' in r.read()
+        )
+    status = api("system/status")
+    assert status["mode"] == mode
+    counts = status["counts"]
+    for table, size in {
+        "student": 6,
+        "mentor": 4,
+        "academic_admin": 1,
+        "academic_term": 2,
+        "course": 6,
+        "competition": 4,
+        "research_project": 5,
+        "tag_definition": 16,
+        "tag_audit_request": 2,
+        "rec_weight_config": 3,
+        "privacy_scope": 6,
+    }.items():
+        assert counts[table] == size
+    m = api("schema/model")
+    sizes = [
+        len(a)
+        for a in [
+            m["tables"],
+            m["cdm"]["entities"],
+            m["cdm"]["associations"],
+            m["materialized_views"],
+            m["views"],
+            m["indexes"],
+            m["trigger_groups"],
+            m["routines"],
+            m["foreign_keys"],
+        ]
+    ]
+    assert sizes == [26, 19, 7, 1, 3, 6, 3, 4, 47]
+    print(mode, "GET / 200 HTML | schema", sizes)
+    assert len(api("student/list")) == 6 and len(api("mentor/list")) == 4
+    base = "student/1/"
+    p = api(base + "profile")
+    assert (
+        p["wide"]["full_name"] == "陆明远"
+        and float(p["wide"]["cumulative_gpa"]) == 4.19
+    )
+    assert [t["term_code"] for t in p["snapshots"]] == ["2025-SPRING", "2025-FALL"]
+    assert all(
+        len(s["dimensions"]) == 4 and all(d["grade_rank"] >= 1 for d in s["dimensions"])
+        for s in p["snapshots"]
+    )
+    assert len(p["tag_tree"]) == 16 and max(t["depth"] for t in p["tag_tree"]) == 3
+    assert list(map(float, p["radar"].values())) == [94.14, 88, 88, 86]
+    print("radar", p["radar"], "snapshots=2")
+    assert api("admin/overview")["pending"] == 2
+
+    def submit(tag):
+        a = api(
+            base + "tag-audit",
+            {"tag_id": tag, "claimed_score": 95, "evidence_desc": "课程实验"},
+        )
+        assert a["audit_status"] == "PENDING"
+        return "admin/audits/" + str(a["audit_id"]) + "/review"
+
+    audit = submit(1)
+    assert api(
+        audit,
+        {"audit_status": "APPROVED", "approved_score": 97, "review_comment": "通过"},
+    )["reviewed_at"]
+    api(audit, {"audit_status": "REJECTED"}, expected=409)
+    assert api(submit(2), {"audit_status": "REJECTED"})["audit_status"] == "REJECTED"
+    assert any(
+        t["tag_id"] == 1 and t["is_verified"] is True
+        for t in api(base + "profile")["tags"]
+    )
+    assert api("admin/profile-wide/refresh", {})["count"] == 6
+    assert float(api(base + "profile")["wide"]["skill_dim_score"]) == 91
+    print("PENDING -> APPROVED verified=True | REJECTED | repeat=409 | refresh=6")
+
+    def score():
+        r = api(base + "recommendations/generate", {})
+        assert len(r) == 12
+        return {i["rec_id"]: i for i in r if i["target_type"] == "COMPETITION"}
+
+    before = score()
+    a, b = list(before)[:2]
+    assert float(before[a]["total_score"]) == 88.64
+    for rec, action in [(a, "DISMISS"), (b, "FAVORITE")]:
+        api(f"recommendations/{rec}/feedback", {"action_type": action})
+    after = score()
+    assert [after[k]["rec_rank"] for k in (a, b)] == [2, 1]
+    assert [float(after[k]["score_breakdown"]["feedback_adj_raw"]) for k in (a, b)] == [
+        -15,
+        8,
+    ]
+    print(
+        "DISMISS/FAVORITE ranks 1,2 -> 2,1 | scores",
+        *[after[k]["total_score"] for k in (a, b)],
+    )
+    assert len(api("admin/rec-performance")) == 3
+    assert len(api("mentor/1/students")) == 6
+
+    def visit(mid=1):
+        return api(f"mentor/{mid}/student/1/profile")
+
+    assert (
+        visit()["visible_gpa"] == "4.19"
+        and "*" in visit()["visible_email"]
+        and "*" not in visit(2)["visible_email"]
+    )
+
+    def privacy(kind, level, mid=None):
+        api(
+            base + "privacy",
+            {
+                "scope_code": "COURSE_GRADES",
+                "grantee_type": kind,
+                "visibility_level": level,
+                "grantee_mentor_id": mid,
+            },
+            "PUT",
+        )
+
+    n = len(api("admin/access-logs"))
+    privacy("ALL_MENTORS", "HIDDEN")
+    assert visit()["visible_gpa"] == "[已隐藏]"
+    assert len(api("admin/access-logs")) == n + 1
+    privacy("ALL_MENTORS", "FULL")
+    privacy("ADMIN_ONLY", "FULL")
+    privacy("SPECIFIC_MENTOR", "MASKED", 2)
+    assert visit()["visible_gpa"] == "[已隐藏]" and "脱敏" in visit(2)["visible_gpa"]
+    print("COURSE_GRADES=HIDDEN visible_gpa=[已隐藏] log +1 | priority PASS")
+    assert api("admin/snapshots/create", {"term_id": 2})["count"] == 6
+    w = api("admin/weights")[0]
+    w.update(w_tag_match=0.1, recalculate=True)
+    diff = api("admin/weights/" + str(w["config_id"]), w, "PUT")
+    assert (
+        diff["after"]["count"] == 24 and diff["before"]["mean"] != diff["after"]["mean"]
+    )
+    print("snapshots=6 | weight recompute=24 PASS")
+
+
+def browser_test(url):
+    from playwright.sync_api import sync_playwright
+
+    errors = []
+    with tempfile.TemporaryDirectory(dir=APP) as tmp:
+        os.environ["TEMP"] = os.environ["TMP"] = tmp
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel="msedge", headless=True)
+            try:
+                p = browser.new_page(viewport={"width": 1440, "height": 990})
+                p.set_default_timeout(6000)
+                p.on("pageerror", lambda e: errors.append(str(e)))
+                p.on(
+                    "response",
+                    lambda r: (
+                        errors.append((r.status, r.url)) if r.status >= 400 else None
+                    ),
+                )
+                p.goto(url)
+
+                def shot(name):
+                    p.wait_for_timeout(1050)
+                    assert p.evaluate("document.body.scrollWidth<=innerWidth"), name
+                    if "--shots" in sys.argv:
+                        p.screenshot(path=str(APP / (name + ".png")))
+
+                def click(s):
+                    p.get_by_text(s, exact=True).first.click()
+
+                p.locator("article").first.wait_for()
+                shot("desktop")
+                click("年级排名")
+                click("科研课题")
+                click("收藏")
+                click("重算推荐")
+                p.wait_for_timeout(400)
+                click("标签申报")
+                p.locator("textarea").fill("浏览器测试")
+                click("提交申报")
+                p.wait_for_timeout(300)
+                click("隐私授权")
+                p.locator(".policy").first.wait_for()
+                click("导师端")
+                p.locator(".policy").first.wait_for()
+                shot("mentor")
+                click("管理端")
+                click("审批")
+                click("确认审批")
+                p.locator(".dialog").wait_for(state="hidden")
+                click("刷新画像宽表")
+                shot("admin")
+                click("建模工作台")
+                p.locator("[data-node]").first.wait_for()
+                shot("model")
+                click("PDM 物理模型")
+                p.locator('[data-node="mv_student_profile_wide"]').wait_for()
+                p.locator(".finder input").fill("cumulative_gpa")
+                p.locator(".finder button").first.click()
+                p.locator(".dict").wait_for()
+                click("LDM 逻辑模型")
+                p.wait_for_timeout(400)
+                assert p.locator("[data-node]").count() == 26
+                card = p.locator('[data-node="student"]')
+                before = card.bounding_box()
+                x, y = before["x"] + 20, before["y"] + 20
+                p.mouse.move(x, y)
+                p.mouse.down()
+                p.mouse.move(x + 35, y + 15, steps=6)
+                p.mouse.up()
+                assert abs(card.bounding_box()["x"] - before["x"] - 35) < 2
+                click("重置布局")
+                p.wait_for_timeout(350)
+                with p.expect_download() as download:
+                    click("导出高清 PNG")
+                assert download.value.suggested_filename.endswith(".png")
+                p.locator(".db").click()
+                p.locator('input[name="password"]').wait_for()
+                p.keyboard.press("Escape")
+                click("学生端")
+                p.set_viewport_size({"width": 390, "height": 844})
+                p.locator("article").first.wait_for()
+                shot("mobile")
+                assert not errors, errors
+                print(
+                    "Edge desktop + mobile | student / mentor / admin / CDM LDM PDM PASS"
+                )
+            finally:
+                browser.close()
+
+
+def check_sync():
+    from backend.main import runtime
+
+    with runtime.session() as db:
+
+        def totals():
+            return db.one(
+                "SELECT cumulative_gpa,total_credits FROM student WHERE student_id=1"
+            )
+
+        default = totals()
+        db.run(
+            "UPDATE student_course_record SET grade_point=0,is_passed=false WHERE record_id=1"
+        )
+        assert (
+            totals()["total_credits"] == 10.5
+            and totals()["cumulative_gpa"] < default["cumulative_gpa"]
+        )
+        db.run(
+            "UPDATE student_course_record SET grade_point=4.30,is_passed=true WHERE record_id=1"
+        )
+        assert totals() == default
+        db.run("""INSERT INTO student_course_record(student_id,course_id,term_id,numeric_score,grade_point)
+            VALUES(1,6,2,88,3.70)""")
+        assert totals()["total_credits"] == 17.5
+        db.run("DELETE FROM student_course_record WHERE student_id=1 AND course_id=6")
+        assert totals() == default
+    print("SQLite GPA/credits INSERT UPDATE DELETE PASS")
+
+
+if __name__ == "__main__":
+    with server() as url:
+        check_sync()
+        smoke(url)
+        if "--browser" in sys.argv:
+            browser_test(url)

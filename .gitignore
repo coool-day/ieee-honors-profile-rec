@@ -1,0 +1,17 @@
+*.docx
+*.pdf
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+app/frontend/dist/
+app/frontend/.vite/
+**/__pycache__/
+*.pyc
+pg-test-*/
+.DS_Store
+Thumbs.db
+app/*.png
+playwright-report/
+test-results/

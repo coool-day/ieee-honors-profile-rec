@@ -1,0 +1,547 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3072" height="1848" viewBox="0 0 3072 1848">
+        <title>概念数据模型  /  CDM</title><style>text{font-family:"Microsoft YaHei",SimHei,"Segoe UI",sans-serif}
+        .code{font-family:Consolas,"Microsoft YaHei",monospace}</style>
+<rect x="0" y="0" width="3072" height="1848" rx="0" fill="#f8fafd" stroke="none" fill-opacity="1"/>
+<rect x="0" y="0" width="3072" height="136" rx="0" fill="#122846" stroke="none" fill-opacity="1"/>
+<text x="48" y="39" class="" text-anchor="start" font-size="16" font-weight="700" fill="#82d7f9">IEEE   /   HONORS PROGRAM     +     DATABASE DESIGN                                         FIG. 01</text>
+<text x="46" y="99" class="" text-anchor="start" font-size="38" font-weight="700" fill="white">概念数据模型  /  CDM</text>
+<text x="3024" y="91" class="" text-anchor="end" font-size="21" font-weight="500" fill="#e3ebfa">19 个核心实体     +     7 个带属性联系     /     E-R</text>
+<rect x="50" y="174" width="18" height="18" rx="4" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="80" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#2258bf">01   用户与学期</text>
+<rect x="29" y="245" width="1502" height="614" rx="20" fill="#2258bf" stroke="#2258bf55" fill-opacity="0.055"/>
+<rect x="285" y="174" width="18" height="18" rx="4" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="315" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#008678">02   四维学术事实</text>
+<rect x="1541" y="245" width="1502" height="614" rx="20" fill="#008678" stroke="#00867855" fill-opacity="0.055"/>
+<rect x="520" y="174" width="18" height="18" rx="4" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="550" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#7846b8">03   标签与审核</text>
+<rect x="1037" y="869" width="2006" height="662" rx="20" fill="#7846b8" stroke="#7846b855" fill-opacity="0.055"/>
+<rect x="755" y="174" width="18" height="18" rx="4" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="785" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#087ca8">04   画像快照</text>
+<rect x="29" y="869" width="998" height="662" rx="20" fill="#087ca8" stroke="#087ca855" fill-opacity="0.055"/>
+<rect x="990" y="174" width="18" height="18" rx="4" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="1020" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#be6109">05   推荐与反馈</text>
+<rect x="1541" y="1541" width="1502" height="278" rx="20" fill="#be6109" stroke="#be610955" fill-opacity="0.055"/>
+<rect x="1225" y="174" width="18" height="18" rx="4" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="1255" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#ba4168">06   隐私与审计</text>
+<rect x="29" y="1541" width="1502" height="278" rx="20" fill="#ba4168" stroke="#ba416855" fill-opacity="0.055"/>
+<text x="3022" y="191" class="" text-anchor="end" font-size="19" font-weight="500" fill="#516780">矩形  实体      ◇  带属性联系      端点  最小,最大      虚线  推荐目标三选一</text>
+<g data-source="tag_definition" data-target="tag_definition" data-column="parent_tag_id"><title>tag_definition.parent_tag_id → tag_definition.tag_id</title>
+<polyline points="1956,996 2004,996 2004,1068 1956,1068" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1956,996 2004,996 2004,1068 1956,1068" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1962" y="985" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1979" y="1001" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="1962" y="1057" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1979" y="1073" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,1</text>
+</g>
+<g data-source="student_course_record" data-target="course" data-column="course_id"><title>student_course_record.course_id → course.course_id</title>
+<polyline points="2796,600 2796,492 2808,492 2808,456" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2796,600 2796,492 2808,492 2808,456" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2791" y="462" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2808" y="478" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="competition_tag" data-target="competition" data-column="competition_id"><title>competition_tag.competition_id → competition.competition_id</title>
+<polyline points="2292,936 2292,804 2304,804 2304,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2292,936 2292,804 2304,804 2304,768" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2287" y="774" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="2304" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="academic_admin" data-target="sys_user" data-column="user_id"><title>academic_admin.user_id → sys_user.user_id</title>
+<polyline points="444,384 612,384" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="444,384 612,384" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="450" y="373" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="467" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">0,1</text>
+<rect x="572" y="373" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="589" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">1,1</text>
+</g>
+<g data-source="mentor" data-target="sys_user" data-column="user_id"><title>mentor.user_id → sys_user.user_id</title>
+<polyline points="1116,384 948,384" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1116,384 948,384" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1076" y="373" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="1093" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">0,1</text>
+<rect x="954" y="373" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="971" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">1,1</text>
+</g>
+<g data-source="research_project" data-target="mentor" data-column="mentor_id"><title>research_project.mentor_id → mentor.mentor_id</title>
+<polyline points="1620,384 1452,384" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1620,384 1452,384" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1580" y="373" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1597" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="1458" y="373" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1475" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">1,1</text>
+</g>
+<g data-source="student_research_output" data-target="research_project" data-column="project_id"><title>student_research_output.project_id → research_project.project_id</title>
+<polyline points="2124,384 1956,384" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2124,384 1956,384" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2084" y="373" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2101" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="1962" y="373" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1979" y="389" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,1</text>
+</g>
+<g data-source="rec_result" data-target="rec_weight_config" data-column="config_id"><title>rec_result.config_id → rec_weight_config.config_id</title>
+<polyline points="2460,1680 2628,1680" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2460,1680 2628,1680" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2466" y="1669" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2483" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="2588" y="1669" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2605" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">1,1</text>
+</g>
+<g data-source="rec_feedback_log" data-target="rec_result" data-column="rec_id"><title>rec_feedback_log.rec_id → rec_result.rec_id</title>
+<polyline points="1956,1680 2124,1680" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1956,1680 2124,1680" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1962" y="1669" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="1979" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="2084" y="1669" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2101" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">1,1</text>
+</g>
+<g data-source="student_privacy_grant" data-target="privacy_scope" data-column="scope_id"><title>student_privacy_grant.scope_id → privacy_scope.scope_id</title>
+<polyline points="948,1680 1116,1680" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="948,1680 1116,1680" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="954" y="1669" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="971" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,n</text>
+<rect x="1076" y="1669" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="1093" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">1,1</text>
+</g>
+<g data-source="student_competition_award" data-target="competition" data-column="competition_id"><title>student_competition_award.competition_id → competition.competition_id</title>
+<polyline points="1956,696 2124,696" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1956,696 2124,696" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2084" y="685" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2101" y="701" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="student_tag" data-target="tag_definition" data-column="tag_id"><title>student_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="1452,1032 1620,1032" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1452,1032 1620,1032" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1580" y="1021" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1597" y="1037" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="competition_tag" data-target="tag_definition" data-column="tag_id"><title>competition_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="2124,1032 2076,1032 2076,924 1908,924 1908,960" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2124,1032 2076,1032 2076,924 1908,924 1908,960" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1891" y="932" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1908" y="948" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="profile_snapshot_dim" data-target="profile_snapshot" data-column="snapshot_id"><title>profile_snapshot_dim.snapshot_id → profile_snapshot.snapshot_id</title>
+<polyline points="612,1032 444,1032" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="612,1032 444,1032" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="450" y="1021" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="467" y="1037" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">1,n</text>
+</g>
+<g data-source="student" data-target="sys_user" data-column="user_id"><title>student.user_id → sys_user.user_id</title>
+<polyline points="648,624 648,456" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="648,624 648,456" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="631" y="596" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="648" y="612" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">0,1</text>
+<rect x="631" y="462" width="34" height="22" rx="6" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<text x="648" y="478" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#2258bf">1,1</text>
+</g>
+<g data-source="tag_definition" data-target="tag_category" data-column="category_id"><title>tag_definition.category_id → tag_category.category_id</title>
+<polyline points="1908,1104 1908,1296" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,1104 1908,1296" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1891" y="1110" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1908" y="1126" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="1891" y="1268" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1908" y="1284" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">1,1</text>
+</g>
+<g data-source="tag_audit_request" data-target="tag_definition" data-column="tag_id"><title>tag_audit_request.tag_id → tag_definition.tag_id</title>
+<polyline points="1656,1296 1656,1104" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1656,1296 1656,1104" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1639" y="1268" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1656" y="1284" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="1639" y="1110" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1656" y="1126" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">1,1</text>
+</g>
+<g data-source="profile_snapshot" data-target="student" data-column="student_id"><title>profile_snapshot.student_id → student.student_id</title>
+<polyline points="396,960 396,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="396,960 396,768" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="379" y="932" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="396" y="948" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">0,n</text>
+<rect x="379" y="774" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="396" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">1,1</text>
+</g>
+<g data-source="student_competition_award" data-target="academic_term" data-column="term_id"><title>student_competition_award.term_id → academic_term.term_id</title>
+<polyline points="1620,696 1200,696" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1620,696 1200,696" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1206" y="685" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1223" y="701" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="rec_result" data-target="competition" data-column="target_competition_id"><title>rec_result.target_competition_id → competition.competition_id</title>
+<polyline points="2304,1608 2304,1164 2520,1164 2520,732 2460,732" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2304,1608 2304,1164 2520,1164 2520,732 2460,732" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<rect x="2287" y="1580" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2304" y="1596" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="2466" y="721" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2483" y="737" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,1</text>
+</g>
+<g data-source="student_research_output" data-target="mentor" data-column="verified_by"><title>student_research_output.verified_by → mentor.mentor_id</title>
+<polyline points="2160,312 2160,276 1404,276 1404,312" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2160,312 2160,276 1404,276 1404,312" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2143" y="284" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2160" y="300" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="1387" y="284" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1404" y="300" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,1</text>
+</g>
+<g data-source="project_tag" data-target="tag_definition" data-column="tag_id"><title>project_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="2628,1032 2580,1032 2580,1176 1872,1176 1872,1104" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2628,1032 2580,1032 2580,1176 1872,1176 1872,1104" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1855" y="1110" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1872" y="1126" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="student_tag" data-target="student" data-column="student_id"><title>student_tag.student_id → student.student_id</title>
+<polyline points="1116,1032 1068,1032 1068,804 648,804 648,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1116,1032 1068,1032 1068,804 648,804 648,768" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="631" y="774" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="648" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="mentor_tag" data-target="tag_definition" data-column="tag_id"><title>mentor_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="2376,1368 2328,1368 2328,1188 1836,1188 1836,1104" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2376,1368 2328,1368 2328,1188 1836,1188 1836,1104" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1819" y="1110" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1836" y="1126" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="profile_snapshot" data-target="academic_term" data-column="term_id"><title>profile_snapshot.term_id → academic_term.term_id</title>
+<polyline points="444,996 492,996 492,828 816,828 816,732 864,732" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="444,996 492,996 492,828 816,828 816,732 864,732" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="450" y="985" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="467" y="1001" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">0,n</text>
+<rect x="824" y="721" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="841" y="737" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">1,1</text>
+</g>
+<g data-source="student_privacy_grant" data-target="student" data-column="student_id"><title>student_privacy_grant.student_id → student.student_id</title>
+<polyline points="612,1644 540,1644 540,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="612,1644 540,1644 540,768" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="572" y="1633" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="589" y="1649" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,n</text>
+<rect x="523" y="774" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="540" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">1,1</text>
+</g>
+<g data-source="profile_access_log" data-target="student" data-column="student_id"><title>profile_access_log.student_id → student.student_id</title>
+<polyline points="108,1644 60,1644 60,732 360,732" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="108,1644 60,1644 60,732 360,732" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="68" y="1633" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="85" y="1649" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,n</text>
+<rect x="320" y="721" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="337" y="737" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">1,1</text>
+</g>
+<g data-source="student_competition_award" data-target="student" data-column="student_id"><title>student_competition_award.student_id → student.student_id</title>
+<polyline points="1788,600 1788,564 744,564 744,660 696,660" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1788,600 1788,564 744,564 744,660 696,660" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="702" y="649" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="719" y="665" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="student_research_output" data-target="academic_term" data-column="term_id"><title>student_research_output.term_id → academic_term.term_id</title>
+<polyline points="2160,456 2160,492 1248,492 1248,660 1200,660" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2160,456 2160,492 1248,492 1248,660 1200,660" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2143" y="462" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2160" y="478" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="1206" y="649" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1223" y="665" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">1,1</text>
+</g>
+<g data-source="profile_snapshot_dim" data-target="tag_category" data-column="category_id"><title>profile_snapshot_dim.category_id → tag_category.category_id</title>
+<polyline points="948,1032 996,1032 996,1236 1824,1236 1824,1332 1872,1332" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="948,1032 996,1032 996,1236 1824,1236 1824,1332 1872,1332" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1832" y="1321" width="34" height="22" rx="6" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<text x="1849" y="1337" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#087ca8">0,n</text>
+</g>
+<g data-source="project_tag" data-target="research_project" data-column="project_id"><title>project_tag.project_id → research_project.project_id</title>
+<polyline points="2796,936 2796,900 2532,900 2532,516 2004,516 2004,420 1956,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2796,936 2796,900 2532,900 2532,516 2004,516 2004,420 1956,420" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1962" y="409" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1979" y="425" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="tag_audit_request" data-target="student" data-column="student_id"><title>tag_audit_request.student_id → student.student_id</title>
+<polyline points="1368,1332 1020,1332 1020,840 612,840 612,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1368,1332 1020,1332 1020,840 612,840 612,768" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1328" y="1321" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1345" y="1337" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="595" y="774" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="612" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">1,1</text>
+</g>
+<g data-source="tag_audit_request" data-target="sys_user" data-column="reviewer_user_id"><title>tag_audit_request.reviewer_user_id → sys_user.user_id</title>
+<polyline points="1404,1296 1404,1260 1032,1260 1032,816 792,816 792,456" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1404,1296 1404,1260 1032,1260 1032,816 792,816 792,456" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1387" y="1268" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1404" y="1284" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="775" y="462" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="792" y="478" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,1</text>
+</g>
+<g data-source="student_course_record" data-target="academic_term" data-column="term_id"><title>student_course_record.term_id → academic_term.term_id</title>
+<polyline points="2628,696 2580,696 2580,840 1248,840 1248,732 1200,732" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2628,696 2580,696 2580,840 1248,840 1248,732 1200,732" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1206" y="721" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1223" y="737" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="student_competition_award" data-target="academic_admin" data-column="verified_by"><title>student_competition_award.verified_by → academic_admin.admin_id</title>
+<polyline points="1788,792 1788,828 1272,828 1272,516 492,516 492,420 444,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1788,792 1788,828 1272,828 1272,516 492,516 492,420 444,420" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1771" y="798" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="1788" y="814" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="450" y="409" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="467" y="425" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,1</text>
+</g>
+<g data-source="rec_result" data-target="research_project" data-column="target_project_id"><title>rec_result.target_project_id → research_project.project_id</title>
+<polyline points="2268,1608 2268,1164 2028,1164 2028,348 1956,348" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2268,1608 2268,1164 2028,1164 2028,348 1956,348" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<rect x="2251" y="1580" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2268" y="1596" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="1962" y="337" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="1979" y="353" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,1</text>
+</g>
+<g data-source="student_privacy_grant" data-target="mentor" data-column="grantee_mentor_id"><title>student_privacy_grant.grantee_mentor_id → mentor.mentor_id</title>
+<polyline points="948,1644 1044,1644 1044,816 1284,816 1284,504 1224,504 1224,456" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="948,1644 1044,1644 1044,816 1284,816 1284,504 1224,504 1224,456" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="954" y="1633" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="971" y="1649" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,n</text>
+<rect x="1207" y="462" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="1224" y="478" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,1</text>
+</g>
+<g data-source="profile_access_log" data-target="sys_user" data-column="viewer_user_id"><title>profile_access_log.viewer_user_id → sys_user.user_id</title>
+<polyline points="108,1680 36,1680 36,492 564,492 564,420 612,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="108,1680 36,1680 36,492 564,492 564,420 612,420" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="68" y="1669" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="85" y="1685" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">0,n</text>
+<rect x="572" y="409" width="34" height="22" rx="6" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<text x="589" y="425" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#ba4168">1,1</text>
+</g>
+<g data-source="student_research_output" data-target="student" data-column="student_id"><title>student_research_output.student_id → student.student_id</title>
+<polyline points="2196,312 2196,252 540,252 540,624" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2196,312 2196,252 540,252 540,624" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2179" y="284" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="2196" y="300" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+<rect x="523" y="596" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="540" y="612" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">1,1</text>
+</g>
+<g data-source="tag_definition" data-target="academic_admin" data-column="created_by"><title>tag_definition.created_by → academic_admin.admin_id</title>
+<polyline points="1620,996 1524,996 1524,240 492,240 492,348 444,348" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1620,996 1524,996 1524,240 492,240 492,348 444,348" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1580" y="985" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1597" y="1001" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+<rect x="450" y="337" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="467" y="353" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,1</text>
+</g>
+<g data-source="mentor_tag" data-target="mentor" data-column="mentor_id"><title>mentor_tag.mentor_id → mentor.mentor_id</title>
+<polyline points="2544,1272 2544,528 1500,528 1500,420 1452,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2544,1272 2544,528 1500,528 1500,420 1452,420" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1458" y="409" width="34" height="22" rx="6" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<text x="1475" y="425" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#7846b8">0,n</text>
+</g>
+<g data-source="rec_result" data-target="academic_term" data-column="term_id"><title>rec_result.term_id → academic_term.term_id</title>
+<polyline points="2160,1608 2160,1572 1752,1572 1752,1164 1524,1164 1524,1008 1500,1008 1500,852 1152,852 1152,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2160,1608 2160,1572 1752,1572 1752,1164 1524,1164 1524,1008 1500,1008 1500,852 1152,852 1152,768" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2143" y="1580" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2160" y="1596" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="1135" y="774" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="1152" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">1,1</text>
+</g>
+<g data-source="rec_feedback_log" data-target="student" data-column="student_id"><title>rec_feedback_log.student_id → student.student_id</title>
+<polyline points="1656,1752 1656,1788 516,1788 516,804 504,804 504,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1656,1752 1656,1788 516,1788 516,804 504,804 504,768" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="1639" y="1758" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="1656" y="1774" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="487" y="774" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="504" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">1,1</text>
+</g>
+<g data-source="student_course_record" data-target="student" data-column="student_id"><title>student_course_record.student_id → student.student_id</title>
+<polyline points="2796,792 2796,828 2556,828 2556,540 612,540 612,624" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2796,792 2796,828 2556,828 2556,540 612,540 612,624" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="595" y="596" width="34" height="22" rx="6" fill="white" stroke="#008678" fill-opacity="1"/>
+<text x="612" y="612" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#008678">0,n</text>
+</g>
+<g data-source="rec_result" data-target="mentor" data-column="target_mentor_id"><title>rec_result.target_mentor_id → mentor.mentor_id</title>
+<polyline points="2412,1608 2412,1572 3024,1572 3024,240 1536,240 1536,348 1452,348" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2412,1608 2412,1572 3024,1572 3024,240 1536,240 1536,348 1452,348" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<rect x="2395" y="1580" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2412" y="1596" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="1458" y="337" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="1475" y="353" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,1</text>
+</g>
+<g data-source="rec_result" data-target="student" data-column="student_id"><title>rec_result.student_id → student.student_id</title>
+<polyline points="2124,1716 2076,1716 2076,1812 528,1812 528,840 576,840 576,768" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2124,1716 2076,1716 2076,1812 528,1812 528,840 576,840 576,768" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2084" y="1705" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2101" y="1721" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="559" y="774" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="576" y="790" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">1,1</text>
+</g>
+<g data-source="rec_weight_config" data-target="academic_admin" data-column="updated_by"><title>rec_weight_config.updated_by → academic_admin.admin_id</title>
+<polyline points="2628,1716 2580,1716 2580,1824 24,1824 24,420 108,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2628,1716 2580,1716 2580,1824 24,1824 24,420 108,420" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<rect x="2588" y="1705" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="2605" y="1721" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,n</text>
+<rect x="68" y="409" width="34" height="22" rx="6" fill="white" stroke="#be6109" fill-opacity="1"/>
+<text x="85" y="425" class="" text-anchor="middle" font-size="14" font-weight="700" fill="#be6109">0,1</text>
+</g>
+<g data-node="sys_user" data-domain="0" data-box="612 312 336 144">
+<rect x="612" y="312" width="336" height="144" rx="12" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="628" y="330" width="6" height="108" rx="3" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="650" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#2258bf">系统用户</text>
+<text x="650" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">sys_user</text>
+<text x="650" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  user_id</text>
+</g>
+<g data-node="academic_term" data-domain="0" data-box="864 624 336 144">
+<rect x="864" y="624" width="336" height="144" rx="12" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="880" y="642" width="6" height="108" rx="3" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="902" y="667" class="" text-anchor="start" font-size="23" font-weight="700" fill="#2258bf">学期</text>
+<text x="902" y="701" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">academic_term</text>
+<text x="902" y="736" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  term_id</text>
+</g>
+<g data-node="academic_admin" data-domain="0" data-box="108 312 336 144">
+<rect x="108" y="312" width="336" height="144" rx="12" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="124" y="330" width="6" height="108" rx="3" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="146" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#2258bf">学业管理员</text>
+<text x="146" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">academic_admin</text>
+<text x="146" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  admin_id</text>
+</g>
+<g data-node="student" data-domain="0" data-box="360 624 336 144">
+<rect x="360" y="624" width="336" height="144" rx="12" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="376" y="642" width="6" height="108" rx="3" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="398" y="667" class="" text-anchor="start" font-size="23" font-weight="700" fill="#2258bf">荣誉班学生</text>
+<text x="398" y="701" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">student</text>
+<text x="398" y="736" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  student_id</text>
+</g>
+<g data-node="mentor" data-domain="0" data-box="1116 312 336 144">
+<rect x="1116" y="312" width="336" height="144" rx="12" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="1132" y="330" width="6" height="108" rx="3" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="1154" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#2258bf">教师导师</text>
+<text x="1154" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">mentor</text>
+<text x="1154" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  mentor_id</text>
+</g>
+<g data-node="course" data-domain="1" data-box="2628 312 336 144">
+<rect x="2628" y="312" width="336" height="144" rx="12" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="2644" y="330" width="6" height="108" rx="3" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="2666" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#008678">课程</text>
+<text x="2666" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">course</text>
+<text x="2666" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  course_id</text>
+</g>
+<g data-node="student_course_record" data-domain="1" data-box="2628 600 336 192">
+<polygon points="2796,600 2964,696 2796,792 2628,696" fill="white" stroke="#008678" stroke-width="2"/>
+<text x="2796" y="687" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#008678">选课成绩记录</text>
+<text x="2796" y="711" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">student_course_record</text>
+<text x="2796" y="735" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">numeric_score</text>
+</g>
+<g data-node="competition" data-domain="1" data-box="2124 624 336 144">
+<rect x="2124" y="624" width="336" height="144" rx="12" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="2140" y="642" width="6" height="108" rx="3" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="2162" y="667" class="" text-anchor="start" font-size="23" font-weight="700" fill="#008678">学科竞赛</text>
+<text x="2162" y="701" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">competition</text>
+<text x="2162" y="736" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  competition_id</text>
+</g>
+<g data-node="student_competition_award" data-domain="1" data-box="1620 600 336 192">
+<polygon points="1788,600 1956,696 1788,792 1620,696" fill="white" stroke="#008678" stroke-width="2"/>
+<text x="1788" y="687" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#008678">竞赛获奖记录</text>
+<text x="1788" y="711" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">student_competition_award</text>
+<text x="1788" y="735" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">award_tier</text>
+</g>
+<g data-node="research_project" data-domain="1" data-box="1620 312 336 144">
+<rect x="1620" y="312" width="336" height="144" rx="12" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="1636" y="330" width="6" height="108" rx="3" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="1658" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#008678">科研课题</text>
+<text x="1658" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">research_project</text>
+<text x="1658" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  project_id</text>
+</g>
+<g data-node="student_research_output" data-domain="1" data-box="2124 312 336 144">
+<rect x="2124" y="312" width="336" height="144" rx="12" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="2140" y="330" width="6" height="108" rx="3" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="2162" y="355" class="" text-anchor="start" font-size="23" font-weight="700" fill="#008678">学生科研成果</text>
+<text x="2162" y="389" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">student_research_output</text>
+<text x="2162" y="424" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  output_id</text>
+</g>
+<g data-node="tag_category" data-domain="2" data-box="1872 1296 336 144">
+<rect x="1872" y="1296" width="336" height="144" rx="12" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1888" y="1314" width="6" height="108" rx="3" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1910" y="1339" class="" text-anchor="start" font-size="23" font-weight="700" fill="#7846b8">标签维度分类</text>
+<text x="1910" y="1373" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">tag_category</text>
+<text x="1910" y="1408" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  category_id</text>
+</g>
+<g data-node="tag_definition" data-domain="2" data-box="1620 960 336 144">
+<rect x="1620" y="960" width="336" height="144" rx="12" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1636" y="978" width="6" height="108" rx="3" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1658" y="1003" class="" text-anchor="start" font-size="23" font-weight="700" fill="#7846b8">标签定义</text>
+<text x="1658" y="1037" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">tag_definition</text>
+<text x="1658" y="1072" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  tag_id</text>
+</g>
+<g data-node="student_tag" data-domain="2" data-box="1116 936 336 192">
+<polygon points="1284,936 1452,1032 1284,1128 1116,1032" fill="white" stroke="#7846b8" stroke-width="2"/>
+<text x="1284" y="1023" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#7846b8">学生持有标签</text>
+<text x="1284" y="1047" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">student_tag</text>
+<text x="1284" y="1071" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">source_type</text>
+</g>
+<g data-node="tag_audit_request" data-domain="2" data-box="1368 1296 336 144">
+<rect x="1368" y="1296" width="336" height="144" rx="12" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1384" y="1314" width="6" height="108" rx="3" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1406" y="1339" class="" text-anchor="start" font-size="23" font-weight="700" fill="#7846b8">标签申报审核单</text>
+<text x="1406" y="1373" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">tag_audit_request</text>
+<text x="1406" y="1408" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  audit_id</text>
+</g>
+<g data-node="mentor_tag" data-domain="2" data-box="2376 1272 336 192">
+<polygon points="2544,1272 2712,1368 2544,1464 2376,1368" fill="white" stroke="#7846b8" stroke-width="2"/>
+<text x="2544" y="1359" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#7846b8">导师研究标签</text>
+<text x="2544" y="1383" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">mentor_tag</text>
+<text x="2544" y="1407" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">tag_weight</text>
+</g>
+<g data-node="project_tag" data-domain="2" data-box="2628 936 336 192">
+<polygon points="2796,936 2964,1032 2796,1128 2628,1032" fill="white" stroke="#7846b8" stroke-width="2"/>
+<text x="2796" y="1023" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#7846b8">课题技能标签</text>
+<text x="2796" y="1047" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">project_tag</text>
+<text x="2796" y="1071" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">tag_weight</text>
+</g>
+<g data-node="competition_tag" data-domain="2" data-box="2124 936 336 192">
+<polygon points="2292,936 2460,1032 2292,1128 2124,1032" fill="white" stroke="#7846b8" stroke-width="2"/>
+<text x="2292" y="1023" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#7846b8">竞赛能力标签</text>
+<text x="2292" y="1047" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">competition_tag</text>
+<text x="2292" y="1071" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">tag_weight</text>
+</g>
+<g data-node="profile_snapshot" data-domain="3" data-box="108 960 336 144">
+<rect x="108" y="960" width="336" height="144" rx="12" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<rect x="124" y="978" width="6" height="108" rx="3" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="146" y="1003" class="" text-anchor="start" font-size="23" font-weight="700" fill="#087ca8">画像学期快照</text>
+<text x="146" y="1037" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">profile_snapshot</text>
+<text x="146" y="1072" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  snapshot_id</text>
+</g>
+<g data-node="profile_snapshot_dim" data-domain="3" data-box="612 936 336 192">
+<polygon points="780,936 948,1032 780,1128 612,1032" fill="white" stroke="#087ca8" stroke-width="2"/>
+<text x="780" y="1023" class="" text-anchor="middle" font-size="21" font-weight="700" fill="#087ca8">快照维度明细</text>
+<text x="780" y="1047" class="code" text-anchor="middle" font-size="15" font-weight="600" fill="#122846">profile_snapshot_dim</text>
+<text x="780" y="1071" class="code" text-anchor="middle" font-size="14" font-weight="500" fill="#516780">dim_score</text>
+</g>
+<g data-node="rec_weight_config" data-domain="4" data-box="2628 1608 336 144">
+<rect x="2628" y="1608" width="336" height="144" rx="12" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="2644" y="1626" width="6" height="108" rx="3" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="2666" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#be6109">推荐权重配置</text>
+<text x="2666" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">rec_weight_config</text>
+<text x="2666" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  config_id</text>
+</g>
+<g data-node="rec_result" data-domain="4" data-box="2124 1608 336 144">
+<rect x="2124" y="1608" width="336" height="144" rx="12" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="2140" y="1626" width="6" height="108" rx="3" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="2162" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#be6109">推荐结果</text>
+<text x="2162" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">rec_result</text>
+<text x="2162" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  rec_id</text>
+</g>
+<g data-node="rec_feedback_log" data-domain="4" data-box="1620 1608 336 144">
+<rect x="1620" y="1608" width="336" height="144" rx="12" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="1636" y="1626" width="6" height="108" rx="3" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="1658" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#be6109">推荐反馈日志</text>
+<text x="1658" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">rec_feedback_log</text>
+<text x="1658" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  feedback_id</text>
+</g>
+<g data-node="privacy_scope" data-domain="5" data-box="1116 1608 336 144">
+<rect x="1116" y="1608" width="336" height="144" rx="12" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="1132" y="1626" width="6" height="108" rx="3" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="1154" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#ba4168">隐私权限域</text>
+<text x="1154" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">privacy_scope</text>
+<text x="1154" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  scope_id</text>
+</g>
+<g data-node="student_privacy_grant" data-domain="5" data-box="612 1608 336 144">
+<rect x="612" y="1608" width="336" height="144" rx="12" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="628" y="1626" width="6" height="108" rx="3" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="650" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#ba4168">学生隐私授权</text>
+<text x="650" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">student_privacy_grant</text>
+<text x="650" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  grant_id</text>
+</g>
+<g data-node="profile_access_log" data-domain="5" data-box="108 1608 336 144">
+<rect x="108" y="1608" width="336" height="144" rx="12" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="124" y="1626" width="6" height="108" rx="3" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="146" y="1651" class="" text-anchor="start" font-size="23" font-weight="700" fill="#ba4168">画像访问日志</text>
+<text x="146" y="1685" class="code" text-anchor="start" font-size="18" font-weight="600" fill="#122846">profile_access_log</text>
+<text x="146" y="1720" class="code" text-anchor="start" font-size="17" font-weight="500" fill="#516780">#  access_log_id</text>
+</g>
+</svg>

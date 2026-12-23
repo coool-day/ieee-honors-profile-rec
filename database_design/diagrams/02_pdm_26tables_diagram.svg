@@ -1,0 +1,1291 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3648" height="2880" viewBox="0 0 3648 2880">
+        <title>物理数据模型  /  PDM</title><style>text{font-family:"Microsoft YaHei",SimHei,"Segoe UI",sans-serif}
+        .code{font-family:Consolas,"Microsoft YaHei",monospace}</style>
+<rect x="0" y="0" width="3648" height="2880" rx="0" fill="#f8fafd" stroke="none" fill-opacity="1"/>
+<rect x="0" y="0" width="3648" height="136" rx="0" fill="#122846" stroke="none" fill-opacity="1"/>
+<text x="48" y="39" class="" text-anchor="start" font-size="16" font-weight="700" fill="#82d7f9">IEEE   /   HONORS PROGRAM     +     DATABASE DESIGN                                         FIG. 02</text>
+<text x="46" y="99" class="" text-anchor="start" font-size="38" font-weight="700" fill="white">物理数据模型  /  PDM</text>
+<text x="3600" y="91" class="" text-anchor="end" font-size="21" font-weight="500" fill="#e3ebfa">PostgreSQL 18     /     26 张 3NF 表     +     1 个物化视图     /     47 条外键</text>
+<rect x="50" y="174" width="18" height="18" rx="4" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="80" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#2258bf">01   用户与学期</text>
+<rect x="29" y="245" width="1790" height="974" rx="20" fill="#2258bf" stroke="#2258bf55" fill-opacity="0.055"/>
+<rect x="285" y="174" width="18" height="18" rx="4" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="315" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#008678">02   四维学术事实</text>
+<rect x="1829" y="245" width="1790" height="974" rx="20" fill="#008678" stroke="#00867855" fill-opacity="0.055"/>
+<rect x="520" y="174" width="18" height="18" rx="4" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="550" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#7846b8">03   标签与审核</text>
+<rect x="1229" y="1229" width="2390" height="1094" rx="20" fill="#7846b8" stroke="#7846b855" fill-opacity="0.055"/>
+<rect x="755" y="174" width="18" height="18" rx="4" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="785" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#087ca8">04   画像快照</text>
+<rect x="29" y="1229" width="1190" height="1094" rx="20" fill="#087ca8" stroke="#087ca855" fill-opacity="0.055"/>
+<rect x="990" y="174" width="18" height="18" rx="4" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="1020" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#be6109">05   推荐与反馈</text>
+<rect x="1829" y="2333" width="1790" height="518" rx="20" fill="#be6109" stroke="#be610955" fill-opacity="0.055"/>
+<rect x="1225" y="174" width="18" height="18" rx="4" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="1255" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#ba4168">06   隐私与审计</text>
+<rect x="29" y="2333" width="1790" height="518" rx="20" fill="#ba4168" stroke="#ba416855" fill-opacity="0.055"/>
+<text x="3598" y="191" class="" text-anchor="end" font-size="19" font-weight="500" fill="#516780">PK  主键      FK  外键      UQ  唯一键成员      MV  物化视图      虚线  推荐目标三选一      箭头  指向被引用表</text>
+<g data-source="tag_definition" data-target="tag_definition" data-column="parent_tag_id"><title>tag_definition.parent_tag_id → tag_definition.tag_id</title>
+<polyline points="2340,1332 2388,1332 2388,1512 2340,1512" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2340,1332 2388,1332 2388,1512 2340,1512" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2340" cy="1332" r="4.5" fill="#7846b8"/>
+<path d="M2340 1512 l12 -6 l0 12 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_course_record" data-target="course" data-column="course_id"><title>student_course_record.course_id → course.course_id</title>
+<polyline points="3324,864 3324,600" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3324,864 3324,600" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3324" cy="864" r="4.5" fill="#008678"/>
+<path d="M3324 600 l6 12 l-12 0 Z" fill="#008678"/>
+</g>
+<g data-source="competition_tag" data-target="competition" data-column="competition_id"><title>competition_tag.competition_id → competition.competition_id</title>
+<polyline points="2724,1356 2724,1128" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2724,1356 2724,1128" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2724" cy="1356" r="4.5" fill="#7846b8"/>
+<path d="M2724 1128 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_research_output" data-target="research_project" data-column="project_id"><title>student_research_output.project_id → research_project.project_id</title>
+<polyline points="2508,504 2340,504" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2508,504 2340,504" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2508" cy="504" r="4.5" fill="#008678"/>
+<path d="M2340 504 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="student_tag" data-target="tag_definition" data-column="tag_id"><title>student_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="1740,1440 1908,1440" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1740,1440 1908,1440" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1740" cy="1440" r="4.5" fill="#7846b8"/>
+<path d="M1908 1440 l-12 6 l0 -12 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_competition_award" data-target="competition" data-column="competition_id"><title>student_competition_award.competition_id → competition.competition_id</title>
+<polyline points="2340,972 2388,972 2388,984 2508,984" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2340,972 2388,972 2388,984 2508,984" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2340" cy="972" r="4.5" fill="#008678"/>
+<path d="M2508 984 l-12 6 l0 -12 Z" fill="#008678"/>
+</g>
+<g data-source="research_project" data-target="mentor" data-column="mentor_id"><title>research_project.mentor_id → mentor.mentor_id</title>
+<polyline points="1908,504 1860,504 1860,492 1740,492" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,504 1860,504 1860,492 1740,492" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1908" cy="504" r="4.5" fill="#008678"/>
+<path d="M1740 492 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="rec_result" data-target="rec_weight_config" data-column="config_id"><title>rec_result.config_id → rec_weight_config.config_id</title>
+<polyline points="2940,2580 2988,2580 2988,2568 3108,2568" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2940,2580 2988,2580 2988,2568 3108,2568" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2940" cy="2580" r="4.5" fill="#be6109"/>
+<path d="M3108 2568 l-12 6 l0 -12 Z" fill="#be6109"/>
+</g>
+<g data-source="academic_admin" data-target="sys_user" data-column="user_id"><title>academic_admin.user_id → sys_user.user_id</title>
+<polyline points="540,492 708,492" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="540,492 708,492" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="540" cy="492" r="4.5" fill="#2258bf"/>
+<path d="M708 492 l-12 6 l0 -12 Z" fill="#2258bf"/>
+</g>
+<g data-source="mentor" data-target="sys_user" data-column="user_id"><title>mentor.user_id → sys_user.user_id</title>
+<polyline points="1308,492 1140,492" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1308,492 1140,492" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1308" cy="492" r="4.5" fill="#2258bf"/>
+<path d="M1140 492 l12 -6 l0 12 Z" fill="#2258bf"/>
+</g>
+<g data-source="profile_snapshot_dim" data-target="profile_snapshot" data-column="snapshot_id"><title>profile_snapshot_dim.snapshot_id → profile_snapshot.snapshot_id</title>
+<polyline points="708,1440 540,1440" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="708,1440 540,1440" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="708" cy="1440" r="4.5" fill="#087ca8"/>
+<path d="M540 1440 l12 -6 l0 12 Z" fill="#087ca8"/>
+</g>
+<g data-source="student_privacy_grant" data-target="privacy_scope" data-column="scope_id"><title>student_privacy_grant.scope_id → privacy_scope.scope_id</title>
+<polyline points="1140,2592 1188,2592 1188,2604 1308,2604" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1140,2592 1188,2592 1188,2604 1308,2604" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1140" cy="2592" r="4.5" fill="#ba4168"/>
+<path d="M1308 2604 l-12 6 l0 -12 Z" fill="#ba4168"/>
+</g>
+<g data-source="competition_tag" data-target="tag_definition" data-column="tag_id"><title>competition_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="2508,1392 2460,1392 2460,1260 2304,1260 2304,1296" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2508,1392 2460,1392 2460,1260 2304,1260 2304,1296" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2508" cy="1392" r="4.5" fill="#7846b8"/>
+<path d="M2304 1296 l-6 -12 l12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="rec_feedback_log" data-target="rec_result" data-column="rec_id"><title>rec_feedback_log.rec_id → rec_result.rec_id</title>
+<polyline points="2340,2580 2508,2580" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2340,2580 2508,2580" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2340" cy="2580" r="4.5" fill="#be6109"/>
+<path d="M2508 2580 l-12 6 l0 -12 Z" fill="#be6109"/>
+</g>
+<g data-source="student" data-target="sys_user" data-column="user_id"><title>student.user_id → sys_user.user_id</title>
+<polyline points="660,816 660,600 708,600" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="660,816 660,600 708,600" stroke="#2258bf" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="660" cy="816" r="4.5" fill="#2258bf"/>
+<path d="M708 600 l-12 6 l0 -12 Z" fill="#2258bf"/>
+</g>
+<g data-source="profile_snapshot" data-target="student" data-column="student_id"><title>profile_snapshot.student_id → student.student_id</title>
+<polyline points="540,1332 588,1332 588,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="540,1332 588,1332 588,1152" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="540" cy="1332" r="4.5" fill="#087ca8"/>
+<path d="M588 1152 l6 12 l-12 0 Z" fill="#087ca8"/>
+</g>
+<g data-source="tag_audit_request" data-target="tag_definition" data-column="tag_id"><title>tag_audit_request.tag_id → tag_definition.tag_id</title>
+<polyline points="1860,1800 1860,1512 1908,1512" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1860,1800 1860,1512 1908,1512" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1860" cy="1800" r="4.5" fill="#7846b8"/>
+<path d="M1908 1512 l-12 6 l0 -12 Z" fill="#7846b8"/>
+</g>
+<g data-source="tag_definition" data-target="tag_category" data-column="category_id"><title>tag_definition.category_id → tag_category.category_id</title>
+<polyline points="2160,1560 2160,1920 2208,1920" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2160,1560 2160,1920 2208,1920" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2160" cy="1560" r="4.5" fill="#7846b8"/>
+<path d="M2208 1920 l-12 6 l0 -12 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_competition_award" data-target="academic_term" data-column="term_id"><title>student_competition_award.term_id → academic_term.term_id</title>
+<polyline points="1908,972 1860,972 1860,984 1440,984" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,972 1860,972 1860,984 1440,984" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1908" cy="972" r="4.5" fill="#008678"/>
+<path d="M1440 984 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="student_research_output" data-target="mentor" data-column="verified_by"><title>student_research_output.verified_by → mentor.mentor_id</title>
+<polyline points="2544,324 2544,288 1788,288 1788,348 1740,348" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2544,324 2544,288 1788,288 1788,348 1740,348" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2544" cy="324" r="4.5" fill="#008678"/>
+<path d="M1740 348 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="project_tag" data-target="tag_definition" data-column="tag_id"><title>project_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="3108,1452 3060,1452 3060,1596 2304,1596 2304,1560" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3108,1452 3060,1452 3060,1596 2304,1596 2304,1560" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3108" cy="1452" r="4.5" fill="#7846b8"/>
+<path d="M2304 1560 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="profile_snapshot" data-target="academic_term" data-column="term_id"><title>profile_snapshot.term_id → academic_term.term_id</title>
+<polyline points="504,1296 504,1260 960,1260 960,1056 1008,1056" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="504,1296 504,1260 960,1260 960,1056 1008,1056" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="504" cy="1296" r="4.5" fill="#087ca8"/>
+<path d="M1008 1056 l-12 6 l0 -12 Z" fill="#087ca8"/>
+</g>
+<g data-source="student_tag" data-target="student" data-column="student_id"><title>student_tag.student_id → student.student_id</title>
+<polyline points="1308,1332 1260,1332 1260,1188 804,1188 804,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1308,1332 1260,1332 1260,1188 804,1188 804,1152" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1308" cy="1332" r="4.5" fill="#7846b8"/>
+<path d="M804 1152 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_competition_award" data-target="student" data-column="student_id"><title>student_competition_award.student_id → student.student_id</title>
+<polyline points="1908,864 1860,864 1860,840 888,840 888,852 840,852" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,864 1860,864 1860,840 888,840 888,852 840,852" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1908" cy="864" r="4.5" fill="#008678"/>
+<path d="M840 852 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="mentor_tag" data-target="tag_definition" data-column="tag_id"><title>mentor_tag.tag_id → tag_definition.tag_id</title>
+<polyline points="2808,1944 2760,1944 2760,1620 2268,1620 2268,1560" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2808,1944 2760,1944 2760,1620 2268,1620 2268,1560" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2808" cy="1944" r="4.5" fill="#7846b8"/>
+<path d="M2268 1560 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="rec_result" data-target="competition" data-column="target_competition_id"><title>rec_result.target_competition_id → competition.competition_id</title>
+<polyline points="2724,2400 2724,1536 2988,1536 2988,1092 2940,1092" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2724,2400 2724,1536 2988,1536 2988,1092 2940,1092" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<circle cx="2724" cy="2400" r="4.5" fill="#be6109"/>
+<path d="M2940 1092 l12 -6 l0 12 Z" fill="#be6109"/>
+</g>
+<g data-source="student_privacy_grant" data-target="student" data-column="student_id"><title>student_privacy_grant.student_id → student.student_id</title>
+<polyline points="888,2448 888,1560 624,1560 624,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="888,2448 888,1560 624,1560 624,1152" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="888" cy="2448" r="4.5" fill="#ba4168"/>
+<path d="M624 1152 l6 12 l-12 0 Z" fill="#ba4168"/>
+</g>
+<g data-source="profile_access_log" data-target="student" data-column="student_id"><title>profile_access_log.student_id → student.student_id</title>
+<polyline points="108,2508 60,2508 60,1104 408,1104" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="108,2508 60,2508 60,1104 408,1104" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="2508" r="4.5" fill="#ba4168"/>
+<path d="M408 1104 l-12 6 l0 -12 Z" fill="#ba4168"/>
+</g>
+<g data-source="student_research_output" data-target="academic_term" data-column="term_id"><title>student_research_output.term_id → academic_term.term_id</title>
+<polyline points="2508,612 2460,612 2460,792 1488,792 1488,912 1440,912" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2508,612 2460,612 2460,792 1488,792 1488,912 1440,912" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2508" cy="612" r="4.5" fill="#008678"/>
+<path d="M1440 912 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="profile_snapshot_dim" data-target="tag_category" data-column="category_id"><title>profile_snapshot_dim.category_id → tag_category.category_id</title>
+<polyline points="1140,1476 1188,1476 1188,1740 2136,1740 2136,1956 2208,1956" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1140,1476 1188,1476 1188,1740 2136,1740 2136,1956 2208,1956" stroke="#087ca8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1140" cy="1476" r="4.5" fill="#087ca8"/>
+<path d="M2208 1956 l-12 6 l0 -12 Z" fill="#087ca8"/>
+</g>
+<g data-source="student_course_record" data-target="academic_term" data-column="term_id"><title>student_course_record.term_id → academic_term.term_id</title>
+<polyline points="3108,1044 3060,1044 3060,1188 1488,1188 1488,1056 1440,1056" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3108,1044 3060,1044 3060,1188 1488,1188 1488,1056 1440,1056" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3108" cy="1044" r="4.5" fill="#008678"/>
+<path d="M1440 1056 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="tag_audit_request" data-target="student" data-column="student_id"><title>tag_audit_request.student_id → student.student_id</title>
+<polyline points="1608,1836 1212,1836 1212,1212 768,1212 768,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1608,1836 1212,1836 1212,1212 768,1212 768,1152" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1608" cy="1836" r="4.5" fill="#7846b8"/>
+<path d="M768 1152 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="project_tag" data-target="research_project" data-column="project_id"><title>project_tag.project_id → research_project.project_id</title>
+<polyline points="3108,1380 3012,1380 3012,696 2304,696 2304,660" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3108,1380 3012,1380 3012,696 2304,696 2304,660" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3108" cy="1380" r="4.5" fill="#7846b8"/>
+<path d="M2304 660 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_competition_award" data-target="academic_admin" data-column="verified_by"><title>student_competition_award.verified_by → academic_admin.admin_id</title>
+<polyline points="1908,900 1512,900 1512,708 588,708 588,564 540,564" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,900 1512,900 1512,708 588,708 588,564 540,564" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1908" cy="900" r="4.5" fill="#008678"/>
+<path d="M540 564 l12 -6 l0 12 Z" fill="#008678"/>
+</g>
+<g data-source="tag_audit_request" data-target="sys_user" data-column="reviewer_user_id"><title>tag_audit_request.reviewer_user_id → sys_user.user_id</title>
+<polyline points="1644,1800 1644,1764 1224,1764 1224,1128 924,1128 924,636" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1644,1800 1644,1764 1224,1764 1224,1128 924,1128 924,636" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1644" cy="1800" r="4.5" fill="#7846b8"/>
+<path d="M924 636 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="student_research_output" data-target="student" data-column="student_id"><title>student_research_output.student_id → student.student_id</title>
+<polyline points="2508,576 2388,576 2388,780 804,780 804,816" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2508,576 2388,576 2388,780 804,780 804,816" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2508" cy="576" r="4.5" fill="#008678"/>
+<path d="M804 816 l-6 -12 l12 0 Z" fill="#008678"/>
+</g>
+<g data-source="rec_result" data-target="research_project" data-column="target_project_id"><title>rec_result.target_project_id → research_project.project_id</title>
+<polyline points="2688,2400 2688,1536 2412,1536 2412,720 2268,720 2268,660" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2688,2400 2688,1536 2412,1536 2412,720 2268,720 2268,660" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<circle cx="2688" cy="2400" r="4.5" fill="#be6109"/>
+<path d="M2268 660 l6 12 l-12 0 Z" fill="#be6109"/>
+</g>
+<g data-source="tag_definition" data-target="academic_admin" data-column="created_by"><title>tag_definition.created_by → academic_admin.admin_id</title>
+<polyline points="1944,1296 1944,1260 1272,1260 1272,1140 912,1140 912,720 504,720 504,600" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1944,1296 1944,1260 1272,1260 1272,1140 912,1140 912,720 504,720 504,600" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1944" cy="1296" r="4.5" fill="#7846b8"/>
+<path d="M504 600 l6 12 l-12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="profile_access_log" data-target="sys_user" data-column="viewer_user_id"><title>profile_access_log.viewer_user_id → sys_user.user_id</title>
+<polyline points="108,2544 36,2544 36,348 660,348 660,384 708,384" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="108,2544 36,2544 36,348 660,348 660,384 708,384" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="108" cy="2544" r="4.5" fill="#ba4168"/>
+<path d="M708 384 l-12 6 l0 -12 Z" fill="#ba4168"/>
+</g>
+<g data-source="student_privacy_grant" data-target="mentor" data-column="grantee_mentor_id"><title>student_privacy_grant.grantee_mentor_id → mentor.mentor_id</title>
+<polyline points="1140,2484 1236,2484 1236,1128 1524,1128 1524,672" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1140,2484 1236,2484 1236,1128 1524,1128 1524,672" stroke="#ba4168" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1140" cy="2484" r="4.5" fill="#ba4168"/>
+<path d="M1524 672 l6 12 l-12 0 Z" fill="#ba4168"/>
+</g>
+<g data-source="student_course_record" data-target="student" data-column="student_id"><title>student_course_record.student_id → student.student_id</title>
+<polyline points="3108,900 3060,900 3060,756 768,756 768,816" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3108,900 3060,900 3060,756 768,756 768,816" stroke="#008678" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3108" cy="900" r="4.5" fill="#008678"/>
+<path d="M768 816 l-6 -12 l12 0 Z" fill="#008678"/>
+</g>
+<g data-source="rec_result" data-target="academic_term" data-column="term_id"><title>rec_result.term_id → academic_term.term_id</title>
+<polyline points="2508,2436 2088,2436 2088,1596 1812,1596 1812,1020 1440,1020" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2508,2436 2088,2436 2088,1596 1812,1596 1812,1020 1440,1020" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2508" cy="2436" r="4.5" fill="#be6109"/>
+<path d="M1440 1020 l12 -6 l0 12 Z" fill="#be6109"/>
+</g>
+<g data-source="mentor_tag" data-target="mentor" data-column="mentor_id"><title>mentor_tag.mentor_id → mentor.mentor_id</title>
+<polyline points="3024,1908 3024,264 1704,264 1704,312" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3024,1908 3024,264 1704,264 1704,312" stroke="#7846b8" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3024" cy="1908" r="4.5" fill="#7846b8"/>
+<path d="M1704 312 l-6 -12 l12 0 Z" fill="#7846b8"/>
+</g>
+<g data-source="rec_feedback_log" data-target="student" data-column="student_id"><title>rec_feedback_log.student_id → student.student_id</title>
+<polyline points="1908,2508 1860,2508 1860,2196 900,2196 900,1572 636,1572 636,1212 660,1212 660,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="1908,2508 1860,2508 1860,2196 900,2196 900,1572 636,1572 636,1212 660,1212 660,1152" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="1908" cy="2508" r="4.5" fill="#be6109"/>
+<path d="M660 1152 l6 12 l-12 0 Z" fill="#be6109"/>
+</g>
+<g data-source="rec_result" data-target="mentor" data-column="target_mentor_id"><title>rec_result.target_mentor_id → mentor.mentor_id</title>
+<polyline points="2544,2400 2544,2364 2100,2364 2100,1608 1824,1608 1824,636 1740,636" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2544,2400 2544,2364 2100,2364 2100,1608 1824,1608 1824,636 1740,636" stroke="#be6109" stroke-width="2.2" stroke-dasharray="8 5" fill="none" stroke-linejoin="round"/>
+<circle cx="2544" cy="2400" r="4.5" fill="#be6109"/>
+<path d="M1740 636 l12 -6 l0 12 Z" fill="#be6109"/>
+</g>
+<g data-source="rec_result" data-target="student" data-column="student_id"><title>rec_result.student_id → student.student_id</title>
+<polyline points="2580,2400 2580,2112 2112,2112 2112,1620 1248,1620 1248,1356 1188,1356 1188,1224 732,1224 732,1152" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="2580,2400 2580,2112 2112,2112 2112,1620 1248,1620 1248,1356 1188,1356 1188,1224 732,1224 732,1152" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="2580" cy="2400" r="4.5" fill="#be6109"/>
+<path d="M732 1152 l6 12 l-12 0 Z" fill="#be6109"/>
+</g>
+<g data-source="rec_weight_config" data-target="academic_admin" data-column="updated_by"><title>rec_weight_config.updated_by → academic_admin.admin_id</title>
+<polyline points="3540,2460 3588,2460 3588,252 588,252 588,420 540,420" stroke="#fff" stroke-width="6"  fill="none" stroke-linejoin="round"/>
+<polyline points="3540,2460 3588,2460 3588,252 588,252 588,420 540,420" stroke="#be6109" stroke-width="2.2"  fill="none" stroke-linejoin="round"/>
+<circle cx="3540" cy="2460" r="4.5" fill="#be6109"/>
+<path d="M540 420 l12 -6 l0 12 Z" fill="#be6109"/>
+</g>
+<g data-node="sys_user" data-domain="0" data-box="708 348 432 288">
+<rect x="708" y="348" width="432" height="288" rx="10" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="708" y="348" width="432" height="61" rx="9" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<rect x="708" y="396" width="432" height="13" rx="0" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="724" y="373" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">系统用户</text>
+<text x="724" y="396" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">sys_user</text>
+<text x="1124" y="382" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">01</text>
+<rect x="717" y="414" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="729" y="428" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="804" y="428" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">user_id</text>
+<text x="1130" y="428" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="709" y="435" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="771" y="438" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="783" y="452" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="804" y="452" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">username</text>
+<text x="1130" y="452" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(50)</text>
+<text x="804" y="476" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">password_hash</text>
+<text x="1130" y="476" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(255)</text>
+<rect x="709" y="483" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="500" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">user_role</text>
+<text x="1130" y="500" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="771" y="510" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="783" y="524" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="804" y="524" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">email</text>
+<text x="1130" y="524" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(120)</text>
+<rect x="709" y="531" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="548" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">phone</text>
+<text x="1130" y="548" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<text x="804" y="572" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">account_status</text>
+<text x="1130" y="572" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="709" y="579" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="596" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_at</text>
+<text x="1130" y="596" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+<text x="804" y="620" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">updated_at</text>
+<text x="1130" y="620" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="academic_term" data-domain="0" data-box="1008 876 432 216">
+<rect x="1008" y="876" width="432" height="216" rx="10" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="1008" y="876" width="432" height="61" rx="9" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<rect x="1008" y="924" width="432" height="13" rx="0" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="1024" y="901" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学期</text>
+<text x="1024" y="924" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">academic_term</text>
+<text x="1424" y="910" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">02</text>
+<rect x="1017" y="942" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1029" y="956" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="1104" y="956" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="1430" y="956" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SERIAL</text>
+<rect x="1009" y="963" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1071" y="966" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1083" y="980" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1104" y="980" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_code</text>
+<text x="1430" y="980" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="1104" y="1004" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_name</text>
+<text x="1430" y="1004" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<rect x="1009" y="1011" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1104" y="1028" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">start_date</text>
+<text x="1430" y="1028" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<text x="1104" y="1052" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">end_date</text>
+<text x="1430" y="1052" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<rect x="1009" y="1059" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1104" y="1076" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_current</text>
+<text x="1430" y="1076" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+</g>
+<g data-node="academic_admin" data-domain="0" data-box="108 384 432 216">
+<rect x="108" y="384" width="432" height="216" rx="10" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="108" y="384" width="432" height="61" rx="9" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<rect x="108" y="432" width="432" height="13" rx="0" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="124" y="409" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学业管理员</text>
+<text x="124" y="432" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">academic_admin</text>
+<text x="524" y="418" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">03</text>
+<rect x="117" y="450" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="129" y="464" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="204" y="464" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">admin_id</text>
+<text x="530" y="464" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="109" y="471" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="144" y="474" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="156" y="488" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="171" y="474" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="183" y="488" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="204" y="488" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">user_id</text>
+<text x="530" y="488" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="171" y="498" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="183" y="512" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="204" y="512" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">staff_no</text>
+<text x="530" y="512" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<rect x="109" y="519" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="536" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">full_name</text>
+<text x="530" y="536" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<text x="204" y="560" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">office_name</text>
+<text x="530" y="560" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(80)</text>
+<rect x="109" y="567" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="584" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">responsibility</text>
+<text x="530" y="584" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(120)</text>
+</g>
+<g data-node="student" data-domain="0" data-box="408 816 432 336">
+<rect x="408" y="816" width="432" height="336" rx="10" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="408" y="816" width="432" height="61" rx="9" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<rect x="408" y="864" width="432" height="13" rx="0" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="424" y="841" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">荣誉班学生</text>
+<text x="424" y="864" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student</text>
+<text x="824" y="850" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">04</text>
+<rect x="417" y="882" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="429" y="896" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="504" y="896" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="830" y="896" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="409" y="903" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="444" y="906" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="456" y="920" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="471" y="906" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="483" y="920" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="504" y="920" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">user_id</text>
+<text x="830" y="920" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="471" y="930" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="483" y="944" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="504" y="944" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_no</text>
+<text x="830" y="944" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<rect x="409" y="951" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="968" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">full_name</text>
+<text x="830" y="968" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<text x="504" y="992" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grade_year</text>
+<text x="830" y="992" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<rect x="409" y="999" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1016" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">major_track</text>
+<text x="830" y="1016" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<text x="504" y="1040" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">class_name</text>
+<text x="830" y="1040" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<rect x="409" y="1047" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1064" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">cumulative_gpa</text>
+<text x="830" y="1064" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="504" y="1088" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">total_credits</text>
+<text x="830" y="1088" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,1)</text>
+<rect x="409" y="1095" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1112" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">bio</text>
+<text x="830" y="1112" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+<text x="504" y="1136" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_at</text>
+<text x="830" y="1136" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="mentor" data-domain="0" data-box="1308 312 432 360">
+<rect x="1308" y="312" width="432" height="360" rx="10" fill="white" stroke="#2258bf" fill-opacity="1"/>
+<rect x="1308" y="312" width="432" height="61" rx="9" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<rect x="1308" y="360" width="432" height="13" rx="0" fill="#2258bf" stroke="none" fill-opacity="1"/>
+<text x="1324" y="337" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">教师导师</text>
+<text x="1324" y="360" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">mentor</text>
+<text x="1724" y="346" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">05</text>
+<rect x="1317" y="378" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1329" y="392" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="1404" y="392" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">mentor_id</text>
+<text x="1730" y="392" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1309" y="399" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1344" y="402" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1356" y="416" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1371" y="402" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1383" y="416" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1404" y="416" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">user_id</text>
+<text x="1730" y="416" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1371" y="426" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1383" y="440" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1404" y="440" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">staff_no</text>
+<text x="1730" y="440" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<rect x="1309" y="447" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="464" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">full_name</text>
+<text x="1730" y="464" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<text x="1404" y="488" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">title</text>
+<text x="1730" y="488" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(40)</text>
+<rect x="1309" y="495" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="512" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">department</text>
+<text x="1730" y="512" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(80)</text>
+<text x="1404" y="536" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">lab_name</text>
+<text x="1730" y="536" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(100)</text>
+<rect x="1309" y="543" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="560" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">research_summary</text>
+<text x="1730" y="560" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+<text x="1404" y="584" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">max_mentee_quota</text>
+<text x="1730" y="584" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<rect x="1309" y="591" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="608" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">current_mentee_count</text>
+<text x="1730" y="608" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="1404" y="632" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_accepting</text>
+<text x="1730" y="632" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+<rect x="1309" y="639" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="656" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_at</text>
+<text x="1730" y="656" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="course" data-domain="1" data-box="3108 384 432 216">
+<rect x="3108" y="384" width="432" height="216" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="3108" y="384" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="3108" y="432" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="3124" y="409" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">课程</text>
+<text x="3124" y="432" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">course</text>
+<text x="3524" y="418" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">06</text>
+<rect x="3117" y="450" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="3129" y="464" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="3204" y="464" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_id</text>
+<text x="3530" y="464" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="3109" y="471" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3171" y="474" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="3183" y="488" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="3204" y="488" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_code</text>
+<text x="3530" y="488" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<text x="3204" y="512" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_name</text>
+<text x="3530" y="512" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(100)</text>
+<rect x="3109" y="519" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="536" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_category</text>
+<text x="3530" y="536" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="3204" y="560" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">credits</text>
+<text x="3530" y="560" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(3,1)</text>
+<rect x="3109" y="567" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="584" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">department</text>
+<text x="3530" y="584" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(80)</text>
+</g>
+<g data-node="student_course_record" data-domain="1" data-box="3108 864 432 240">
+<rect x="3108" y="864" width="432" height="240" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="3108" y="864" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="3108" y="912" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="3124" y="889" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">选课成绩记录</text>
+<text x="3124" y="912" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student_course_record</text>
+<text x="3524" y="898" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">07</text>
+<rect x="3117" y="930" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="3129" y="944" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="3204" y="944" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">record_id</text>
+<text x="3530" y="944" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="3109" y="951" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3144" y="954" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="968" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="3171" y="954" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="3183" y="968" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="3204" y="968" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="3530" y="968" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="3144" y="978" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="992" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="3171" y="978" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="3183" y="992" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="3204" y="992" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_id</text>
+<text x="3530" y="992" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="3109" y="999" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3144" y="1002" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="1016" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="3171" y="1002" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="3183" y="1016" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="3204" y="1016" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="3530" y="1016" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="3204" y="1040" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">numeric_score</text>
+<text x="3530" y="1040" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="3109" y="1047" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="1064" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grade_point</text>
+<text x="3530" y="1064" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(3,2)</text>
+<text x="3204" y="1088" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_passed</text>
+<text x="3530" y="1088" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+</g>
+<g data-node="competition" data-domain="1" data-box="2508 840 432 288">
+<rect x="2508" y="840" width="432" height="288" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="2508" y="840" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="2508" y="888" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="2524" y="865" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学科竞赛</text>
+<text x="2524" y="888" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">competition</text>
+<text x="2924" y="874" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">08</text>
+<rect x="2517" y="906" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2529" y="920" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2604" y="920" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">competition_id</text>
+<text x="2930" y="920" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="2509" y="927" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2571" y="930" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="2583" y="944" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2604" y="944" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">comp_code</text>
+<text x="2930" y="944" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(40)</text>
+<text x="2604" y="968" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">comp_name</text>
+<text x="2930" y="968" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(120)</text>
+<rect x="2509" y="975" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="992" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">comp_tier</text>
+<text x="2930" y="992" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2604" y="1016" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">organizer</text>
+<text x="2930" y="1016" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(100)</text>
+<rect x="2509" y="1023" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="1040" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">min_grade_year</text>
+<text x="2930" y="1040" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="2604" y="1064" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">reg_deadline</text>
+<text x="2930" y="1064" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<rect x="2509" y="1071" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="1088" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">comp_status</text>
+<text x="2930" y="1088" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2604" y="1112" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">description</text>
+<text x="2930" y="1112" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+</g>
+<g data-node="student_competition_award" data-domain="1" data-box="1908 828 432 312">
+<rect x="1908" y="828" width="432" height="312" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="1908" y="828" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="1908" y="876" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="1924" y="853" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">竞赛获奖记录</text>
+<text x="1924" y="876" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student_competition_award</text>
+<text x="2324" y="862" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">09</text>
+<rect x="1917" y="894" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1929" y="908" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2004" y="908" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">award_id</text>
+<text x="2330" y="908" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1909" y="915" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="918" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="932" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1971" y="918" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1983" y="932" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2004" y="932" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="2330" y="932" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1944" y="942" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="956" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1971" y="942" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1983" y="956" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2004" y="956" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">competition_id</text>
+<text x="2330" y="956" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1909" y="963" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="966" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="980" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1971" y="966" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1983" y="980" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2004" y="980" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="2330" y="980" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="2004" y="1004" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">award_tier</text>
+<text x="2330" y="1004" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="1909" y="1011" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="1028" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">team_role</text>
+<text x="2330" y="1028" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2004" y="1052" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">award_score</text>
+<text x="2330" y="1052" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="1909" y="1059" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="1076" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">award_date</text>
+<text x="2330" y="1076" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<text x="2004" y="1100" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">cert_url</text>
+<text x="2330" y="1100" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(255)</text>
+<rect x="1909" y="1107" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="1110" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="1124" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="1124" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">verified_by</text>
+<text x="2330" y="1124" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+</g>
+<g data-node="research_project" data-domain="1" data-box="1908 324 432 336">
+<rect x="1908" y="324" width="432" height="336" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="1908" y="324" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="1908" y="372" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="1924" y="349" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">科研课题</text>
+<text x="1924" y="372" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">research_project</text>
+<text x="2324" y="358" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">10</text>
+<rect x="1917" y="390" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1929" y="404" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2004" y="404" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_id</text>
+<text x="2330" y="404" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1909" y="411" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1971" y="414" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1983" y="428" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2004" y="428" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_code</text>
+<text x="2330" y="428" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(40)</text>
+<rect x="1944" y="438" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="452" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="452" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">mentor_id</text>
+<text x="2330" y="452" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1909" y="459" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="476" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_title</text>
+<text x="2330" y="476" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(150)</text>
+<text x="2004" y="500" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_level</text>
+<text x="2330" y="500" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="1909" y="507" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="524" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">required_gpa</text>
+<text x="2330" y="524" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="2004" y="548" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">recruit_quota</text>
+<text x="2330" y="548" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<rect x="1909" y="555" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="572" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_status</text>
+<text x="2330" y="572" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2004" y="596" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">start_date</text>
+<text x="2330" y="596" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<rect x="1909" y="603" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="620" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">end_date</text>
+<text x="2330" y="620" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">DATE</text>
+<text x="2004" y="644" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">summary</text>
+<text x="2330" y="644" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+</g>
+<g data-node="student_research_output" data-domain="1" data-box="2508 324 432 336">
+<rect x="2508" y="324" width="432" height="336" rx="10" fill="white" stroke="#008678" fill-opacity="1"/>
+<rect x="2508" y="324" width="432" height="61" rx="9" fill="#008678" stroke="none" fill-opacity="1"/>
+<rect x="2508" y="372" width="432" height="13" rx="0" fill="#008678" stroke="none" fill-opacity="1"/>
+<text x="2524" y="349" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学生科研成果</text>
+<text x="2524" y="372" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student_research_output</text>
+<text x="2924" y="358" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">11</text>
+<rect x="2517" y="390" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2529" y="404" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2604" y="404" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">output_id</text>
+<text x="2930" y="404" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="2509" y="411" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="414" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="428" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="428" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="2930" y="428" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2544" y="438" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="452" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="452" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_id</text>
+<text x="2930" y="452" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2509" y="459" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="462" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="476" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="476" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="2930" y="476" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="2604" y="500" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">output_type</text>
+<text x="2930" y="500" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<rect x="2509" y="507" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="524" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">output_title</text>
+<text x="2930" y="524" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(180)</text>
+<text x="2604" y="548" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">venue_or_pub</text>
+<text x="2930" y="548" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(120)</text>
+<rect x="2509" y="555" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="572" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">author_order</text>
+<text x="2930" y="572" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="2604" y="596" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">quality_score</text>
+<text x="2930" y="596" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="2509" y="603" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="620" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">evidence_url</text>
+<text x="2930" y="620" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(255)</text>
+<rect x="2544" y="630" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="644" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="644" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">verified_by</text>
+<text x="2930" y="644" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+</g>
+<g data-node="tag_category" data-domain="2" data-box="2208 1884 432 192">
+<rect x="2208" y="1884" width="432" height="192" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="2208" y="1884" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="2208" y="1932" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="2224" y="1909" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">标签维度分类</text>
+<text x="2224" y="1932" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">tag_category</text>
+<text x="2624" y="1918" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">12</text>
+<rect x="2217" y="1950" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2229" y="1964" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2304" y="1964" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">category_id</text>
+<text x="2630" y="1964" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SERIAL</text>
+<rect x="2209" y="1971" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2271" y="1974" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="2283" y="1988" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2304" y="1988" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">category_code</text>
+<text x="2630" y="1988" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2304" y="2012" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">category_name</text>
+<text x="2630" y="2012" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(40)</text>
+<rect x="2209" y="2019" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2304" y="2036" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">base_weight</text>
+<text x="2630" y="2036" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="2304" y="2060" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">description</text>
+<text x="2630" y="2060" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(200)</text>
+</g>
+<g data-node="tag_definition" data-domain="2" data-box="1908 1296 432 264">
+<rect x="1908" y="1296" width="432" height="264" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1908" y="1296" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="1908" y="1344" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1924" y="1321" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">标签定义</text>
+<text x="1924" y="1344" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">tag_definition</text>
+<text x="2324" y="1330" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">13</text>
+<rect x="1917" y="1362" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1929" y="1376" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2004" y="1376" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="2330" y="1376" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1909" y="1383" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="1386" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="1400" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="1400" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">category_id</text>
+<text x="2330" y="1400" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="1944" y="1410" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="1424" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">parent_tag_id</text>
+<text x="2330" y="1424" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1909" y="1431" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1971" y="1434" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1983" y="1448" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="2004" y="1448" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_code</text>
+<text x="2330" y="1448" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(50)</text>
+<text x="2004" y="1472" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_name</text>
+<text x="2330" y="1472" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(80)</text>
+<rect x="1909" y="1479" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="1496" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_level</text>
+<text x="2330" y="1496" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="2004" y="1520" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_active</text>
+<text x="2330" y="1520" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+<rect x="1909" y="1527" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="1530" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="1544" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="1544" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_by</text>
+<text x="2330" y="1544" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+</g>
+<g data-node="student_tag" data-domain="2" data-box="1308 1296 432 264">
+<rect x="1308" y="1296" width="432" height="264" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1308" y="1296" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="1308" y="1344" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1324" y="1321" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学生持有标签</text>
+<text x="1324" y="1344" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student_tag</text>
+<text x="1724" y="1330" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">14</text>
+<rect x="1317" y="1362" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1329" y="1376" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="1404" y="1376" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_tag_id</text>
+<text x="1730" y="1376" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1309" y="1383" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1344" y="1386" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1356" y="1400" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1371" y="1386" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1383" y="1400" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1404" y="1400" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="1730" y="1400" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1344" y="1410" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1356" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="1371" y="1410" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1383" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1404" y="1424" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="1730" y="1424" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1309" y="1431" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="1448" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">source_type</text>
+<text x="1730" y="1448" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(25)</text>
+<text x="1404" y="1472" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">proficiency_score</text>
+<text x="1730" y="1472" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="1309" y="1479" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="1496" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_verified</text>
+<text x="1730" y="1496" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+<text x="1404" y="1520" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">verified_at</text>
+<text x="1730" y="1520" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+<rect x="1309" y="1527" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="1544" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">updated_at</text>
+<text x="1730" y="1544" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="tag_audit_request" data-domain="2" data-box="1608 1800 432 360">
+<rect x="1608" y="1800" width="432" height="360" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="1608" y="1800" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="1608" y="1848" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="1624" y="1825" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">标签申报审核单</text>
+<text x="1624" y="1848" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">tag_audit_request</text>
+<text x="2024" y="1834" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">15</text>
+<rect x="1617" y="1866" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1629" y="1880" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="1704" y="1880" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">audit_id</text>
+<text x="2030" y="1880" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1609" y="1887" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1644" y="1890" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1656" y="1904" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="1704" y="1904" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="2030" y="1904" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1644" y="1914" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1656" y="1928" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="1704" y="1928" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="2030" y="1928" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1609" y="1935" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1704" y="1952" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">claimed_score</text>
+<text x="2030" y="1952" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<text x="1704" y="1976" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">evidence_desc</text>
+<text x="2030" y="1976" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+<rect x="1609" y="1983" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1704" y="2000" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">evidence_url</text>
+<text x="2030" y="2000" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(255)</text>
+<text x="1704" y="2024" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">audit_status</text>
+<text x="2030" y="2024" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="1609" y="2031" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1644" y="2034" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1656" y="2048" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="1704" y="2048" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">reviewer_user_id</text>
+<text x="2030" y="2048" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="1704" y="2072" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">approved_score</text>
+<text x="2030" y="2072" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="1609" y="2079" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1704" y="2096" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">review_comment</text>
+<text x="2030" y="2096" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+<text x="1704" y="2120" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">submitted_at</text>
+<text x="2030" y="2120" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+<rect x="1609" y="2127" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1704" y="2144" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">reviewed_at</text>
+<text x="2030" y="2144" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="mentor_tag" data-domain="2" data-box="2808 1908 432 144">
+<rect x="2808" y="1908" width="432" height="144" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="2808" y="1908" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="2808" y="1956" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="2824" y="1933" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">导师研究标签</text>
+<text x="2824" y="1956" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">mentor_tag</text>
+<text x="3224" y="1942" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">16</text>
+<rect x="2817" y="1974" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2829" y="1988" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="2844" y="1974" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2856" y="1988" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2904" y="1988" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">mentor_id</text>
+<text x="3230" y="1988" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2809" y="1995" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2817" y="1998" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2829" y="2012" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="2844" y="1998" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2856" y="2012" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2904" y="2012" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="3230" y="2012" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="2904" y="2036" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_weight</text>
+<text x="3230" y="2036" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+</g>
+<g data-node="project_tag" data-domain="2" data-box="3108 1344 432 168">
+<rect x="3108" y="1344" width="432" height="168" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="3108" y="1344" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="3108" y="1392" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="3124" y="1369" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">课题技能标签</text>
+<text x="3124" y="1392" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">project_tag</text>
+<text x="3524" y="1378" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">17</text>
+<rect x="3117" y="1410" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="3129" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="3144" y="1410" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="3204" y="1424" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">project_id</text>
+<text x="3530" y="1424" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="3109" y="1431" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3117" y="1434" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="3129" y="1448" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="3144" y="1434" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="1448" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="3204" y="1448" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="3530" y="1448" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="3204" y="1472" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_weight</text>
+<text x="3530" y="1472" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<rect x="3109" y="1479" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="1496" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_mandatory</text>
+<text x="3530" y="1496" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+</g>
+<g data-node="competition_tag" data-domain="2" data-box="2508 1356 432 144">
+<rect x="2508" y="1356" width="432" height="144" rx="10" fill="white" stroke="#7846b8" fill-opacity="1"/>
+<rect x="2508" y="1356" width="432" height="61" rx="9" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<rect x="2508" y="1404" width="432" height="13" rx="0" fill="#7846b8" stroke="none" fill-opacity="1"/>
+<text x="2524" y="1381" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">竞赛能力标签</text>
+<text x="2524" y="1404" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">competition_tag</text>
+<text x="2924" y="1390" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">18</text>
+<rect x="2517" y="1422" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2529" y="1436" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="2544" y="1422" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="1436" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="1436" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">competition_id</text>
+<text x="2930" y="1436" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2509" y="1443" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2517" y="1446" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2529" y="1460" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<rect x="2544" y="1446" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="1460" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="1460" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_id</text>
+<text x="2930" y="1460" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="2604" y="1484" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">tag_weight</text>
+<text x="2930" y="1484" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+</g>
+<g data-node="profile_snapshot" data-domain="3" data-box="108 1296 432 264">
+<rect x="108" y="1296" width="432" height="264" rx="10" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<rect x="108" y="1296" width="432" height="61" rx="9" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<rect x="108" y="1344" width="432" height="13" rx="0" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="124" y="1321" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">画像学期快照</text>
+<text x="124" y="1344" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">profile_snapshot</text>
+<text x="524" y="1330" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">19</text>
+<rect x="117" y="1362" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="129" y="1376" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="204" y="1376" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">snapshot_id</text>
+<text x="530" y="1376" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="109" y="1383" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="144" y="1386" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="156" y="1400" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="171" y="1386" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="183" y="1400" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="204" y="1400" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="530" y="1400" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="144" y="1410" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="156" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="171" y="1410" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="183" y="1424" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="204" y="1424" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="530" y="1424" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="109" y="1431" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="1448" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">gpa_at_snapshot</text>
+<text x="530" y="1448" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="204" y="1472" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">total_credits_at_snapshot</text>
+<text x="530" y="1472" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,1)</text>
+<rect x="109" y="1479" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="1496" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">composite_score</text>
+<text x="530" y="1496" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<text x="204" y="1520" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">top_tags_json</text>
+<text x="530" y="1520" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">JSONB</text>
+<rect x="109" y="1527" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="1544" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_at</text>
+<text x="530" y="1544" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="profile_snapshot_dim" data-domain="3" data-box="708 1332 432 192">
+<rect x="708" y="1332" width="432" height="192" rx="10" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<rect x="708" y="1332" width="432" height="61" rx="9" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<rect x="708" y="1380" width="432" height="13" rx="0" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="724" y="1357" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">快照维度明细</text>
+<text x="724" y="1380" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">profile_snapshot_dim</text>
+<text x="1124" y="1366" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">20</text>
+<rect x="717" y="1398" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="729" y="1412" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="804" y="1412" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">snapshot_dim_id</text>
+<text x="1130" y="1412" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="709" y="1419" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="744" y="1422" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="756" y="1436" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="771" y="1422" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="783" y="1436" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="804" y="1436" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">snapshot_id</text>
+<text x="1130" y="1436" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="744" y="1446" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="756" y="1460" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<rect x="771" y="1446" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="783" y="1460" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="804" y="1460" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">category_id</text>
+<text x="1130" y="1460" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="709" y="1467" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="1484" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">dim_score</text>
+<text x="1130" y="1484" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<text x="804" y="1508" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grade_rank</text>
+<text x="1130" y="1508" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+</g>
+<g data-node="rec_weight_config" data-domain="4" data-box="3108 2424 432 336">
+<rect x="3108" y="2424" width="432" height="336" rx="10" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="3108" y="2424" width="432" height="61" rx="9" fill="#be6109" stroke="none" fill-opacity="1"/>
+<rect x="3108" y="2472" width="432" height="13" rx="0" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="3124" y="2449" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">推荐权重配置</text>
+<text x="3124" y="2472" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">rec_weight_config</text>
+<text x="3524" y="2458" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">21</text>
+<rect x="3117" y="2490" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="3129" y="2504" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="3204" y="2504" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">config_id</text>
+<text x="3530" y="2504" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SERIAL</text>
+<rect x="3109" y="2511" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3171" y="2514" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="3183" y="2528" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="3204" y="2528" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">config_name</text>
+<text x="3530" y="2528" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(80)</text>
+<text x="3204" y="2552" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">target_type</text>
+<text x="3530" y="2552" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="3109" y="2559" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">w_tag_match</text>
+<text x="3530" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="3204" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">w_academic_gpa</text>
+<text x="3530" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<rect x="3109" y="2607" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">w_competition</text>
+<text x="3530" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="3204" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">w_research</text>
+<text x="3530" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<rect x="3109" y="2655" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="3204" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">w_feedback_adj</text>
+<text x="3530" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<text x="3204" y="2696" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_active</text>
+<text x="3530" y="2696" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+<rect x="3109" y="2703" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="3144" y="2706" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="3156" y="2720" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="3204" y="2720" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">updated_by</text>
+<text x="3530" y="2720" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="3204" y="2744" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">updated_at</text>
+<text x="3530" y="2744" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="rec_result" data-domain="4" data-box="2508 2400 432 384">
+<rect x="2508" y="2400" width="432" height="384" rx="10" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="2508" y="2400" width="432" height="61" rx="9" fill="#be6109" stroke="none" fill-opacity="1"/>
+<rect x="2508" y="2448" width="432" height="13" rx="0" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="2524" y="2425" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">推荐结果</text>
+<text x="2524" y="2448" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">rec_result</text>
+<text x="2924" y="2434" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">22</text>
+<rect x="2517" y="2466" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="2529" y="2480" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2604" y="2480" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">rec_id</text>
+<text x="2930" y="2480" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="2509" y="2487" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="2490" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2504" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2504" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="2930" y="2504" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2544" y="2514" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2528" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2528" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">term_id</text>
+<text x="2930" y="2528" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="2509" y="2535" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="2538" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2552" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2552" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">config_id</text>
+<text x="2930" y="2552" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="2604" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">target_type</text>
+<text x="2930" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="2509" y="2583" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="2586" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2600" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">target_mentor_id</text>
+<text x="2930" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2544" y="2610" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2624" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">target_project_id</text>
+<text x="2930" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="2509" y="2631" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="2544" y="2634" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="2556" y="2648" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2604" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">target_competition_id</text>
+<text x="2930" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<text x="2604" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">total_score</text>
+<text x="2930" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,2)</text>
+<rect x="2509" y="2679" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="2696" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">rec_rank</text>
+<text x="2930" y="2696" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="2604" y="2720" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">score_breakdown</text>
+<text x="2930" y="2720" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">JSONB</text>
+<rect x="2509" y="2727" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2604" y="2744" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">explain_reason</text>
+<text x="2930" y="2744" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TEXT</text>
+<text x="2604" y="2768" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">generated_at</text>
+<text x="2930" y="2768" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="rec_feedback_log" data-domain="4" data-box="1908 2472 432 240">
+<rect x="1908" y="2472" width="432" height="240" rx="10" fill="white" stroke="#be6109" fill-opacity="1"/>
+<rect x="1908" y="2472" width="432" height="61" rx="9" fill="#be6109" stroke="none" fill-opacity="1"/>
+<rect x="1908" y="2520" width="432" height="13" rx="0" fill="#be6109" stroke="none" fill-opacity="1"/>
+<text x="1924" y="2497" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">推荐反馈日志</text>
+<text x="1924" y="2520" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">rec_feedback_log</text>
+<text x="2324" y="2506" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">23</text>
+<rect x="1917" y="2538" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1929" y="2552" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="2004" y="2552" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">feedback_id</text>
+<text x="2330" y="2552" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="1909" y="2559" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1944" y="2562" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="2576" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">rec_id</text>
+<text x="2330" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1944" y="2586" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="1956" y="2600" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="2004" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="2330" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="1909" y="2607" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">action_type</text>
+<text x="2330" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="2004" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">dwell_seconds</text>
+<text x="2330" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="1909" y="2655" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="2004" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">feedback_note</text>
+<text x="2330" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(200)</text>
+<text x="2004" y="2696" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">created_at</text>
+<text x="2330" y="2696" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="privacy_scope" data-domain="5" data-box="1308 2496 432 192">
+<rect x="1308" y="2496" width="432" height="192" rx="10" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="1308" y="2496" width="432" height="61" rx="9" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<rect x="1308" y="2544" width="432" height="13" rx="0" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="1324" y="2521" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">隐私权限域</text>
+<text x="1324" y="2544" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">privacy_scope</text>
+<text x="1724" y="2530" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">24</text>
+<rect x="1317" y="2562" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="1329" y="2576" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="1404" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">scope_id</text>
+<text x="1730" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SERIAL</text>
+<rect x="1309" y="2583" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="1371" y="2586" width="25" height="18" rx="4" fill="#077768" stroke="none" fill-opacity="1"/>
+<text x="1383" y="2600" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">UQ</text>
+<text x="1404" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">scope_code</text>
+<text x="1730" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<text x="1404" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">scope_name</text>
+<text x="1730" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<rect x="1309" y="2631" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="1404" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">default_level</text>
+<text x="1730" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="1404" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">description</text>
+<text x="1730" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(200)</text>
+</g>
+<g data-node="student_privacy_grant" data-domain="5" data-box="708 2448 432 288">
+<rect x="708" y="2448" width="432" height="288" rx="10" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="708" y="2448" width="432" height="61" rx="9" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<rect x="708" y="2496" width="432" height="13" rx="0" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="724" y="2473" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学生隐私授权</text>
+<text x="724" y="2496" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">student_privacy_grant</text>
+<text x="1124" y="2482" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">25</text>
+<rect x="717" y="2514" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="729" y="2528" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="804" y="2528" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grant_id</text>
+<text x="1130" y="2528" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="709" y="2535" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="744" y="2538" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="756" y="2552" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="804" y="2552" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="1130" y="2552" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="744" y="2562" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="756" y="2576" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="804" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">scope_id</text>
+<text x="1130" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="709" y="2583" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grantee_type</text>
+<text x="1130" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<rect x="744" y="2610" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="756" y="2624" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="804" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grantee_mentor_id</text>
+<text x="1130" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="709" y="2631" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">visibility_level</text>
+<text x="1130" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(20)</text>
+<text x="804" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">expires_at</text>
+<text x="1130" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+<rect x="709" y="2679" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="804" y="2696" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">is_active</text>
+<text x="1130" y="2696" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BOOLEAN</text>
+<text x="804" y="2720" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">updated_at</text>
+<text x="1130" y="2720" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="profile_access_log" data-domain="5" data-box="108 2472 432 240">
+<rect x="108" y="2472" width="432" height="240" rx="10" fill="white" stroke="#ba4168" fill-opacity="1"/>
+<rect x="108" y="2472" width="432" height="61" rx="9" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<rect x="108" y="2520" width="432" height="13" rx="0" fill="#ba4168" stroke="none" fill-opacity="1"/>
+<text x="124" y="2497" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">画像访问日志</text>
+<text x="124" y="2520" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">profile_access_log</text>
+<text x="524" y="2506" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">26</text>
+<rect x="117" y="2538" width="25" height="18" rx="4" fill="#a25706" stroke="none" fill-opacity="1"/>
+<text x="129" y="2552" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">PK</text>
+<text x="204" y="2552" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">access_log_id</text>
+<text x="530" y="2552" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGSERIAL</text>
+<rect x="109" y="2559" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<rect x="144" y="2562" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="156" y="2576" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="204" y="2576" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">viewer_user_id</text>
+<text x="530" y="2576" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="144" y="2586" width="25" height="18" rx="4" fill="#1d55ae" stroke="none" fill-opacity="1"/>
+<text x="156" y="2600" class="" text-anchor="middle" font-size="12" font-weight="700" fill="white">FK</text>
+<text x="204" y="2600" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="530" y="2600" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="109" y="2607" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="2624" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">accessed_scopes</text>
+<text x="530" y="2624" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(255)</text>
+<text x="204" y="2648" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">effective_visibility</text>
+<text x="530" y="2648" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(100)</text>
+<rect x="109" y="2655" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="204" y="2672" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">access_purpose</text>
+<text x="530" y="2672" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(120)</text>
+<text x="204" y="2696" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">accessed_at</text>
+<text x="530" y="2696" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+<g data-node="mv_student_profile_wide" data-domain="3" data-box="408 1704 432 552">
+<rect x="408" y="1704" width="432" height="552" rx="10" fill="white" stroke="#087ca8" fill-opacity="1"/>
+<rect x="408" y="1704" width="432" height="61" rx="9" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<rect x="408" y="1752" width="432" height="13" rx="0" fill="#087ca8" stroke="none" fill-opacity="1"/>
+<text x="424" y="1729" class="" text-anchor="start" font-size="18" font-weight="700" fill="white">学生画像宽表</text>
+<text x="424" y="1752" class="code" text-anchor="start" font-size="17" font-weight="500" fill="white">mv_student_profile_wide</text>
+<text x="824" y="1738" class="" text-anchor="end" font-size="18" font-weight="700" fill="white">MV</text>
+<text x="504" y="1784" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_id</text>
+<text x="830" y="1784" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">BIGINT</text>
+<rect x="409" y="1791" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1808" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">student_no</text>
+<text x="830" y="1808" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(30)</text>
+<text x="504" y="1832" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">full_name</text>
+<text x="830" y="1832" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<rect x="409" y="1839" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1856" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">grade_year</text>
+<text x="830" y="1856" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">SMALLINT</text>
+<text x="504" y="1880" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">major_track</text>
+<text x="830" y="1880" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<rect x="409" y="1887" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1904" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">class_name</text>
+<text x="830" y="1904" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">VARCHAR(60)</text>
+<text x="504" y="1928" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">cumulative_gpa</text>
+<text x="830" y="1928" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(4,2)</text>
+<rect x="409" y="1935" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="1952" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">total_credits</text>
+<text x="830" y="1952" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC(5,1)</text>
+<text x="504" y="1976" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_count</text>
+<text x="830" y="1976" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="409" y="1983" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2000" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">passed_course_count</text>
+<text x="830" y="2000" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="504" y="2024" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">verified_tag_count</text>
+<text x="830" y="2024" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="409" y="2031" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2048" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">award_count</text>
+<text x="830" y="2048" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<text x="504" y="2072" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">research_output_count</text>
+<text x="830" y="2072" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">INT</text>
+<rect x="409" y="2079" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2096" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">course_dim_score</text>
+<text x="830" y="2096" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC</text>
+<text x="504" y="2120" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">skill_dim_score</text>
+<text x="830" y="2120" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC</text>
+<rect x="409" y="2127" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2144" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">competition_dim_score</text>
+<text x="830" y="2144" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC</text>
+<text x="504" y="2168" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">research_dim_score</text>
+<text x="830" y="2168" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC</text>
+<rect x="409" y="2175" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2192" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">composite_profile_score</text>
+<text x="830" y="2192" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">NUMERIC</text>
+<text x="504" y="2216" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">top_tags_json</text>
+<text x="830" y="2216" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">JSONB</text>
+<rect x="409" y="2223" width="430" height="24" rx="0" fill="#f2f6fa" stroke="none" fill-opacity="1"/>
+<text x="504" y="2240" class="code" text-anchor="start" font-size="15" font-weight="500" fill="#122846">refreshed_at</text>
+<text x="830" y="2240" class="code" text-anchor="end" font-size="14" font-weight="500" fill="#516780">TIMESTAMPTZ</text>
+</g>
+</svg>

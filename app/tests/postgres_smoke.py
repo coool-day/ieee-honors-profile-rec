@@ -1,0 +1,176 @@
+"""Fresh cluster only. Never connects to the installed service or reads .env."""
+
+import ctypes
+import os
+import secrets
+import socket
+import subprocess
+import tempfile
+import threading
+from contextlib import contextmanager
+from pathlib import Path
+
+import psycopg
+from smoke import APP, call, server, smoke
+
+BIN = Path(os.environ.get("IEEE_PG_BIN", r"D:\PostgreSQL\bin"))
+SQL = APP.parent / "database_design"
+
+
+def init_cluster(run, user, password):
+    # initdb on Windows accepts a named pipe as --pwfile. Never create a password file.
+    pipe = r"\\.\pipe\ieee_" + secrets.token_hex(16)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateNamedPipeW.restype = ctypes.c_void_p
+    handle = ctypes.c_void_p(
+        kernel.CreateNamedPipeW(pipe, 2, 8, 1, 4096, 4096, 0, None)
+    )
+    if handle.value == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    def supply():
+        if kernel.ConnectNamedPipe(handle, None) or ctypes.get_last_error() == 535:
+            payload = (password + "\n").encode()
+            kernel.WriteFile(
+                handle, payload, len(payload), ctypes.byref(ctypes.c_ulong()), None
+            )
+            kernel.FlushFileBuffers(handle)
+
+    t = threading.Thread(target=supply, daemon=True)
+    t.start()
+    try:
+        run(
+            "initdb",
+            "-D",
+            "data",
+            "-U",
+            user,
+            "-A",
+            "scram-sha-256",
+            "--pwfile=" + pipe,
+            "--no-locale",
+            "-E",
+            "UTF8",
+            "--no-sync",
+            timeout=30,
+        )
+    finally:
+        kernel.CloseHandle(handle)
+        t.join(1)
+
+
+@contextmanager
+def cluster():
+    with tempfile.TemporaryDirectory(dir=APP, prefix="pg-test-") as directory:
+
+        def run(exe, *args, **kw):
+            if exe == "pg_ctl":
+                kw.update(
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    stdin=subprocess.DEVNULL,
+                )
+            else:
+                kw.update(capture_output=True)
+            result = subprocess.run(
+                [BIN / (exe + ".exe"), *args],
+                cwd=directory,
+                check=False,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                **kw,
+            )
+            if result.returncode:
+                raise RuntimeError(
+                    ((result.stdout or b"") + (result.stderr or b"")).decode(
+                        "utf8", "replace"
+                    )[-1500:]
+                )
+
+        user = "lab_" + secrets.token_hex(8)
+        password = secrets.token_urlsafe(32)
+        init_cluster(run, user, password)
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        try:
+            run(
+                "pg_ctl",
+                "-D",
+                "data",
+                "-l",
+                "server.log",
+                "-o",
+                f"-h 127.0.0.1 -p {port} -F -c max_parallel_workers=0",
+                "-w",
+                "start",
+            )
+            yield {
+                "host": "127.0.0.1",
+                "user": user,
+                "password": password,
+                "port": port,
+            }
+        finally:
+            if (Path(directory) / "data/postmaster.pid").exists():
+                run("pg_ctl", "-D", "data", "-m", "fast", "-w", "stop")
+            with socket.socket() as probe:
+                probe.settimeout(0.4)
+                assert probe.connect_ex(("127.0.0.1", port)) != 0
+            print(f"PG STOP {port} listening=False")
+
+
+if __name__ == "__main__":
+    from seed_pg import seed
+
+    with cluster() as cfg:
+        with psycopg.connect(**cfg, dbname="postgres", autocommit=True) as c:
+            c.execute("CREATE DATABASE ieee_profile_rec")
+        with psycopg.connect(**cfg, dbname="ieee_profile_rec") as c:
+            print("PG", c.info.server_version)
+            for file in sorted(SQL.glob("0[12]*.sql")):
+                c.execute(file.read_text(encoding="utf-8-sig"))
+            try:
+                with c.transaction(force_rollback=True):
+                    c.execute(
+                        next(SQL.glob("03_*.sql")).read_text(encoding="utf-8-sig")
+                    )
+            except psycopg.Error as exc:
+                print("03 unchanged:", exc.sqlstate, exc.diag.message_primary)
+            for file in sorted(SQL.glob("0[12]*.sql")):
+                c.execute(file.read_text(encoding="utf-8-sig"))
+            seed(c, verify=True)
+            assert (
+                c.execute("SELECT count(*) FROM profile_access_log").fetchone()[0] == 3
+            )
+            for file in sorted(SQL.glob("0[12]*.sql")):
+                c.execute(file.read_text(encoding="utf-8-sig"))
+            seed(c)
+        with server() as url:
+
+            def rankings():
+                return [
+                    (r["total_score"], r["rec_rank"], r["target_name"])
+                    for sid in range(1, 7)
+                    for r in call(url, f"student/{sid}/recommendations")
+                ]
+
+            demo = rankings()
+            assert (
+                call(
+                    url,
+                    "system/db-connect",
+                    dict(cfg, mode="postgres", db="ieee_profile_rec"),
+                )["mode"]
+                == "postgres"
+            )
+            live = rankings()
+            differences = [
+                (a, b)
+                for a, b in zip(demo, live)
+                if float(a[0]) != float(b[0]) or a[1:] != b[1:]
+            ]
+            assert len(demo) == len(live) == 72 and not differences, differences
+            print("72/72 demo and PostgreSQL scores, targets and ranks match")
+            smoke(url, "postgres")
+            assert call(url, "system/db-connect", {"mode": "demo"})["mode"] == "demo"
+            print("postgres -> demo PASS")

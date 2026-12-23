@@ -1,0 +1,2 @@
+database_design/*.sql -text
+app/frontend/public/static-seed.json text eol=lf

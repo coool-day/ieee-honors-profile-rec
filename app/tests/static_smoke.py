@@ -1,0 +1,207 @@
+"""Build and exercise the Pages subpath in temporary storage. No API server."""
+
+import os
+import shutil
+import socket
+import subprocess
+import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+APP = Path(__file__).resolve().parents[1]
+BASE = "/ieee-honors-profile-rec/"
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def build(root):
+    site = root / BASE.strip("/")
+    subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            "import {build} from 'vite'; await build({build:{outDir:process.argv[1]}})",
+            str(site),
+        ],
+        cwd=APP / "frontend",
+        env=dict(
+            os.environ,
+            VITE_STATIC_MODE="1",
+            VITE_BASE=BASE,
+            GOMAXPROCS="2",
+            RAYON_NUM_THREADS="2",
+        ),
+        check=True,
+    )
+    (site / ".nojekyll").touch()
+    (site / "diagrams").mkdir()
+    for file in (APP.parent / "database_design" / "diagrams").iterdir():
+        if file.suffix in (".svg", ".png"):
+            shutil.copyfile(file, site / "diagrams" / file.name)
+
+
+def check(browser, url):
+    errors, requests = [], []
+    page = browser.new_page(viewport={"width": 1440, "height": 990})
+    page.set_default_timeout(9000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("requestfailed", lambda r: errors.append(r.url))
+    page.on(
+        "response",
+        lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None,
+    )
+    page.on("request", lambda r: requests.append(r.url))
+    page.add_init_script("""
+        window.drawn = new Set();
+        const ctx = CanvasRenderingContext2D.prototype, draw = ctx.fillText;
+        ctx.fillText = function(text, ...args) {
+          window.drawn.add(text);
+          return draw.call(this, text, ...args);
+        };
+    """)
+
+    def click(label):
+        page.get_by_text(label, exact=True).first.click()
+
+    def navigate(role):
+        page.locator(f'nav a[href="#/{role}"]').click()
+        expect(page).to_have_url(url + "#/" + role)
+
+    page.goto(url + "#/student")
+    expect(page.locator(".graphs canvas")).to_have_count(2)
+    page.wait_for_function("""() => drawn.has('2025-SPRING') && drawn.has('2025-FALL')
+        && [...drawn].some(t => String(t).includes('94.14'))""")
+    click("学科竞赛")
+    cards = page.locator("article")
+    expect(cards).to_have_count(4)
+    expect(cards.nth(0)).to_contain_text("美国大学生数学建模竞赛")
+    expect(cards.nth(1)).to_contain_text("ICPC")
+    cards.nth(0).get_by_text("不感兴趣").click()
+    cards.nth(1).get_by_text("收藏").click()
+    click("重算推荐")
+    expect(cards.nth(0)).to_contain_text("ICPC")
+    expect(cards.nth(0).locator(".score")).to_contain_text("89.07")
+    expect(cards.nth(1)).to_contain_text("美国大学生数学建模竞赛")
+    expect(cards.nth(1).locator(".score")).to_contain_text("86.39")
+    print(
+        "Edge radar + 2025-SPRING/FALL | DISMISS/FAVORITE 1,2 -> 2,1 (86.39, 89.07) PASS"
+    )
+
+    click("隐私授权")
+    grades = page.locator(".policy").filter(has_text="课程成绩")
+    grades.get_by_text("隐藏", exact=True).click()
+    expect(grades.locator(".active")).to_have_text("隐藏")
+    navigate("admin")
+    logs = (
+        page.locator("section").filter(has_text="画像访问审计日志").locator("tbody tr")
+    )
+    expect(page.locator(".tiles")).to_be_visible()
+    expect(logs).to_have_count(0)
+    navigate("mentor")
+    expect(grades).to_contain_text("[已隐藏]")
+    navigate("admin")
+    expect(logs).to_have_count(1)
+    expect(logs).to_contain_text("GRADES:HIDDEN")
+    print("Edge COURSE_GRADES=HIDDEN [已隐藏] | access logs 0 -> 1 PASS")
+
+    pending = page.locator(".tiles strong").nth(1)
+    expect(pending).to_have_text("2")
+    page.locator("tr").filter(has_text="陆明远").get_by_text("审批").click()
+    click("确认审批")
+    expect(pending).to_have_text("1")
+    click("刷新画像宽表")
+    page.get_by_text("画像刷新完成 · 6 人").wait_for()
+    navigate("student")
+    expect(page.locator(".chips")).to_contain_text("PostgreSQL")
+    click("标签申报")
+    expect(page.locator("tbody")).to_contain_text("通过")
+    print("Edge pending 2 -> 1 | verified tag + wide refresh 6 PASS")
+
+    navigate("modeling")
+    nodes = page.locator("svg[data-plate] [data-node]")
+    expect(nodes).to_have_count(26)
+    diagrams = url + "diagrams/"
+    assert diagrams + "01_cdm_er_diagram.svg" in requests
+    click("LDM 逻辑模型")
+    page.locator("svg[data-plate]").get_by_text("逻辑数据模型 / LDM").first.wait_for()
+    expect(nodes).to_have_count(26)
+    click("PDM 物理模型")
+    expect(nodes).to_have_count(27)
+    assert requests.count(diagrams + "02_pdm_26tables_diagram.svg") == 2
+    link = page.get_by_text("系统架构图")
+    assert link.evaluate("a => a.href") == diagrams + "03_system_db_architecture.svg"
+    assert page.evaluate(
+        "async url => (await fetch(url)).ok", link.get_attribute("href")
+    )
+    for ext in ("SVG", "PNG"):
+        with page.expect_download() as download:
+            click("导出高清 " + ext)
+        assert (
+            download.value.suggested_filename
+            == "02_pdm_26tables_diagram." + ext.lower()
+        )
+        assert not download.value.failure()
+    assert requests.count(url + "static-seed.json") == 1
+    print("Edge CDM/LDM/PDM 26/26/27 nodes | architecture, SVG + PNG downloads PASS")
+
+    page.locator(".db").click()
+    expect(page.locator(".dialog")).to_contain_text(r".\app\start_app.ps1")
+    with page.expect_navigation():
+        click("重置浏览器演示数据")
+    expect(nodes).to_have_count(26)
+    navigate("admin")
+    expect(pending).to_have_text("2")
+    expect(logs).to_have_count(0)
+    page.set_viewport_size({"width": 390, "height": 844})
+    navigate("student")
+    cards.first.wait_for()
+    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    assert not any("/api/" in r for r in requests)
+    assert not errors, errors
+    print(
+        "Edge reset + deep link + mobile | console/page errors=0 failed requests=0 HTTP errors=0 API requests=0 PASS"
+    )
+
+
+def main():
+    with (
+        tempfile.TemporaryDirectory(dir=APP) as tmp,
+        tempfile.TemporaryDirectory(dir=APP) as artifacts,
+    ):
+        os.environ["TEMP"] = os.environ["TMP"] = artifacts
+        root = Path(tmp)
+        build(root)
+        with ThreadingHTTPServer(
+            ("127.0.0.1", 0), partial(Handler, directory=tmp)
+        ) as http:
+            worker = threading.Thread(target=http.serve_forever)
+            worker.start()
+            try:
+                with sync_playwright() as pw:
+                    browser = pw.chromium.launch(channel="msedge", headless=True)
+                    try:
+                        check(browser, f"http://127.0.0.1:{http.server_port}{BASE}")
+                    finally:
+                        browser.close()
+            finally:
+                http.shutdown()
+                worker.join()
+        with socket.socket() as probe:
+            probe.settimeout(0.5)
+            assert probe.connect_ex(http.server_address) != 0
+        print(f"STATIC STOP {http.server_port} listening=False")
+    assert not root.exists()
+    print("Temporary staging directory removed PASS")
+
+
+if __name__ == "__main__":
+    main()
