@@ -54,12 +54,13 @@ export function Mentor({ mentor: m }) {
         </div>
         {m.projects.map((t) => (
           <p className="mt-3" key={t.project_id}>
-            {t.project_title}　
+            {t.project_title}
             <span className="muted">
+              　·　
               {t.project_status === "RECRUITING"
                 ? "招募中 · " + t.recruit_quota + " 人"
                 : t.project_status}
-              　GPA ≥ {t.required_gpa}
+              　·　GPA ≥ {t.required_gpa}
             </span>
           </p>
         ))}
@@ -425,7 +426,7 @@ export function Admin() {
           {busy
             ? "正在处理…"
             : report || "最近刷新 " + date(overview.refreshed_at)}
-          　生成快照会用当前累计画像覆盖所选学期的记录。
+          {"　·　"}生成快照会用当前累计画像覆盖所选学期的记录。
         </p>
       </section>
       <section>

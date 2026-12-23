@@ -825,10 +825,12 @@ td {
   margin-top: 8px;
 }
 .plans pre {
-  height: 192px;
+  min-height: 192px;
+  max-height: 420px;
   overflow: auto;
-  white-space: pre;
-  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
 }
 .dict details {
   margin-top: 14px;

@@ -16,3 +16,9 @@ app/*.png
 playwright-report/
 test-results/
 report_screenshots/
+database_design/powerdesigner/*.cdb
+database_design/powerdesigner/*.ldb
+database_design/powerdesigner/*.pdb
+database_design/powerdesigner/IEEE_Topic12.cdm
+database_design/powerdesigner/IEEE_Topic12.ldm
+database_design/powerdesigner/IEEE_Topic12.pdm
