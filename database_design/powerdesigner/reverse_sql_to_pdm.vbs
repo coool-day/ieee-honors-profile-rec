@@ -34,13 +34,15 @@ Function ScriptDirectory(fileName)
     ScriptDirectory = base
 End Function
 
-Dim opt, source, dbms, previousMode, failure
+Dim opt, source, previousMode, failure
 source = fso.BuildPath(fso.GetParentFolderName(folder), "01_schema_pgsql.sql")
-dbms = "D:\SAP\Resource Files\DBMS\pgsql9.xdb"
-If Not fso.FileExists(source) Or Not fso.FileExists(dbms) Then
-    Err.Raise 53, "Topic12", "Check SQL file and PostgreSQL 9.x definition"
+If Not fso.FileExists(source) Then
+    Err.Raise 53, "Topic12", "Check SQL file"
 End If
 Set model = CreateModel(PdPDM.cls_Model, "|DBMS=PostgreSQL 9.x")
+If model Is Nothing Then
+    Err.Raise 5, "Topic12", "Check PostgreSQL 9.x definition"
+End If
 model.Name = "IEEE_Topic12_PDM"
 model.Code = "IEEE_Topic12_PDM"
 Set opt = model.GetPackageOptions()

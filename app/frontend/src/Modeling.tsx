@@ -37,6 +37,22 @@ const logical = (s: string) =>
     .replace("DATE", "日期")
     .replace("BOOLEAN", "布尔")
     .replace("JSONB", "结构化数据");
+function sanitizeSvg(root: Element) {
+  for (const el of [root, ...root.querySelectorAll("*")]) {
+    if (/^(script|foreignObject|iframe|animate\w*|set)$/i.test(el.localName)) {
+      el.remove();
+      continue;
+    }
+    for (const attr of Array.from(el.attributes)) {
+      if (
+        /^on/i.test(attr.localName) ||
+        (/^href$/i.test(attr.localName) && !attr.value.trim().startsWith("#"))
+      )
+        el.removeAttributeNode(attr);
+    }
+  }
+}
+
 function Inspector({ m, selected, choose, mode, focus }) {
   const [tab, set] = useState("tables");
   const all: Row[] = Object.keys(categories).flatMap((k) => m[k]);
@@ -225,13 +241,20 @@ export default function Modeling() {
     if (!el) return;
     let alive = true;
     act(async () => {
-      const src = await (await fetch(file + ".svg")).text();
+      const res = await fetch(file + ".svg");
+      if (!res.ok) throw Error("图纸加载失败 (HTTP " + res.status + ")");
+      const src = await res.text();
       if (!alive) return;
       const s = new DOMParser().parseFromString(
         src,
         "image/svg+xml",
       ).documentElement;
-      if (s.localName !== "svg") throw Error("图纸加载失败");
+      if (
+        s.localName !== "svg" ||
+        s.namespaceURI !== "http://www.w3.org/2000/svg"
+      )
+        throw Error("图纸加载失败");
+      sanitizeSvg(s);
       if (mode === "LDM") {
         s.querySelector('[data-node="mv_student_profile_wide"]')?.remove();
         s.querySelectorAll('[data-node] text[text-anchor="end"]').forEach(
@@ -248,9 +271,12 @@ export default function Modeling() {
             t.textContent = "PK 主键    FK 外键    UQ 唯一键成员";
         });
       }
-      s.querySelector("style")!.textContent = s
-        .querySelector("style")!
-        .textContent!.replace("text{", "svg[data-plate] text{");
+      const style = s.querySelector("style");
+      if (style?.textContent)
+        style.textContent = style.textContent.replace(
+          "text{",
+          "svg[data-plate] text{",
+        );
       s.setAttribute("data-plate", "");
       el.replaceChildren(document.importNode(s, true));
       fit();

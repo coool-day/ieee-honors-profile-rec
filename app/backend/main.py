@@ -1,6 +1,7 @@
 import sqlite3
 from functools import wraps
 from inspect import signature
+from statistics import median
 from time import perf_counter
 from typing import Literal
 
@@ -343,6 +344,63 @@ def review(db, audit_id: int, r: Review):
     if not result.rowcount:
         raise HTTPException(409, "申请不存在或已处理")
     return db.one("SELECT * FROM tag_audit_request WHERE audit_id=?", audit_id)
+
+
+def measure_profile(db, query):
+    if db.live:
+        plan = db.one("EXPLAIN (ANALYZE, FORMAT JSON) " + query)["QUERY PLAN"][0]
+        lines = db.all("EXPLAIN ANALYZE " + query)
+        return {
+            "ms": plan["Execution Time"],
+            "planning": plan["Planning Time"],
+            "rows": int(plan["Plan"]["Actual Rows"]),
+            "node": plan["Plan"]["Node Type"],
+            "text": "\n".join(line["QUERY PLAN"] for line in lines),
+        }
+
+    lines = db.all("EXPLAIN QUERY PLAN " + query)
+    times = []
+    for _ in range(20):
+        start = perf_counter()
+        rows = db.run(query).fetchall()
+        times.append((perf_counter() - start) * 1000)
+    return {
+        "ms": round(median(times), 6),
+        "planning": None,
+        "rows": len(rows),
+        "node": lines[0]["detail"],
+        "text": "\n".join(f"{r['id']} {r['parent']} {r['detail']}" for r in lines),
+    }
+
+
+@app.get("/api/admin/profile-benchmark")
+@transaction
+def profile_benchmark(db):
+    order = " ORDER BY composite_profile_score DESC"
+    source_sql = demo.PROFILE_SOURCE if db.live else "SELECT * FROM computed_profile"
+    source = measure_profile(db, source_sql + order)
+    wide = measure_profile(db, "SELECT * FROM mv_student_profile_wide" + order)
+    note = (
+        "耗时取自 PostgreSQL 18 EXPLAIN (ANALYZE, FORMAT JSON)。文本计划单独执行，耗时可能不同。"
+        if db.live
+        else "本地 SQLite 镜像实测，每条查询完整读取 20 次取中位数。EXPLAIN QUERY PLAN 不提供规划耗时。"
+    )
+    if source["rows"] != wide["rows"]:
+        note += f"源表返回 {source['rows']} 行，与宽表行数不同，请先刷新宽表。"
+    return {
+        "mode": "postgres" if db.live else "demo",
+        "source_ms": source["ms"],
+        "wide_ms": wide["ms"],
+        "planning_source_ms": source["planning"],
+        "planning_wide_ms": wide["planning"],
+        "speedup": round(source["ms"] / wide["ms"], 2) if wide["ms"] else None,
+        "row_count": wide["rows"],
+        "source_plan_node": source["node"],
+        "wide_plan_node": wide["node"],
+        "source_plan_text": source["text"],
+        "wide_plan_text": wide["text"],
+        "note": note,
+    }
 
 
 @app.post("/api/admin/profile-wide/refresh")

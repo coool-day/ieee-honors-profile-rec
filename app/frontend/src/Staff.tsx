@@ -223,6 +223,96 @@ function Weights({ config, reload }) {
     </>
   );
 }
+function ProfileBenchmark() {
+  const [version, rerun] = useState(0);
+  const result = useData("admin/profile-benchmark", version);
+  if (!result) return <Loading />;
+  const planning = result.planning_source_ms != null;
+  const mode = {
+    postgres: "PostgreSQL 18 实测",
+    demo: "SQLite 镜像实测",
+    static: "静态参考数据",
+  }[result.mode];
+  const labels = ["源表多表聚合", "物化视图直查"];
+  const chart = {
+    animation: false,
+    legend: { top: 0, icon: "roundRect", itemGap: 24 },
+    tooltip: { trigger: "axis" },
+    grid: { left: 106, right: 74, top: 32, bottom: 26 },
+    xAxis: {
+      type: "value",
+      splitNumber: 4,
+      splitLine: { lineStyle: { type: "dashed", color: "#e1e8f2" } },
+    },
+    yAxis: {
+      type: "category",
+      inverse: true,
+      axisTick: { show: false },
+      axisLine: { show: false },
+      data: planning ? ["Execution Time", "Planning Time"] : ["查询耗时"],
+    },
+    series: ["source", "wide"].map((key, i) => ({
+      name: labels[i] + " (ms)",
+      type: "bar",
+      data: [
+        result[key + "_ms"],
+        ...(planning ? [result["planning_" + key + "_ms"]] : []),
+      ],
+      barMaxWidth: 18,
+      itemStyle: { borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: "right", color: "#344563" },
+    })),
+  };
+  return (
+    <section className="benchmark">
+      <div className="between">
+        <Heading icon={ChartColumn}>
+          物化视图 vs 源表联查性能对比（EXPLAIN ANALYZE）
+        </Heading>
+        <div className="actions flex-wrap">
+          <span className={"badge " + (result.is_reference ? "MASKED" : "")}>
+            {mode}
+          </span>
+          <strong className="badge FULL">
+            {result.speedup == null
+              ? "低于计时精度"
+              : "加速 " + result.speedup.toFixed(2) + "×"}
+          </strong>
+          <button
+            className="btn"
+            disabled={result.is_reference}
+            onClick={() => rerun((n) => n + 1)}
+          >
+            <RefreshCw size={15} />
+            重新实测
+          </button>
+        </div>
+      </div>
+      <div className={planning ? "mt-4" : "mt-4 compact"}>
+        <Chart option={chart} />
+      </div>
+      <p className="muted">
+        宽表 {result.row_count} 行 · 加速比仅按执行耗时计算。{result.note}
+      </p>
+      <details className="mt-4">
+        <summary className="font-semibold text-blue-700">
+          {planning ? "EXPLAIN ANALYZE" : "EXPLAIN QUERY PLAN"} 执行计划
+        </summary>
+        <div className="plans">
+          {["source", "wide"].map((key, i) => (
+            <div className="min-w-0" key={key}>
+              <h3>
+                {labels[i]} · {result[key + "_plan_node"]}
+              </h3>
+              <pre>{result[key + "_plan_text"]}</pre>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+  );
+}
+
 export function Admin() {
   const [v, update] = useState(0),
     [audit, review] = useState<Row>(),
@@ -360,6 +450,7 @@ export function Admin() {
             }))}
         />
       </section>
+      <ProfileBenchmark />
       <div className="graphs">
         <section>
           <Heading icon={SlidersHorizontal}>推荐权重</Heading>

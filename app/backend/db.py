@@ -102,7 +102,7 @@ class Runtime:
         self.config = self.error = None
         if os.getenv("IEEE_FORCE_DEMO") == "1":
             return
-        env = dotenv_values(APP / ".env", interpolate=False)
+        env = {**dotenv_values(APP / ".env", interpolate=False), **os.environ}
         if all(env.get(key) for key in ("PGHOST", "PGUSER", "PGPASSWORD")):
             self.switch(
                 {

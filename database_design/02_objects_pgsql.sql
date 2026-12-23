@@ -1201,8 +1201,8 @@ BEGIN
         v_viewer_user_id,
         p_student_id,
         'BASIC_PROFILE,COURSE_GRADES,COMPETITION_AWARDS,RESEARCH_OUTPUTS,TAG_DETAILS,CONTACT_INFO',
-        FORMAT('GRADES:%s|AWARDS:%s|RESEARCH:%s|TAGS:%s|CONTACT:%s',
-               v_vis_grades, v_vis_awards, v_vis_research, v_vis_tags, v_vis_contact),
+        FORMAT('BASIC:%s|GRADES:%s|AWARDS:%s|RESEARCH:%s|TAGS:%s|CONTACT:%s',
+               v_vis_basic, v_vis_grades, v_vis_awards, v_vis_research, v_vis_tags, v_vis_contact),
         p_purpose,
         NOW()
     );

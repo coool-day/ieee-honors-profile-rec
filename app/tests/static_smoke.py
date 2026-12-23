@@ -1,6 +1,7 @@
 """Build and exercise the Pages subpath in temporary storage. No API server."""
 
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -110,7 +111,20 @@ def check(browser, url):
     expect(grades).to_contain_text("[已隐藏]")
     navigate("admin")
     expect(logs).to_have_count(1)
-    expect(logs).to_contain_text("GRADES:HIDDEN")
+    expect(logs).to_contain_text("BASIC:FULL|GRADES:HIDDEN")
+    benchmark = page.locator(".benchmark")
+    expect(benchmark).to_contain_text("静态参考数据")
+    expect(benchmark).to_contain_text("当前为 GitHub Pages 静态演示参考数据")
+    expect(benchmark.get_by_text("重新实测")).to_be_disabled()
+    expect(benchmark.locator("canvas")).to_be_visible()
+    benchmark.locator("summary").click()
+    expect(benchmark.locator("pre")).to_have_text(
+        [
+            re.compile("参考计划节选.*Merge Left Join", re.DOTALL),
+            re.compile("参考计划节选.*mv_student_profile_wide", re.DOTALL),
+        ]
+    )
+    print("Edge static benchmark reference + BASIC:FULL PASS")
     print("Edge COURSE_GRADES=HIDDEN [已隐藏] | access logs 0 -> 1 PASS")
 
     pending = page.locator(".tiles strong").nth(1)
@@ -126,9 +140,35 @@ def check(browser, url):
     expect(page.locator("tbody")).to_contain_text("通过")
     print("Edge pending 2 -> 1 | verified tag + wide refresh 6 PASS")
 
+    def test_svg(route):
+        response = route.fetch()
+        body = (
+            response.text()
+            .replace(
+                "<svg ",
+                '<svg xmlns:xlink="http://www.w3.org/1999/xlink" onload="void 0" ',
+                1,
+            )
+            .replace(
+                "</svg>",
+                """<defs id="fixture"><script/><foreignObject/><iframe/>
+            <a href=" javascript:void(0)" onclick="void 0"/>
+            <a xlink:href="https://example.invalid/"/>
+            <a href="#fixture"/></defs></svg>""",
+            )
+        )
+        route.fulfill(response=response, body=body)
+
+    page.route("**/01_cdm_er_diagram.svg", test_svg, times=1)
     navigate("modeling")
     nodes = page.locator("svg[data-plate] [data-node]")
     expect(nodes).to_have_count(26)
+    expect(page.locator('#fixture [href="#fixture"]')).to_have_count(1)
+    assert page.locator("svg[data-plate]").evaluate(
+        """svg => !svg.hasAttribute('onload') &&
+        [...svg.querySelector('#fixture').children].every(el =>
+          el.localName === 'a' && [...el.attributes].every(a => a.value === '#fixture'))"""
+    )
     diagrams = url + "diagrams/"
     assert diagrams + "01_cdm_er_diagram.svg" in requests
     click("LDM 逻辑模型")

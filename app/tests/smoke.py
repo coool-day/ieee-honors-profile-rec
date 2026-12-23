@@ -112,6 +112,27 @@ def smoke(url, mode="demo"):
     ]
     assert sizes == [26, 19, 7, 1, 3, 6, 3, 4, 47]
     print(mode, "GET / 200 HTML | schema", sizes)
+    benchmark = api("admin/profile-benchmark")
+    assert benchmark["mode"] == mode and benchmark["row_count"] == 6
+    source, wide = benchmark["source_ms"], benchmark["wide_ms"]
+    assert source > 0 and wide > 0 and benchmark["speedup"] == round(source / wide, 2)
+    for key in ("source", "wide"):
+        assert benchmark[key + "_plan_node"]
+        plan = benchmark[key + "_plan_text"]
+        planning = benchmark["planning_" + key + "_ms"]
+        if mode == "postgres":
+            assert (
+                planning >= 0 and "Execution Time" in plan and "Planning Time" in plan
+            )
+            assert (
+                "student_course_record"
+                if key == "source"
+                else "mv_student_profile_wide"
+            ) in plan
+        else:
+            assert planning is None and "SCAN" in plan
+            assert "EXPLAIN QUERY PLAN" in benchmark["note"]
+    print(f"{mode} benchmark {source} / {wide} ms | {benchmark['speedup']}x PASS")
     assert len(api("student/list")) == 6 and len(api("mentor/list")) == 4
     base = "student/1/"
     p = api(base + "profile")
@@ -199,7 +220,12 @@ def smoke(url, mode="demo"):
     n = len(api("admin/access-logs"))
     privacy("ALL_MENTORS", "HIDDEN")
     assert visit()["visible_gpa"] == "[已隐藏]"
-    assert len(api("admin/access-logs")) == n + 1
+    logs = api("admin/access-logs")
+    assert len(logs) == n + 1
+    assert logs[0]["effective_visibility"] == (
+        "BASIC:FULL|GRADES:HIDDEN|AWARDS:FULL|RESEARCH:FULL|TAGS:FULL|CONTACT:MASKED"
+    )
+    print(logs[0]["effective_visibility"], "PASS")
     privacy("ALL_MENTORS", "FULL")
     privacy("ADMIN_ONLY", "FULL")
     privacy("SPECIFIC_MENTOR", "MASKED", 2)
@@ -261,6 +287,12 @@ def browser_test(url):
                 p.locator(".policy").first.wait_for()
                 shot("mentor")
                 click("管理端")
+                p.get_by_text("SQLite 镜像实测", exact=True).wait_for()
+                with p.expect_response("**/api/admin/profile-benchmark") as rerun:
+                    click("重新实测")
+                assert rerun.value.json()["mode"] == "demo"
+                p.locator(".benchmark summary").click()
+                p.locator(".plans pre").first.wait_for()
                 click("审批")
                 click("确认审批")
                 p.locator(".dialog").wait_for(state="hidden")

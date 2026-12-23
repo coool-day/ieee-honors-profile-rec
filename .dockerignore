@@ -1,0 +1,15 @@
+.git
+**/*.docx
+**/*.pdf
+report_screenshots
+app/.venv
+app/frontend/node_modules
+app/frontend/dist
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/pg-test-*
+**/.env
+**/.env.*
+**/.vite

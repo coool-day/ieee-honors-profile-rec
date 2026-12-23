@@ -1,2 +1,3 @@
 database_design/*.sql -text
 app/frontend/public/static-seed.json text eol=lf
+app/docker-entrypoint.sh text eol=lf

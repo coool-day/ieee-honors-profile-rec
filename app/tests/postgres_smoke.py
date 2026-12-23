@@ -3,18 +3,35 @@
 import ctypes
 import os
 import secrets
+import shutil
 import socket
 import subprocess
 import tempfile
 import threading
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 import psycopg
 from smoke import APP, call, server, smoke
 
-BIN = Path(os.environ.get("IEEE_PG_BIN", r"D:\PostgreSQL\bin"))
 SQL = APP.parent / "database_design"
+
+
+def pg_bin():
+    if os.getenv("IEEE_PG_BIN"):
+        return Path(os.environ["IEEE_PG_BIN"])
+    import winreg
+
+    key = r"SOFTWARE\PostgreSQL\Installations\postgresql-x64-18"
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key) as install:
+            return Path(winreg.QueryValueEx(install, "Base Directory")[0]) / "bin"
+    except OSError:
+        executable = shutil.which("pg_ctl.exe")
+        if not executable:
+            raise RuntimeError("Set IEEE_PG_BIN to the PostgreSQL 18 bin directory")
+        return Path(executable).parent
 
 
 def init_cluster(run, user, password):
@@ -61,6 +78,7 @@ def init_cluster(run, user, password):
 
 @contextmanager
 def cluster():
+    binaries = pg_bin()
     with tempfile.TemporaryDirectory(dir=APP, prefix="pg-test-") as directory:
 
         def run(exe, *args, **kw):
@@ -73,7 +91,7 @@ def cluster():
             else:
                 kw.update(capture_output=True)
             result = subprocess.run(
-                [BIN / (exe + ".exe"), *args],
+                [binaries / (exe + ".exe"), *args],
                 cwd=directory,
                 check=False,
                 creationflags=subprocess.CREATE_NO_WINDOW,
@@ -139,12 +157,28 @@ if __name__ == "__main__":
             for file in sorted(SQL.glob("0[12]*.sql")):
                 c.execute(file.read_text(encoding="utf-8-sig"))
             seed(c, verify=True)
-            assert (
-                c.execute("SELECT count(*) FROM profile_access_log").fetchone()[0] == 3
-            )
+            logs = c.execute(
+                "SELECT effective_visibility FROM profile_access_log"
+            ).fetchall()
+            assert len(logs) == 3 and all(row[0].startswith("BASIC:") for row in logs)
             for file in sorted(SQL.glob("0[12]*.sql")):
                 c.execute(file.read_text(encoding="utf-8-sig"))
             seed(c)
+        from backend.db import Runtime
+
+        with patch.dict(
+            os.environ,
+            IEEE_FORCE_DEMO="0",
+            PGHOST=cfg["host"],
+            PGPORT=str(cfg["port"]),
+            PGUSER=cfg["user"],
+            PGPASSWORD=cfg["password"],
+            PGDATABASE="ieee_profile_rec",
+        ):
+            startup = Runtime()
+            assert startup.status()["mode"] == "postgres"
+            startup.demo.conn.close()
+            print("PG environment startup PASS")
         with server() as url:
 
             def rankings():

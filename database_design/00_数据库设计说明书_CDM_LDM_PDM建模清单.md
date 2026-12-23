@@ -188,10 +188,10 @@
 
 ## 6. 本地 PostgreSQL 18 一键建库与运行验证指南
 
-> ⚠️ **仅对新建的空实验库执行以下命令**：`01_schema_pgsql.sql` 包含 `DROP ... CASCADE`，会清空同名对象。以下命令默认在仓库根目录运行，请按本机 PostgreSQL 安装位置调整 `$psql`（执行时会交互提示输入 `postgres` 密码）。
+> ⚠️ **仅对新建的空实验库执行以下命令**：`01_schema_pgsql.sql` 包含 `DROP ... CASCADE`，会清空同名对象。以下命令默认在仓库根目录运行，请将 PostgreSQL 18 的 `bin` 目录加入 PATH 或设置 `IEEE_PG_BIN`（执行时会交互提示输入 `postgres` 密码）。
 
 ```powershell
-$psql = 'D:\PostgreSQL\bin\psql.exe' # 如路径不同请替换为本机 psql.exe
+$psql = if ($env:IEEE_PG_BIN) { Join-Path $env:IEEE_PG_BIN 'psql.exe' } else { 'psql.exe' }
 
 # 1. 创建课程设计专用数据库（UTF8 编码）
 & $psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE ieee_profile_rec ENCODING 'UTF8';"

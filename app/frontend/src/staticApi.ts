@@ -465,6 +465,7 @@ function visible(mid: number, sid: number) {
       : rows.map((r) => pick(r, l[k] === "FULL" ? full : mask));
   const gpa = s.cumulative_gpa;
   const summary: Row = {
+    BASIC: "BASIC_PROFILE",
     GRADES: "COURSE_GRADES",
     AWARDS: "COMPETITION_AWARDS",
     RESEARCH: "RESEARCH_OUTPUTS",
@@ -833,6 +834,25 @@ function dispatch(path: string, b: Row, method: string) {
       }));
     case "GET mentor/:id/student/:id/profile":
       return visible(id, sid);
+    case "GET admin/profile-benchmark":
+      // One PostgreSQL 18.6 run on the six-student seed, with plan excerpts.
+      return {
+        mode: "static",
+        is_reference: true,
+        source_ms: 1.506,
+        wide_ms: 0.045,
+        planning_source_ms: 16.85,
+        planning_wide_ms: 2.588,
+        speedup: 33.47,
+        row_count: 6,
+        source_plan_node: "Sort",
+        wide_plan_node: "Sort",
+        source_plan_text:
+          "参考计划节选\nSort  (cost=260.31..260.31 rows=2 width=746)\n  Sort Method: quicksort  Memory: 27kB\n  Buffers: shared hit=29\n  ->  Merge Left Join  (cost=236.79..260.30 rows=2 width=746)",
+        wide_plan_text:
+          "参考计划节选\nSort  (cost=1.14..1.15 rows=6 width=746)\n  Sort Key: composite_profile_score DESC\n  Sort Method: quicksort  Memory: 27kB\n  ->  Seq Scan on mv_student_profile_wide  (cost=0.00..1.06 rows=6 width=746)",
+        note: "当前为 GitHub Pages 静态演示参考数据；在本地启动并连接 PostgreSQL 18 实库即可执行真实 EXPLAIN (ANALYZE, FORMAT JSON) 对比。",
+      };
     case "GET admin/overview":
       return {
         terms,

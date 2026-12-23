@@ -23,6 +23,16 @@ globalThis.fetch = async url => {
 const initial=await api("system/status");
 assert.equal(initial.mode, "static");
 assert.equal(initial.table_count, 26);
+const ref = await api("admin/profile-benchmark");
+assert.equal(ref.mode, "static");
+assert.equal(ref.is_reference, true);
+assert.equal(ref.row_count, 6);
+assert.match(ref.note, /静态演示参考数据/);
+assert.equal(ref.speedup, Number((ref.source_ms / ref.wide_ms).toFixed(2)));
+for (const key of ["source","wide"]) {
+  assert.ok(ref["planning_"+key+"_ms"] > 0 && ref[key+"_ms"] > 0);
+  assert.ok(ref[key+"_plan_text"].includes(ref[key+"_plan_node"]));
+}
 await assert.rejects(api("system/db-connect",{}), /PostgreSQL 18/);
 const results=[];
 for(const [path, body, method, expected] of JSON.parse(readFileSync(0,"utf8"))){
@@ -33,6 +43,9 @@ for(const [path, body, method, expected] of JSON.parse(readFileSync(0,"utf8"))){
     results.push(null);
   }
 }
+const logs = await api("admin/access-logs");
+assert.ok(logs[0].effective_visibility.startsWith("BASIC:MASKED|GRADES:MASKED|"));
+assert.ok(logs[1].effective_visibility.startsWith("BASIC:HIDDEN|GRADES:HIDDEN|"));
 await resetStaticState();
 assert.deepEqual(await api("system/status"),initial);
 assert.equal(loads,1);

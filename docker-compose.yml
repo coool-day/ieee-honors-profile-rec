@@ -1,0 +1,38 @@
+name: ieee-profile-rec
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ieee_profile_rec
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      # Public default for local coursework only. Change before any non-local use.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ieee_lab4_local_demo}
+      TZ: Asia/Shanghai
+    volumes:
+      # PostgreSQL 18 stores PGDATA in the versioned subdirectory 18/docker.
+      - pgdata:/var/lib/postgresql
+      - ./database_design/01_schema_pgsql.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database_design/02_objects_pgsql.sql:/docker-entrypoint-initdb.d/02_objects.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ieee_profile_rec
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-ieee_lab4_local_demo}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  pgdata:

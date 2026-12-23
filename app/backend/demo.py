@@ -6,6 +6,12 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from database_design.model import model, read
 
+PROFILE_SOURCE = next(
+    view["sql"].split(" AS\n", 1)[1].removesuffix(";")
+    for view in model()["materialized_views"]
+    if view["name"] == "mv_student_profile_wide"
+)
+
 
 def translate(sql):
     sql = re.sub(r"^COMMENT ON .*?;$", "", sql, flags=re.MULTILINE)
@@ -107,7 +113,7 @@ def initialize(db):
         db.run(f"""CREATE TRIGGER touch_{table} AFTER UPDATE ON {table}
             BEGIN UPDATE {table} SET updated_at=CURRENT_TIMESTAMP WHERE rowid=NEW.rowid; END""")
     db.conn.executescript(translate(read("03").split("-- 第二部分")[0]))
-    mv = translate(m["materialized_views"][0]["sql"].split(" AS\n", 1)[1])
+    mv = translate(PROFILE_SOURCE)
     mv = mv.replace(
         "'is_verified', ranked.is_verified",
         "'is_verified', json(iif(ranked.is_verified,'true','false'))",
@@ -225,8 +231,13 @@ def visible(db, mid, sid):
     grades, contact = "COURSE_GRADES", "CONTACT_INFO"
     summary = "|".join(
         k + ":" + levels[v]
-        for k, v in zip(
-            ["GRADES", "AWARDS", "RESEARCH", "TAGS", "CONTACT"], list(levels)[1:]
+        for k, v in (
+            ("BASIC", "BASIC_PROFILE"),
+            ("GRADES", grades),
+            ("AWARDS", "COMPETITION_AWARDS"),
+            ("RESEARCH", "RESEARCH_OUTPUTS"),
+            ("TAGS", "TAG_DETAILS"),
+            ("CONTACT", contact),
         )
     )
     db.run(

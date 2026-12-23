@@ -801,7 +801,20 @@ td {
 .field code {
   color: #566a8f;
 }
-.dict pre {
+.benchmark .chart {
+  height: 192px;
+}
+.benchmark .compact .chart {
+  height: 135px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.dict pre,
+.plans pre {
   font-size: 12px;
   white-space: pre-wrap;
   word-break: break-word;
@@ -810,6 +823,12 @@ td {
   color: #e0eaff;
   border-radius: 8px;
   margin-top: 8px;
+}
+.plans pre {
+  height: 192px;
+  overflow: auto;
+  white-space: pre;
+  line-height: 1.7;
 }
 .dict details {
   margin-top: 14px;

@@ -49,6 +49,33 @@
 | [本地运行指南](app/README.md) · [原始验收记录](app/VERIFICATION.md) | FastAPI、React、SQLite、PostgreSQL 18 与三份 SQL 校验值 |
 | [导出脚本](app/scripts/export_static_snapshot.py) · [浏览器 API](app/frontend/src/staticApi.ts) · [部署工作流](.github/workflows/deploy-pages.yml) | 从内存演示库生成可复现的 JSON，推送到 main 后由 GitHub Actions 构建并部署 |
 
+## Docker Compose 一键部署（推荐）
+
+在仓库根目录启动 Docker，运行以下命令。
+
+```sh
+docker compose up -d --build
+```
+
+打开 [本地工作台](http://127.0.0.1:8000)，确认顶部显示「PostgreSQL 18 实库」。首次启动时，数据库在空卷中依次执行 01 和 02，应用确认 `student` 为空后才调用 `seed_pg.py`。运行 `docker compose down` 停止服务并保留数据。已有卷不会自动重放 SQL。
+
+仅应用端口绑定到本机。默认口令公开，仅供本机课程演示。可在首次启动前通过环境变量 `POSTGRES_USER` 和 `POSTGRES_PASSWORD` 覆盖，切勿提交密钥或对外开放未鉴权的应用。
+
+在管理端展开性能对比卡片，查看相同降序排序下的源表聚合与物化视图直查计划。`GET /api/admin/profile-benchmark` 在 PostgreSQL 18 中分别报告执行和规划时间，加速比只比较执行时间，不含宽表刷新开销。SQLite 模式显示 20 次查询的中位数，Pages 展示固定参考值。六人样例的结果仅用于说明本次查询。
+
+## Gitee 双仓镜像同步步骤
+
+实验四指南第 9 项要求提交仓库地址。先在 Gitee 创建同名空仓库，将下方 `<你的用户名>` 替换为实际账号，在仓库根目录执行。
+
+```sh
+git remote add gitee https://gitee.com/<你的用户名>/ieee-honors-profile-rec.git
+git push gitee main
+```
+
+后续提交后分别执行 `git push origin main` 和 `git push gitee main`。用 `git ls-remote origin refs/heads/main` 和 `git ls-remote gitee refs/heads/main` 核对两端提交号，再将 Gitee 仓库链接填入报告。
+
+选题 12 已确认采用 **PostgreSQL 18**。画像宽表使用原生物化视图及其刷新机制，MySQL 8.0 无法直接执行本项目的物化视图 DDL。
+
 ## 本地启动
 
 在 Windows 安装 Python、Node.js 22.12+（Vite 7 要求 `^20.19.0 || >=22.12.0`）和 npm，在项目根目录打开 PowerShell。首次运行需联网安装依赖并构建前端。
@@ -61,10 +88,10 @@
 
 ### 初始化 PostgreSQL 18
 
-**仅对新建的空实验库执行以下命令。** 01 脚本含 `DROP CASCADE`，会删除同名对象。已有完整实验库时直接使用顶部数据库徽章连接。先运行一次启动脚本创建 Python 环境，停止服务后按本机安装位置调整 `$psql`，在提示时交互输入密码。
+**仅对新建的空实验库执行以下命令。** 01 脚本含 `DROP CASCADE`，会删除同名对象。已有完整实验库时直接使用顶部数据库徽章连接。先运行一次启动脚本创建 Python 环境，停止服务后将 PostgreSQL 18 的 `bin` 目录加入 PATH 或设置 `IEEE_PG_BIN`，在提示时交互输入密码。
 
 ```powershell
-$psql = 'D:\PostgreSQL\bin\psql.exe'
+$psql = if ($env:IEEE_PG_BIN) { Join-Path $env:IEEE_PG_BIN 'psql.exe' } else { 'psql.exe' }
 & $psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE ieee_profile_rec ENCODING 'UTF8';"
 if ($LASTEXITCODE -ne 0) { throw '请检查数据库名及权限，停止初始化' }
 & $psql -h 127.0.0.1 -U postgres -d ieee_profile_rec -v ON_ERROR_STOP=1 -f .\database_design\01_schema_pgsql.sql
