@@ -4,7 +4,7 @@
 
 schema 数组依次统计物理表、CDM 核心实体、关联、物化视图、常规视图、独立性能索引、触发器组、业务例程和外键。
 
-隔离实库测试先在可回滚事务中复现原 03 的 CALL 参数错误，再通过 seed_pg.py 兼容执行全部验证段，最后重新初始化空实验库进行逐条对照和 API 测试。01 保持原样，更新后的 02 和 03 哈希见文末。
+隔离 PostgreSQL 18.6 测试分别在空表中执行完整 03、`seed_pg.py --verify` 和默认初始化。前两项演示审批、推荐反馈及权限变更。默认模式只用 03 的初始化段和验证 (d) 中的回放块，保留两条待审申请。01 和 02 的 SHA-256 保持不变。
 
 ## 环境与静态检查
 
@@ -26,81 +26,49 @@ reverse_sql_to_pdm.vbs ASCII PASS {'Sub': 0, 'Function': 2, 'If': 10}
 03_system_db_architecture SVG + PNG 3330x1905 variance=6657.02 PASS
 ```
 
-## 前端生产构建
+## 四学期回放
 
-```text
-> build
-> tsc --noEmit && node build.mjs
+在 PostgreSQL 中，种子脚本按上海时区的认证日期恢复历史标签。SQLite 使用同一日期的文本前缀。两者都在当前学期恢复全部剩余标签，逐学期通过成绩触发器同步 GPA、学分并刷新画像。四张暂存表经检查为空后删除。
 
-vite v7.3.8 building client environment for production...
-transforming...
-✓ 2332 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.47 kB │ gzip:   0.35 kB
-dist/assets/index-BIHFJr5X.css   19.77 kB │ gzip:   5.90 kB
-dist/assets/index-wy0GtGvb.js   824.77 kB │ gzip: 277.41 kB
-✓ built in 8.48s
-dist/index.html PASS
-```
+| 陆明远 | GPA | 学分 | 课程 | 技能 | 竞赛 | 科研 | 综合 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2024-FALL | 4.08 | 4.0 | 92.00 | 85.00 | 9.00 | 0.00 | 50.65 |
+| 2025-SPRING | 4.23 | 12.0 | 94.43 | 86.00 | 22.00 | 0.00 | 54.23 |
+| 2025-FALL | 4.18 | 19.5 | 93.86 | 88.00 | 88.00 | 36.00 | 76.76 |
+| 2026-SPRING | 4.19 | 22.5 | 94.14 | 88.00 | 88.00 | 86.00 | 89.34 |
 
-## SQLite、API 与 Edge
+- 2024 级课程排名从第一学期到第二学期发生交叉。陆明远从第 2 升至第 1，林雨桐从第 1 降至第 2，分数从 95.00 变为 92.67。
+- 何致远从 2025 秋开始修课。入学前两期的快照均为零分。已认证的课程标签不参与技能回退，四期技能分均为 0.00。
+- 两份课程认证已通过，陆明远的 `SKILL_PG_DB` 和何致远的 `COMP_ALGO` 仍待审。共 8 门课、4 场开放竞赛、2 场历史竞赛。
 
-```text
-SQLite GPA/credits INSERT UPDATE DELETE PASS
-demo GET / 200 HTML | schema [26, 19, 7, 1, 3, 6, 3, 4, 47]
-radar {'course': 94.14, 'skill': 88.0, 'competition': 88.0, 'research': 86.0} snapshots=2
-PENDING -> APPROVED verified=True | REJECTED | repeat=409 | refresh=6
-DISMISS/FAVORITE ranks 1,2 -> 2,1 | scores 86.39 89.07
-COURSE_GRADES=HIDDEN visible_gpa=[已隐藏] log +1 | priority PASS
-snapshots=6 | weight recompute=24 PASS
-Edge desktop + mobile | student / mentor / admin / CDM LDM PDM PASS
-STOP 34821 listening=False
-```
+## 构建与自动验收
 
-## 隔离 PostgreSQL 18 与兼容性验证
+`npm.cmd run build` 通过 TypeScript 检查和 Vite 生产构建。静态测试另在临时目录构建 Pages 子路径。静态导出包含 26 张表，JSON 往返校验通过，共 232376 字节。
 
-```text
-PG 180006
-03 unchanged: 0A000 cannot use subquery in CALL argument
-03 (a) rows=[6]
-03 (b) rows=[1]
-03 (c) rows=[19, 6]
-03 (d) rows=[8]
-03 (e) rows=[12]
-03 (f) rows=[3]
-03 (g) rows=[1, 1, 1, 3]
-12/12 snapshots match
-72/72 demo and PostgreSQL scores, targets and ranks match
-postgres GET / 200 HTML | schema [26, 19, 7, 1, 3, 6, 3, 4, 47]
-radar {'course': 94.14, 'skill': 88.0, 'competition': 88.0, 'research': 86.0} snapshots=2
-PENDING -> APPROVED verified=True | REJECTED | repeat=409 | refresh=6
-DISMISS/FAVORITE ranks 1,2 -> 2,1 | scores 86.39 89.07
-COURSE_GRADES=HIDDEN visible_gpa=[已隐藏] log +1 | priority PASS
-snapshots=6 | weight recompute=24 PASS
-postgres -> demo PASS
-STOP 3599 listening=False
-PG STOP 6928 listening=False
-```
+| 测试 | 核验结果 |
+| --- | --- |
+| `smoke.py --browser` | SQLite 成绩触发器增删改、4 学期、24 份快照、96 条维度记录、72 条推荐、重复审批 409、快照重算 6 人、权重重算 24 条、学生切换与五个页面通过 |
+| `postgres_smoke.py` | 03 独立执行成功。七组查询行数依次为 [6]、[1]、[19, 6]、[16]、[12]、[3]、[1, 1, 1, 3]。与 SQLite 对照 24/24 份快照的 GPA、学分、综合分、维度和排名，以及 72/72 条推荐的目标、分数与排名 |
+| `static_parity.py` | 静态模式与 SQLite 的 98/98 个请求一致，含 72/72 条推荐的分项、总分、排名与理由，以及 GPA 门槛和过期授权验证 |
+| `static_smoke.py` | 4 学期图表、重排、隐私、标签、权重更新、转化表、26/26/27 个模型节点、导出及重置通过。控制台、页面、请求和 HTTP 错误均为 0，无后端 API 请求 |
 
-## 反馈、课程认证与隐私回归
+三种模式分别在 Edge 中验算 6 名学生的 24 个维度分、6 个综合分和 72 个推荐总分。评分页在 1440 和 390 像素宽度下均无横向溢出，两个 ECharts 图表正常显示。页面按明细重算画像，推荐总分按返回的分项和当前权重验算。
 
-- 同一组 24 条竞赛推荐，在两条推荐上产生 5 次反馈。原连接的平均分为 54.40，修复后为 50.16，与直接查询 `rec_result` 一致。重排测试中，6 次反馈对应 2 次曝光、1 次点击、1 次收藏、1 次投递、1 次忽略，平均分 50.11，点击率 50%，投递率 4.17%。
-- 19 个标签覆盖课程 3、技能 5、竞赛 1、科研 10。两份课程认证已通过，保留两份待审批申请。课程标签不参与技能分回退计算。
-- 陆明远春秋两期综合分为 68.10、89.34，技能分均为 88.00。六名学生的 12 份快照逐项比对 GPA、学分、综合分与四维分数和排名。
-- 隐藏基础学籍后，导师列表和授权画像中的 `major_track` 均返回 `[已隐藏]`。
+## 反馈与隐私回归
 
-## 静态演示与报告插图
+- 陆明远的学科竞赛推荐中，美国大学生数学建模竞赛 88.64 分、ICPC 87.87 分。依次忽略与收藏，重算后 ICPC 89.07 分居首，数学建模 86.39 分居次。
+- 两条推荐产生 6 次反馈，含 2 次曝光、1 次点击、1 次收藏、1 次投递、1 次忽略。竞赛推荐总数仍为 24，均分 53.92 与直接查询一致，点击率 50%，投递率 4.17%。
+- 隐藏基础学籍后，导师列表和授权画像中的 `major_track` 均返回 `[已隐藏]`。隐藏课程成绩后，GPA 隐藏并新增一条访问日志。
 
-`export_static_snapshot.py` 导出 26 张表，JSON 往返校验通过。`static_parity.py` 的 98/98 个请求和 72/72 条推荐与 SQLite 一致。`static_smoke.py` 验证了整数排名刻度、四类标签、驳回时不提交分数、转化表列、隐私日志、26/26/27 个模型节点及导出和重置。控制台错误、页面错误、失败请求、HTTP 错误与 API 请求均为 0。
+## 报告插图
 
-报告导出脚本校验了 11 张 PNG。图 9 与 CDM 原图逐字节一致。
+报告导出脚本刷新 12 张 PNG 和图注索引，逐张检查格式、尺寸和像素方差。图 4 展示四学期演变，图 12 展示 PostgreSQL 实库中的竞赛反馈重排验算。插图保留在本地忽略目录。
 
 ## SQL 的 SHA-256
 
 ```text
 01_schema_pgsql.sql  00C787A4A08F72E3F7E867ADF687C120CB10CF8443D1F8100C6537317B137218
 02_objects_pgsql.sql  81DC19BEB1EEBBA37D5DD73E6D9A28D2D5195E31E5E6C3E9DD2A28C5E9FD1EE6
-03_seed_and_verify_pgsql.sql  FABF5EB94A627E9BABC451448240FD9D15FC0FD400525742FC7117B416E625B1
+03_seed_and_verify_pgsql.sql  D0EF52C67CF9783A472A67FED0BEABB229F58076AB7875E74831162310D438DD
 ```
 

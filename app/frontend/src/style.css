@@ -131,7 +131,7 @@ main {
 }
 nav {
   align-self: stretch;
-  gap: clamp(12px, 2.7vw, 46px);
+  gap: clamp(12px, 1.75vw, 30px);
 }
 nav a {
   color: #53627a;
@@ -834,7 +834,7 @@ td {
 .dict details {
   margin-top: 14px;
 }
-@media (max-width: 1160px) {
+@media (max-width: 1240px) {
   .bar,
   main {
     width: 95%;
@@ -873,7 +873,7 @@ td {
     grid-template-columns: 1fr 280px;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .bar {
     flex-wrap: wrap;
     gap: 8px;
@@ -885,6 +885,8 @@ td {
     justify-content: space-evenly;
     height: 44px;
   }
+}
+@media (max-width: 960px) {
   .hero {
     flex-direction: column;
     align-items: stretch;
@@ -958,8 +960,14 @@ td {
     gap: 3px;
     padding-left: 7px;
   }
+  nav {
+    gap: 4px;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
   nav a {
-    font-size: 14px;
+    padding: 0 2px;
+    font-size: 13px;
   }
   .tabs {
     gap: 10px;
@@ -1038,5 +1046,275 @@ td {
   }
   .work h1 {
     font-size: 21px;
+  }
+}
+
+.score-link {
+  font-size: 13px;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.score-link:hover {
+  text-decoration: underline;
+}
+.scoring {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.score-banner {
+  background:
+    radial-gradient(ellipse at 88% 110%, #2a74f0, transparent 58%),
+    linear-gradient(114deg, #102e83, #1e46ba);
+  color: white;
+  border: 0;
+}
+.score-banner h1 {
+  color: white;
+  letter-spacing: 1px;
+}
+.score-banner p {
+  margin-top: 4px;
+  color: #deecff;
+}
+.formula-grid,
+.math-split,
+.rule-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.scoring h3,
+.math-check strong,
+.sources,
+.weight-key,
+.weight-key span,
+.coefficients,
+.math-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scoring h3 svg {
+  width: 18px;
+  height: 18px;
+}
+.formula-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.formula-card h3 {
+  font-size: 17px;
+}
+.equation {
+  font-size: 14px;
+  color: #1d407d;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.coefficients,
+.sources,
+.math-check,
+.weight-key {
+  flex-wrap: wrap;
+}
+.coefficients span {
+  background: #f1f5fc;
+  color: #415677;
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+.ledger {
+  flex: 1;
+  color: #425573;
+  font-size: 13px;
+}
+.ledger div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.ledger b {
+  white-space: nowrap;
+  color: #293c60;
+}
+.ledger div:last-child b {
+  white-space: normal;
+  text-align: right;
+}
+.ledger div:last-child {
+  border-top: 1px dashed #dae3f2;
+  margin-top: 5px;
+  padding-top: 8px;
+  color: #253959;
+}
+.math-check {
+  border-radius: 8px;
+  background: #f4f7fc;
+  padding: 10px 13px;
+  color: #536785;
+  font-size: 12px;
+  column-gap: 20px;
+}
+.math-check span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.math-check b {
+  color: #1b3568;
+  font-size: 17px;
+}
+.math-check strong {
+  margin-left: auto;
+  gap: 4px;
+  color: #037a63;
+  background: #dcf7ee;
+  padding: 3px 8px;
+  border-radius: 14px;
+}
+.math-check[data-match="false"] strong {
+  color: #a14b10;
+  background: #ffecd9;
+}
+.sources {
+  font-size: 11px;
+  color: #536785;
+  gap: 6px;
+}
+.sources code + code {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.math-split {
+  align-items: center;
+  gap: 30px;
+}
+.math-split > div {
+  min-width: 0;
+}
+.weight-key {
+  gap: 15px;
+  margin-top: 16px;
+  color: #445777;
+  font-size: 13px;
+}
+.weight-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.composite .chart {
+  height: 36px;
+  background: #f3f6fc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.composite .equation,
+.rec-arithmetic .equation {
+  margin: 12px 0;
+}
+.snapshot-note,
+.rule-grid > div {
+  background: #f6f9fe;
+  border: 1px solid #e5edf9;
+  padding: 16px;
+  border-radius: 10px;
+}
+.snapshot-note,
+.rule-grid,
+.rec-arithmetic {
+  color: #445777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.scoring h3 {
+  color: #1d3153;
+}
+.snapshot-note code,
+.rule-grid p,
+.snapshot-note p,
+.rec-arithmetic p:last-child {
+  display: block;
+  margin-top: 7px;
+}
+.snapshot-note code,
+.lineage code {
+  color: #254e94;
+  font-size: 12px;
+}
+.rule-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 24px;
+  gap: 14px;
+}
+.rule-grid svg {
+  color: var(--blue);
+}
+.rec-math .chart {
+  height: 208px;
+}
+.rec-math select {
+  width: min(430px, 100%);
+  text-overflow: ellipsis;
+}
+.lineage table {
+  table-layout: fixed;
+}
+.lineage th:first-child {
+  width: 23%;
+}
+.lineage th:nth-child(2) {
+  width: 43%;
+}
+@media (max-width: 960px) {
+  .formula-grid,
+  .math-split,
+  .rule-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .scoring {
+    gap: 14px;
+  }
+  .math-check {
+    column-gap: 12px;
+  }
+  .math-check span {
+    gap: 4px;
+  }
+  .math-check b {
+    font-size: 15px;
+  }
+  .math-check strong {
+    margin-left: 0;
+  }
+  .weight-key {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .weight-key span {
+    gap: 4px;
+  }
+  .lineage thead {
+    display: none;
+  }
+  .lineage tr,
+  .lineage td {
+    display: block;
+  }
+  .lineage tr {
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .lineage td {
+    padding: 3px 0;
+    border: 0;
   }
 }

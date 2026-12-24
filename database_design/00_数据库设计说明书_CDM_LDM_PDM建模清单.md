@@ -200,10 +200,8 @@ $psql = if ($env:IEEE_PG_BIN) { Join-Path $env:IEEE_PG_BIN 'psql.exe' } else { '
 & $psql -h 127.0.0.1 -U postgres -d ieee_profile_rec -v ON_ERROR_STOP=1 -f .\database_design\01_schema_pgsql.sql
 & $psql -h 127.0.0.1 -U postgres -d ieee_profile_rec -v ON_ERROR_STOP=1 -f .\database_design\02_objects_pgsql.sql
 
-# 3. 导入测试数据（推荐：兼容 PostgreSQL 18.6 对 CALL 子查询参数的限制）
+# 3. 导入测试数据并生成全班快照和推荐
 .\app\.venv\Scripts\python.exe .\app\seed_pg.py
 ```
 
-> **PostgreSQL 18.6 兼容性说明**：原脚本 `03_seed_and_verify_pgsql.sql` 验证段 `(d)/(e)/(f)` 中直接把标量子查询放进 `CALL` 参数（如 `CALL sp_create_term_snapshots((SELECT ...))`），在 PostgreSQL 18.6 下会触发 `0A000 cannot use subquery in CALL argument`。为保持三份原始 SQL 不变，请使用 [seed_pg.py](../app/seed_pg.py)：
-> - **初始化演示库**（保留 2 张待审申请并生成两期快照与全班当期推荐）：`.\app\.venv\Scripts\python.exe .\app\seed_pg.py`
-> - **执行完整 7 组验证**（先求值整数 ID 再调用过程并打印验证结果，与上面命令二选一避免重复插入）：`.\app\.venv\Scripts\python.exe .\app\seed_pg.py --verify`
+在空表上使用 [seed_pg.py](../app/seed_pg.py) 时，默认保留 2 张待审申请，按四学期回放生成 24 份快照与全班 72 条当期推荐。若需完整执行 03 的七组验证，在最后一条命令后加 `--verify`。验证段通过局部变量向存储过程传入 ID，可在 PostgreSQL 18.6 直接执行。验证会改变审批、推荐、反馈及隐私记录，两种方式只选一种。

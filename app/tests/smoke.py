@@ -10,6 +10,7 @@ import time
 from contextlib import contextmanager
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -69,6 +70,54 @@ def call(url, path, body=None, method=None, expected=200):
         return None
 
 
+def check_history(profiles, overview):
+    terms = ["2024-FALL", "2025-SPRING", "2025-FALL", "2026-SPRING"]
+    assert [t["term_code"] for t in overview["terms"] if t["is_current"]] == terms[-1:]
+    assert overview["snapshots"] == 24 and overview["recommendations"] == 72
+    for item in profiles:
+        history = item["snapshots"]
+        assert [t["term_code"] for t in history] == terms
+        assert all(
+            len(s["dimensions"]) == 4
+            and all(d["grade_rank"] >= 1 for d in s["dimensions"])
+            for s in history
+        )
+        enrolled = terms[2:] if item["wide"]["grade_year"] == 2025 else terms
+        assert {c["term_code"] for c in item["courses"]} == set(enrolled)
+        assert len({(c["term_id"], c["course_id"]) for c in item["courses"]}) == len(
+            item["courses"]
+        )
+
+    def series(index, category, key="dim_score"):
+        return [
+            float(d[key])
+            for s in profiles[index]["snapshots"]
+            for d in s["dimensions"]
+            if d["category_code"] == category
+        ]
+
+    assert [float(s["composite_score"]) for s in profiles[0]["snapshots"]] == [
+        50.65,
+        54.23,
+        76.76,
+        89.34,
+    ]
+    assert series(0, "SKILL") == [85, 86, 88, 88]
+    assert series(0, "COMPETITION") == [9, 22, 88, 88]
+    assert series(0, "RESEARCH") == [0, 0, 36, 86]
+    assert series(0, "COURSE", "grade_rank")[:2] == [2, 1]
+    assert series(1, "COURSE", "grade_rank")[:2] == [1, 2]
+    assert series(5, "SKILL") == [0] * 4
+    assert all(
+        float(d["dim_score"]) == 0
+        for s in profiles[5]["snapshots"][:2]
+        for d in s["dimensions"]
+    )
+    print(
+        "4 terms | 24 snapshots | 96 dimensions | skill 85/86/88/88 | course crossover PASS"
+    )
+
+
 def smoke(url, mode="demo"):
     def api(*args, **kw):
         return call(url, *args, **kw)
@@ -86,9 +135,9 @@ def smoke(url, mode="demo"):
         "student": 6,
         "mentor": 4,
         "academic_admin": 1,
-        "academic_term": 2,
-        "course": 6,
-        "competition": 4,
+        "academic_term": 4,
+        "course": 8,
+        "competition": 6,
         "research_project": 5,
         "tag_definition": 19,
         "tag_audit_request": 4,
@@ -141,12 +190,17 @@ def smoke(url, mode="demo"):
         p["wide"]["full_name"] == "陆明远"
         and float(p["wide"]["cumulative_gpa"]) == 4.19
     )
-    assert [t["term_code"] for t in p["snapshots"]] == ["2025-SPRING", "2025-FALL"]
-    assert all(
-        len(s["dimensions"]) == 4 and all(d["grade_rank"] >= 1 for d in s["dimensions"])
-        for s in p["snapshots"]
-    )
-    assert [float(s["composite_score"]) for s in p["snapshots"]] == [68.1, 89.34]
+    profiles = [p] + [api(f"student/{sid}/profile") for sid in range(2, 7)]
+    overview = api("admin/overview")
+    check_history(profiles, overview)
+    current = next(t for t in overview["terms"] if t["is_current"])
+    for item in profiles:
+        rows = api(f"student/{item['wide']['student_id']}/recommendations")
+        assert {r["term_id"] for r in rows} == {current["term_id"]}
+        assert len(rows) == 12 and all(
+            sum(r["target_type"] == kind for r in rows) == 4
+            for kind in ("MENTOR", "PROJECT", "COMPETITION")
+        )
     assert len(p["tag_tree"]) == 19 and max(t["depth"] for t in p["tag_tree"]) == 3
     courses = {
         t["tag_code"]: t for t in p["tag_tree"] if t["category_code"] == "COURSE"
@@ -157,7 +211,7 @@ def smoke(url, mode="demo"):
         t["depth"] == 2 and t["parent_tag_id"] == root["tag_id"]
         for t in courses.values()
     )
-    freshman = api("student/6/profile")
+    freshman = profiles[-1]
     for student in (p, freshman):
         assert any(
             t["tag_code"] == "COURSE_ALGO_HONORS" and t["is_verified"]
@@ -169,8 +223,14 @@ def smoke(url, mode="demo"):
         )
     assert float(freshman["wide"]["skill_dim_score"]) == 0
     assert list(map(float, p["radar"].values())) == [94.14, 88, 88, 86]
-    print("radar", p["radar"], "snapshots=2")
-    assert api("admin/overview")["pending"] == 2
+    print("radar", p["radar"], "snapshots=24 recommendations=72")
+    assert overview["pending"] == 2
+    assert {
+        (item["wide"]["student_no"], a["tag_code"])
+        for item in profiles
+        for a in item["audits"]
+        if a["audit_status"] == "PENDING"
+    } == {("2024010001", "SKILL_PG_DB"), ("2025010006", "COMP_ALGO")}
 
     def submit(tag):
         a = api(
@@ -202,6 +262,10 @@ def smoke(url, mode="demo"):
 
     before = score()
     a, b = list(before)[:2]
+    assert [(before[k]["rec_rank"], before[k]["target_name"]) for k in (a, b)] == [
+        (1, "美国大学生数学建模竞赛"),
+        (2, "ICPC 国际大学生程序设计竞赛亚洲区域赛"),
+    ]
     assert [float(before[k]["total_score"]) for k in (a, b)] == [88.64, 87.87]
     for rec, action in [(a, "DISMISS"), (b, "FAVORITE")]:
         api(f"recommendations/{rec}/feedback", {"action_type": action})
@@ -284,7 +348,7 @@ def smoke(url, mode="demo"):
     assert visit()["major_track"] == "[已隐藏]"
     assert api("mentor/1/students")[0]["major_track"] == "[已隐藏]"
     print("BASIC_PROFILE=HIDDEN major_track=[已隐藏] profile + directory PASS")
-    assert api("admin/snapshots/create", {"term_id": 2})["count"] == 6
+    assert api("admin/snapshots/create", {"term_id": current["term_id"]})["count"] == 6
     w = api("admin/weights")[0]
     w.update(w_tag_match=0.1, recalculate=True)
     diff = api("admin/weights/" + str(w["config_id"]), w, "PUT")
@@ -292,6 +356,36 @@ def smoke(url, mode="demo"):
         diff["after"]["count"] == 24 and diff["before"]["mean"] != diff["after"]["mean"]
     )
     print("snapshots=6 | weight recompute=24 PASS")
+
+
+def scoring_test(url):
+    from playwright.sync_api import sync_playwright
+    from scoring_browser import check_scoring
+
+    errors = []
+    with (
+        tempfile.TemporaryDirectory(dir=APP) as tmp,
+        patch.dict(os.environ, TEMP=tmp, TMP=tmp),
+        sync_playwright() as pw,
+    ):
+        browser = pw.chromium.launch(channel="msedge", headless=True)
+        try:
+            page = browser.new_page(viewport={"width": 1440, "height": 990})
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on(
+                "console",
+                lambda m: errors.append(m.text) if m.type == "error" else None,
+            )
+            page.on("requestfailed", lambda r: errors.append(r.url))
+            page.on(
+                "response", lambda r: errors.append(r.url) if r.status >= 400 else None
+            )
+            page.set_default_timeout(7000)
+            page.goto(url + "/scoring")
+            check_scoring(page, url + "/scoring")
+            assert not errors, errors
+        finally:
+            browser.close()
 
 
 def browser_test(url):
@@ -325,6 +419,19 @@ def browser_test(url):
 
                 p.locator("article").first.wait_for()
                 shot("desktop")
+                click("公开算分规则 →")
+                p.locator(".formula-card").first.wait_for()
+                p.get_by_label("切换学生").select_option("6")
+                p.locator(".score-banner").filter(has_text="何致远").wait_for()
+                click("学生端")
+                p.locator(".hero").filter(has_text="何致远").wait_for()
+                p.get_by_text("入学前的快照", exact=False).wait_for()
+                click("查看验算 →")
+                p.locator(".score-banner").filter(has_text="何致远").wait_for()
+                p.get_by_label("切换学生").select_option("1")
+                p.locator(".score-banner").filter(has_text="陆明远").wait_for()
+                click("学生端")
+                p.locator("article").first.wait_for()
                 click("年级排名")
                 click("科研课题")
                 click("收藏")
@@ -405,16 +512,16 @@ def check_sync():
             "UPDATE student_course_record SET grade_point=0,is_passed=false WHERE record_id=1"
         )
         assert (
-            totals()["total_credits"] == 10.5
+            totals()["total_credits"] == 18.5
             and totals()["cumulative_gpa"] < default["cumulative_gpa"]
         )
         db.run(
-            "UPDATE student_course_record SET grade_point=4.30,is_passed=true WHERE record_id=1"
+            "UPDATE student_course_record SET grade_point=4.08,is_passed=true WHERE record_id=1"
         )
         assert totals() == default
         db.run("""INSERT INTO student_course_record(student_id,course_id,term_id,numeric_score,grade_point)
             VALUES(1,6,2,88,3.70)""")
-        assert totals()["total_credits"] == 17.5
+        assert totals()["total_credits"] == 25.5
         db.run("DELETE FROM student_course_record WHERE student_id=1 AND course_id=6")
         assert totals() == default
     print("SQLite GPA/credits INSERT UPDATE DELETE PASS")
@@ -423,6 +530,8 @@ def check_sync():
 if __name__ == "__main__":
     with server() as url:
         check_sync()
+        if "--browser" in sys.argv:
+            scoring_test(url)
         smoke(url)
         if "--browser" in sys.argv:
             browser_test(url)

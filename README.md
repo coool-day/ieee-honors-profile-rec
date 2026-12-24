@@ -5,6 +5,7 @@
 [![学生端](https://img.shields.io/badge/学生端-画像与推荐-2258bf)](https://coool-day.github.io/ieee-honors-profile-rec/#/student)
 [![导师端](https://img.shields.io/badge/导师端-授权调阅-008678)](https://coool-day.github.io/ieee-honors-profile-rec/#/mentor)
 [![管理端](https://img.shields.io/badge/管理端-审核与统计-be6109)](https://coool-day.github.io/ieee-honors-profile-rec/#/admin)
+[![评分透明](https://img.shields.io/badge/评分透明-逐项验算-265df0)](https://coool-day.github.io/ieee-honors-profile-rec/#/scoring)
 [![建模工作台](https://img.shields.io/badge/建模工作台-CDM%20·%20LDM%20·%20PDM-7846b8)](https://coool-day.github.io/ieee-honors-profile-rec/#/modeling)
 
 从学生的课程、技能、竞赛和科研记录生成四维画像，按学期观察变化，再为学生推荐导师、科研课题与学科竞赛。导师调阅画像时，系统依次解析六个隐私域的权限，并记录实际生效的可见范围。
@@ -15,9 +16,10 @@
 
 | 入口 | 可以验证的行为 |
 | --- | --- |
-| [学生端](https://coool-day.github.io/ieee-honors-profile-rec/#/student) | 查看两个学期的维度分数和年级排名。在「学科竞赛」中对第一项点「不感兴趣」，收藏第二项，再点「重算推荐」。默认学生的两项排名会交换。 |
+| [学生端](https://coool-day.github.io/ieee-honors-profile-rec/#/student) | 查看从 2024 秋到 2026 春四个学期的维度分数和年级排名。在「学科竞赛」中对第一项点「不感兴趣」，收藏第二项，再点「重算推荐」。默认学生的两项排名会交换。 |
 | [导师端](https://coool-day.github.io/ieee-honors-profile-rec/#/mentor) | 先在学生端将全体导师的课程成绩设为隐藏，再调阅该学生。成绩栏显示「[已隐藏]」，每次调阅追加一条访问日志。 |
 | [管理端](https://coool-day.github.io/ieee-honors-profile-rec/#/admin) | 审批标签申请，刷新画像宽表，再回到学生端核对认证标签。还可生成学期快照、调整权重、查看转化率和访问日志。 |
+| [评分透明](https://coool-day.github.io/ieee-honors-profile-rec/#/scoring) | 切换学生，逐条核对四维画像与综合分，再选择推荐目标查看基础权重、反馈调节和实际总分。 |
 | [建模工作台](https://coool-day.github.io/ieee-honors-profile-rec/#/modeling) | 按业务域筛选图纸，搜索 `cumulative_gpa` 定位字段，点击节点查看约束和 SQL，导出 SVG 或 PNG。 |
 
 ## 数据库设计
@@ -101,7 +103,7 @@ if ($LASTEXITCODE -ne 0) { throw '创建数据库对象失败' }
 .\app\.venv\Scripts\python.exe .\app\seed_pg.py
 ```
 
-PostgreSQL 18.6 会拒绝原 03 验证段中直接作为 `CALL` 参数的子查询（`0A000`）。[seed_pg.py](app/seed_pg.py) 读取原文件，默认载入样例并调用过程生成快照和推荐。若需完整七组验证，请在空表上将最后一行替换为 `.\app\.venv\Scripts\python.exe .\app\seed_pg.py --verify`。它会先查询 ID 再调用过程。两种方式只选一种，避免重复导入。完成后重新启动应用，点击顶部徽章切换到 PostgreSQL 18。
+[seed_pg.py](app/seed_pg.py) 默认保留两份待审申请，按时间回放四组事实，生成 24 份学期快照和 72 条当前学期推荐。若需完整七组验证，请在空表上将最后一行替换为 `.\app\.venv\Scripts\python.exe .\app\seed_pg.py --verify`。验证模式会审批陆明远的申请，并写入示例反馈和隐私策略。两种方式只选一种，避免重复导入。完成后重新启动应用，点击顶部徽章切换到 PostgreSQL 18。
 
 ## 复现在线演示与验收
 

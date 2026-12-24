@@ -24,7 +24,7 @@ FIGURES = [
     ("03_modeling_pdm_inspector", "PDM 中的推荐结果表 rec_result 及其字段与约束"),
     (
         "04_student_radar_snapshots",
-        "陆明远（2024010001）的四维能力雷达图与春秋两学期画像演化",
+        "陆明远（2024010001）的四维能力雷达图与四学期画像演化（2024 秋至 2026 春）",
     ),
     ("05_student_rec_rerank", "忽略首项并收藏次项后，学科竞赛推荐的前两名互换"),
     (
@@ -36,6 +36,10 @@ FIGURES = [
     ("09_diagram_cdm_er", "学生画像与科研推荐系统概念实体联系图"),
     ("10_diagram_pdm_26tables", "PostgreSQL 18 物理数据模型与画像物化视图"),
     ("11_diagram_architecture", "系统分层与数据库对象协作关系"),
+    (
+        "12_scoring_transparency",
+        "评分透明页的四维逐行验算、竞赛反馈重排与 E-R 对象血缘",
+    ),
 ]
 
 
@@ -92,7 +96,7 @@ def capture(page, url, cfg):
     expect(page.locator(".hero")).to_contain_text("2024010001")
     expect(page.locator(".graphs canvas")).to_have_count(2)
     snaps = call(url, "student/1/profile")["snapshots"]
-    assert len(snaps) == 2 and snaps[0]["dimensions"] != snaps[1]["dimensions"]
+    assert len(snaps) == 4 and snaps[0]["dimensions"] != snaps[1]["dimensions"]
     shot(4, page.locator(".graphs"))
 
     status = call(
@@ -133,6 +137,12 @@ def capture(page, url, cfg):
     page.get_by_text("学籍 · 完整可见　成绩 · 隐藏").wait_for()
     expect(page.get_by_text("审批", exact=True)).to_have_count(2)
     shot(8)
+    click("评分透明")
+    page.locator(".rec-math .seg").get_by_text("学科竞赛").click()
+    expect(page.locator(".rec-arithmetic")).to_contain_text("89.07")
+    expect(page.locator('.math-check[data-match="true"]')).to_have_count(6)
+    expect(page.locator(".scoring canvas")).to_have_count(2)
+    shot(12)
     return result
 
 
@@ -140,7 +150,7 @@ def index(result, version):
     lines = [
         "# 实验四报告插图索引",
         "",
-        "图 1–8 由本机 Edge 在 1440 × 900 视口下以 2 倍像素密度采集。长页面保留完整内容，图 4、5 分别截取画像与推荐区域。图 9–11 直接复制自项目图纸目录。",
+        "图 1–8、12 由本机 Edge 在 1440 × 900 视口下以 2 倍像素密度采集。长页面保留完整内容，图 4、5 分别截取画像与推荐区域。图 9–11 直接复制自项目图纸目录。",
         "",
         "| 图号 | PNG | 像素 | 来源 | 建议 Word 图注 |",
         "| --- | --- | --- | --- | --- |",
@@ -157,7 +167,7 @@ def index(result, version):
             "SQLite 镜像"
             if n <= 4
             else f"PostgreSQL {version}"
-            if n <= 8
+            if n <= 8 or n == 12
             else "项目原图"
         )
         lines.append(
@@ -167,7 +177,7 @@ def index(result, version):
         "",
         "## 数据与复现",
         "",
-        "图 4 的春季快照由镜像按学期还原课程、获奖和科研事实，两期共用无学期标记的初始标签。图 5–8 使用同一隔离实库，依次完成 DISMISS、FAVORITE、重算、隐藏成绩、导师调阅和管理端审计。",
+        "图 4 按四个学期回放课程、获奖、科研记录与标签认证时间。图 5–8 和图 12 使用同一隔离实库，依次完成 DISMISS、FAVORITE、重算、隐藏成绩、导师调阅、管理端审计和评分验算。",
         "",
         f"图 8 的 PostgreSQL {version} 实测共 {result['row_count']} 行。源表聚合与宽表直查的执行时间分别为 {result['source_ms']} ms 和 {result['wide_ms']} ms，规划时间分别为 {result['planning_source_ms']} ms 和 {result['planning_wide_ms']} ms。按执行时间计算加速 {result['speedup']:.2f}×，不计刷新开销。该结果仅代表这次小样本测量。",
         "",

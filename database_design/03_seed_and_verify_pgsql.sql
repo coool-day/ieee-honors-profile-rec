@@ -13,8 +13,10 @@
 
 -- 1. 学期
 INSERT INTO academic_term (term_code, term_name, start_date, end_date, is_current) VALUES
+('2024-FALL',   '2024-2025学年秋季学期', DATE '2024-09-02', DATE '2025-01-12', FALSE),
 ('2025-SPRING', '2024-2025学年春季学期', DATE '2025-02-24', DATE '2025-07-06', FALSE),
-('2025-FALL',   '2025-2026学年秋季学期', DATE '2025-09-01', DATE '2026-01-18', TRUE);
+('2025-FALL',   '2025-2026学年秋季学期', DATE '2025-09-01', DATE '2026-01-18', FALSE),
+('2026-SPRING', '2025-2026学年春季学期', DATE '2026-02-23', DATE '2026-07-05', TRUE);
 
 -- 2. 系统账号（1 管理员 + 4 导师 + 6 学生）
 INSERT INTO sys_user (username, password_hash, user_role, email, phone, account_status) VALUES
@@ -59,44 +61,68 @@ INSERT INTO course (course_code, course_name, course_category, credits, departme
 ('IEEE301', '机器学习与统计推断',     'HONORS',   4.0, '计算机科学与技术系'),
 ('IEEE302', '现代密码学与隐私计算',   'ELECTIVE', 3.0, '网络空间安全系'),
 ('IEEE303', '操作系统与分布式架构',   'CORE',     4.0, '计算机科学与技术系'),
-('IEEE304', '机器人感知与嵌入式控制', 'PRACTICE', 3.0, '电子与信息工程系');
+('IEEE304', '机器人感知与嵌入式控制', 'PRACTICE', 3.0, '电子与信息工程系'),
+('IEEE101', '程序设计与离散数学',     'CORE',     4.0, '计算机科学与技术系'),
+('IEEE102', '线性代数与概率统计（荣誉）', 'HONORS', 4.0, '计算机科学与技术系');
 
 INSERT INTO student_course_record (student_id, course_id, term_id, numeric_score, grade_point, is_passed) VALUES
 -- 陆明远：成绩优秀
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE101'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 92.0, 4.08, TRUE),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE102'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 96.3, 4.30, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 95.0, 4.30, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE202'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   94.0, 4.20, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE301'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   92.0, 4.00, TRUE),
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE302'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   96.0, 4.30, TRUE),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT course_id FROM course WHERE course_code='IEEE302'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'),   96.0, 4.30, TRUE),
 -- 林雨桐
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE101'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 95.0, 4.30, TRUE),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE102'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 92.0, 4.00, TRUE),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE303'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 94.0, 4.20, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 91.0, 4.00, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE301'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   94.0, 4.20, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT course_id FROM course WHERE course_code='IEEE202'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   88.0, 3.70, TRUE),
 -- 吴浩宇
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT course_id FROM course WHERE course_code='IEEE101'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 90.0, 3.90, TRUE),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT course_id FROM course WHERE course_code='IEEE202'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 91.0, 4.00, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 89.0, 3.80, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT course_id FROM course WHERE course_code='IEEE302'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   95.0, 4.30, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT course_id FROM course WHERE course_code='IEEE303'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   93.0, 4.10, TRUE),
 -- 周可欣
+((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT course_id FROM course WHERE course_code='IEEE202'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 83.0, 3.30, TRUE),
+((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT course_id FROM course WHERE course_code='IEEE303'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 93.0, 4.10, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 87.0, 3.70, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT course_id FROM course WHERE course_code='IEEE304'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   96.0, 4.30, TRUE),
 -- 徐嘉伟
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 92.0, 4.00, TRUE),
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT course_id FROM course WHERE course_code='IEEE302'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 95.0, 4.30, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT course_id FROM course WHERE course_code='IEEE301'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 95.0, 4.30, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT course_id FROM course WHERE course_code='IEEE303'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   92.0, 4.00, TRUE),
 -- 何致远
+((SELECT student_id FROM student WHERE student_no='2025010006'), (SELECT course_id FROM course WHERE course_code='IEEE101'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 88.0, 3.70, TRUE),
+((SELECT student_id FROM student WHERE student_no='2025010006'), (SELECT course_id FROM course WHERE course_code='IEEE102'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 91.0, 4.00, TRUE),
 ((SELECT student_id FROM student WHERE student_no='2025010006'), (SELECT course_id FROM course WHERE course_code='IEEE201'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   86.0, 3.60, TRUE);
 
 -- 7. 学科竞赛与获奖
 INSERT INTO competition (comp_code, comp_name, comp_tier, organizer, min_grade_year, reg_deadline, comp_status, description) VALUES
+('IEEE-FRESHMAN-24', '校级程序设计新星赛', 'SCHOOL', '计算机科学与技术系', 2024, DATE '2024-11-10', 'CLOSED', '新生程序设计实践。'),
+('PROV-ALGO-25', '省级大学生算法设计与建模竞赛', 'PROVINCIAL', '省计算机学会', 2024, DATE '2025-04-20', 'CLOSED', '算法与建模综合实践。'),
 ('ICPC-EC',   'ICPC 国际大学生程序设计竞赛亚洲区域赛', 'INTERNATIONAL', 'ICPC Foundation', 2025, DATE '2026-04-30', 'OPEN', '算法与高强度编程团队竞赛。'),
 ('CISCN-26',  '全国大学生信息安全竞赛（作品赛）',      'NATIONAL',      '教育部教指委',     2025, DATE '2026-05-15', 'OPEN', '聚焦隐私计算、密码应用与系统安全作品研发。'),
 ('MCM-ICM',   '美国大学生数学建模竞赛',                'INTERNATIONAL', 'COMAP',           2025, DATE '2026-02-10', 'OPEN', '跨学科数学建模与英文学术写作竞赛。'),
 ('ROBOCON',   '全国大学生机器人大赛 ROBOCON',          'NATIONAL',      '共青团中央',       2025, DATE '2026-04-01', 'OPEN', '面向机器人控制、机器视觉与硬件协同工程挑战。');
 
 INSERT INTO student_competition_award (student_id, competition_id, term_id, award_tier, team_role, award_score, award_date, verified_by) VALUES
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT competition_id FROM competition WHERE comp_code='ICPC-EC'),  (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'FIRST',  'CORE',    88.0, DATE '2025-05-20', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
-((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT competition_id FROM competition WHERE comp_code='MCM-ICM'),  (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'FIRST',  'CAPTAIN', 86.0, DATE '2025-04-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
-((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT competition_id FROM competition WHERE comp_code='CISCN-26'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   'FIRST',  'CAPTAIN', 90.0, DATE '2025-11-10', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
-((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT competition_id FROM competition WHERE comp_code='ROBOCON'),  (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   'SECOND', 'CORE',    82.0, DATE '2025-10-25', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
-((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT competition_id FROM competition WHERE comp_code='MCM-ICM'),  (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'GRAND',  'CAPTAIN', 96.0, DATE '2025-04-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501'));
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT competition_id FROM competition WHERE comp_code='IEEE-FRESHMAN-24'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 'THIRD', 'MEMBER', 20.0, DATE '2024-12-08', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT competition_id FROM competition WHERE comp_code='IEEE-FRESHMAN-24'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 'SECOND', 'CORE', 35.0, DATE '2024-12-08', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT competition_id FROM competition WHERE comp_code='IEEE-FRESHMAN-24'), (SELECT term_id FROM academic_term WHERE term_code='2024-FALL'), 'FIRST', 'CAPTAIN', 44.0, DATE '2024-12-08', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT competition_id FROM competition WHERE comp_code='PROV-ALGO-25'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'THIRD', 'CORE', 20.0, DATE '2025-05-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT competition_id FROM competition WHERE comp_code='PROV-ALGO-25'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'SECOND', 'CORE', 30.0, DATE '2025-05-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT competition_id FROM competition WHERE comp_code='PROV-ALGO-25'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'SECOND', 'CORE', 38.0, DATE '2025-05-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT competition_id FROM competition WHERE comp_code='PROV-ALGO-25'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'FIRST', 'CAPTAIN', 40.0, DATE '2025-05-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT competition_id FROM competition WHERE comp_code='ICPC-EC'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 'FIRST', 'CORE', 66.0, DATE '2025-11-22', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT competition_id FROM competition WHERE comp_code='CISCN-26'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 'FIRST', 'CAPTAIN', 90.0, DATE '2025-11-10', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT competition_id FROM competition WHERE comp_code='ROBOCON'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 'SECOND', 'CORE', 82.0, DATE '2025-10-25', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT competition_id FROM competition WHERE comp_code='MCM-ICM'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 'FIRST', 'CAPTAIN', 60.0, DATE '2026-04-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT competition_id FROM competition WHERE comp_code='MCM-ICM'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 'GRAND', 'CAPTAIN', 72.0, DATE '2026-04-18', (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501'));
 
 -- 8. 科研课题与学生科研成果
 INSERT INTO research_project (project_code, mentor_id, project_title, project_level, required_gpa, recruit_quota, project_status, start_date, summary) VALUES
@@ -107,9 +133,13 @@ INSERT INTO research_project (project_code, mentor_id, project_title, project_le
 ('PRJ-SYS-KV',  (SELECT mentor_id FROM mentor WHERE staff_no='T201905'), 'RDMA 加速的分布式事务键值存储引擎',       'LAB_INTERNAL', 3.30, 1, 'ACTIVE',     DATE '2025-03-01', '探索持久化内存与零拷贝网络通信优化。');
 
 INSERT INTO student_research_output (student_id, project_id, term_id, output_type, output_title, venue_or_pub, author_order, quality_score, verified_by) VALUES
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT project_id FROM research_project WHERE project_code='PRJ-MPC-GNN'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   'PROJECT_REPORT', '高效3PC密态矩阵乘与异构图采样原型实现', 'IEEE荣誉班中期科研报告', 1, 86.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201905')),
-((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT project_id FROM research_project WHERE project_code='PRJ-LLM-RAG'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   'PAPER',          'Verifiable Multi-Hop Scientific Reasoning with Tool-Augmented Agents', 'EMNLP Findings (CCF-B)', 1, 95.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201801')),
-((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT project_id FROM research_project WHERE project_code='PRJ-FED-SEC'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'),   'OPEN_SOURCE',    'Rust-MPC-Toolkit: 面向安全的向量秘密共享开源库', 'GitHub (180+ Stars)', 1, 84.0, (SELECT mentor_id FROM mentor WHERE staff_no='T202011'));
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT project_id FROM research_project WHERE project_code='PRJ-SYS-KV'), (SELECT term_id FROM academic_term WHERE term_code='2025-SPRING'), 'PROJECT_REPORT', '事务存储实验数据采集与复现', '实验室阶段报告', 2, 32.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201905')),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT project_id FROM research_project WHERE project_code='PRJ-MPC-GNN'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 'PROJECT_REPORT', '图采样原型的性能基线测试', '实验室阶段报告', 2, 48.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201905')),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT project_id FROM research_project WHERE project_code='PRJ-LLM-RAG'), (SELECT term_id FROM academic_term WHERE term_code='2025-FALL'), 'PROJECT_REPORT', '文献检索评测集标注与复核', '实验室阶段报告', 3, 52.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201801')),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT project_id FROM research_project WHERE project_code='PRJ-LLM-RAG'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'), 'PROJECT_REPORT', '多智能体协作检索的消融实验', '实验室阶段报告', 1, 60.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201801')),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT project_id FROM research_project WHERE project_code='PRJ-MPC-GNN'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'),   'PROJECT_REPORT', '高效3PC密态矩阵乘与异构图采样原型实现', 'IEEE荣誉班中期科研报告', 1, 50.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201905')),
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT project_id FROM research_project WHERE project_code='PRJ-LLM-RAG'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'),   'PAPER',          'Verifiable Multi-Hop Scientific Reasoning with Tool-Augmented Agents', 'EMNLP Findings (CCF-B)', 1, 71.0, (SELECT mentor_id FROM mentor WHERE staff_no='T201801')),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT project_id FROM research_project WHERE project_code='PRJ-FED-SEC'), (SELECT term_id FROM academic_term WHERE term_code='2026-SPRING'),   'OPEN_SOURCE',    'Rust-MPC-Toolkit: 面向安全的向量秘密共享开源库', 'GitHub (180+ Stars)', 1, 84.0, (SELECT mentor_id FROM mentor WHERE staff_no='T202011'));
 
 -- 9. 四大标签分类与三层标签定义树
 INSERT INTO tag_category (category_code, category_name, base_weight, description) VALUES
@@ -153,17 +183,17 @@ INSERT INTO tag_definition (category_id, parent_tag_id, tag_code, tag_name, tag_
 
 -- 10. 学生、导师、课题、竞赛标签关联
 INSERT INTO student_tag (student_id, tag_id, source_type, proficiency_score, is_verified, verified_at) VALUES
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PYTORCH'),  'MENTOR_ENDORSED', 90.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_CPP_RUST'), 'SYSTEM_DERIVED',  86.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_GNN'),        'MENTOR_ENDORSED', 88.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_3PC_GRAPH'),  'MENTOR_ENDORSED', 92.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='COMP_ALGO'),      'SYSTEM_DERIVED',  85.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PYTORCH'),  'MENTOR_ENDORSED', 92.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM_AGENT'),  'MENTOR_ENDORSED', 91.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_CPP_RUST'), 'MENTOR_ENDORSED', 94.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_MPC'),        'ADMIN_ASSIGNED',  88.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_SLAM'),       'MENTOR_ENDORSED', 93.0, TRUE, NOW()),
-((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM'),        'MENTOR_ENDORSED', 96.0, TRUE, NOW());
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PYTORCH'),  'MENTOR_ENDORSED', 90.0, TRUE, '2025-12-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_CPP_RUST'), 'SYSTEM_DERIVED',  86.0, TRUE, '2025-06-15 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_GNN'),        'MENTOR_ENDORSED', 88.0, TRUE, '2025-12-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_3PC_GRAPH'),  'MENTOR_ENDORSED', 92.0, TRUE, '2026-04-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='COMP_ALGO'),      'SYSTEM_DERIVED',  85.0, TRUE, '2024-12-20 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PYTORCH'),  'MENTOR_ENDORSED', 92.0, TRUE, '2025-06-15 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010002'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM_AGENT'),  'MENTOR_ENDORSED', 91.0, TRUE, '2026-04-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_CPP_RUST'), 'MENTOR_ENDORSED', 94.0, TRUE, '2025-06-15 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2024010003'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_MPC'),        'ADMIN_ASSIGNED',  88.0, TRUE, '2025-12-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2023010004'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_SLAM'),       'MENTOR_ENDORSED', 93.0, TRUE, '2025-12-10 10:00:00+08'),
+((SELECT student_id FROM student WHERE student_no='2023010005'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM'),        'MENTOR_ENDORSED', 96.0, TRUE, '2025-06-15 10:00:00+08');
 
 INSERT INTO mentor_tag (mentor_id, tag_id, tag_weight) VALUES
 ((SELECT mentor_id FROM mentor WHERE staff_no='T201801'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM'),       1.80),
@@ -218,6 +248,13 @@ SET audit_status = 'APPROVED',
     reviewer_user_id = (SELECT user_id FROM academic_admin WHERE staff_no='ADM202501')
 WHERE tag_id = (SELECT tag_id FROM tag_definition WHERE tag_code='COURSE_ALGO_HONORS')
   AND audit_status = 'PENDING';
+
+-- 认证时间取实际修课学期，避免用脚本运行时间回填历史。
+UPDATE student_tag
+SET verified_at = CASE WHEN student_id = (SELECT student_id FROM student WHERE student_no='2024010001')
+    THEN '2025-06-20 10:00:00+08' WHEN student_id = (SELECT student_id FROM student WHERE student_no='2025010006')
+    THEN '2026-01-10 10:00:00+08' ELSE verified_at END
+WHERE tag_id = (SELECT tag_id FROM tag_definition WHERE tag_code='COURSE_ALGO_HONORS');
 
 -- 12. 推荐权重配置（3 类目标各 1 套默认启用权重）
 INSERT INTO rec_weight_config (config_name, target_type, w_tag_match, w_academic_gpa, w_competition, w_research, w_feedback_adj, is_active, updated_by) VALUES
@@ -282,9 +319,43 @@ SELECT student_no, full_name, cumulative_gpa,
 FROM mv_student_profile_wide
 ORDER BY composite_profile_score DESC;
 
--- 验证 (d)：分别生成两个学期的画像快照并查询成长轨迹
-CALL sp_create_term_snapshots((SELECT term_id FROM academic_term WHERE term_code = '2025-SPRING'));
-CALL sp_create_term_snapshots((SELECT term_id FROM academic_term WHERE term_code = '2025-FALL'));
+-- 验证 (d)：按时间回放四学期事实，逐期生成累计画像。默认初始化也执行此块。
+DO $replay$
+DECLARE
+    term RECORD;
+    fact TEXT;
+    facts TEXT[] := ARRAY['student_course_record', 'student_competition_award',
+                          'student_research_output', 'student_tag'];
+    remaining BOOLEAN;
+BEGIN
+    FOREACH fact IN ARRAY facts LOOP
+        EXECUTE format('CREATE TEMP TABLE held_%I ON COMMIT DROP AS
+            WITH moved AS (DELETE FROM %I RETURNING *) SELECT * FROM moved', fact, fact);
+    END LOOP;
+    FOR term IN SELECT term_id, term_code, end_date, is_current FROM academic_term ORDER BY start_date ASC LOOP
+        FOREACH fact IN ARRAY facts LOOP
+            IF fact = 'student_tag' THEN
+                WITH earned AS (
+                    DELETE FROM held_student_tag
+                    WHERE term.is_current OR (verified_at AT TIME ZONE 'Asia/Shanghai')::date <= term.end_date
+                    RETURNING *
+                ) INSERT INTO student_tag SELECT * FROM earned;
+            ELSE
+                EXECUTE format('WITH moved AS (DELETE FROM held_%I WHERE term_id = $1 RETURNING *)
+                    INSERT INTO %I SELECT * FROM moved', fact, fact) USING term.term_id;
+            END IF;
+        END LOOP;
+        CALL sp_create_term_snapshots(term.term_id);
+    END LOOP;
+    FOREACH fact IN ARRAY facts LOOP
+        EXECUTE format('SELECT EXISTS (SELECT FROM held_%I)', fact) INTO remaining;
+        IF remaining THEN
+            RAISE EXCEPTION '学期回放未恢复全部记录：%', fact;
+        END IF;
+        EXECUTE format('DROP TABLE pg_temp.held_%I', fact);
+    END LOOP;
+END;
+$replay$;
 
 SELECT
     s.student_no,
@@ -303,10 +374,14 @@ WHERE s.student_no = '2024010001'
 ORDER BY t.start_date, tc.category_id;
 
 -- 验证 (e)：为陆明远生成个性化科研推荐结果（导师/课题/竞赛），展示可解释打分拆解
-CALL sp_generate_recommendations(
-    (SELECT student_id FROM student WHERE student_no = '2024010001'),
-    (SELECT term_id FROM academic_term WHERE term_code = '2025-FALL')
-);
+DO $recommend$
+DECLARE
+    sid BIGINT := (SELECT student_id FROM student WHERE student_no = '2024010001');
+    tid INT := (SELECT term_id FROM academic_term WHERE term_code = '2026-SPRING');
+BEGIN
+    CALL sp_generate_recommendations(sid, tid);
+END;
+$recommend$;
 
 SELECT
     rr.target_type,
@@ -345,10 +420,14 @@ WHERE rr.student_id = (SELECT student_id FROM student WHERE student_no = '202401
 SELECT * FROM v_rec_performance_summary ORDER BY target_type;
 
 -- 重跑一次推荐打分验证反馈权重闭环生效
-CALL sp_generate_recommendations(
-    (SELECT student_id FROM student WHERE student_no = '2024010001'),
-    (SELECT term_id FROM academic_term WHERE term_code = '2025-FALL')
-);
+DO $recommend$
+DECLARE
+    sid BIGINT := (SELECT student_id FROM student WHERE student_no = '2024010001');
+    tid INT := (SELECT term_id FROM academic_term WHERE term_code = '2026-SPRING');
+BEGIN
+    CALL sp_generate_recommendations(sid, tid);
+END;
+$recommend$;
 
 -- 验证 (g)：隐私授权实时控制（张教授 vs 李副教授视角对比 + 修改为 HIDDEN 后再查询 + 审计日志核验）
 -- 1) 张教授查看陆明远：CONTACT_INFO 遵循系统默认 MASKED，其余 FULL

@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import {
   useData,
+  PageLink,
+  contributions,
   Row,
   api,
   Loading,
@@ -175,8 +177,12 @@ function Graphs({ p }: { p: Row }) {
       },
     ],
   };
+  const beforeEnrollment = (t: Row) => {
+    const [year, season] = t.term_code.split("-");
+    return Number(year) - (season === "SPRING" ? 1 : 0) < p.wide.grade_year;
+  };
   const line = {
-    tooltip: { trigger: "axis" },
+    tooltip: { trigger: "axis", confine: true },
     legend: {
       bottom: 0,
       icon: "circle",
@@ -190,7 +196,7 @@ function Graphs({ p }: { p: Row }) {
       boundaryGap: false,
       data: p.snapshots.map((t) => termName(t.term_code)),
       axisTick: { show: false },
-      axisLabel: { margin: 14, color: "#6b7992" },
+      axisLabel: { margin: 14, color: "#6b7992", interval: 0, fontSize: 11 },
       axisLine: { lineStyle: { color: "#dce4f2" } },
     },
     yAxis: {
@@ -210,14 +216,21 @@ function Graphs({ p }: { p: Row }) {
       lineStyle: { width: 2.6, type: i === 1 ? "dashed" : "solid" },
       z: i === 1 ? 6 : 3,
       data: p.snapshots.map((t) =>
-        Number(t.dimensions.find((d) => d.category_code === k)?.[mode]),
+        rank && beforeEnrollment(t)
+          ? null
+          : Number(t.dimensions.find((d) => d.category_code === k)?.[mode]),
       ),
     })),
   };
   return (
     <div className="graphs">
       <section>
-        <Heading icon={Radar}>四维能力画像</Heading>
+        <div className="between">
+          <Heading icon={Radar}>四维能力画像</Heading>
+          <PageLink page="scoring" className="score-link">
+            公开算分规则 →
+          </PageLink>
+        </div>
         <Chart option={radar} />
       </section>
       <section>
@@ -231,7 +244,12 @@ function Graphs({ p }: { p: Row }) {
           />
         </div>
         {p.snapshots.length ? (
-          <Chart option={line} />
+          <>
+            <Chart option={line} />
+            {p.snapshots.some(beforeEnrollment) && (
+              <p className="muted">入学前的快照保留零分，不展示年级排名。</p>
+            )}
+          </>
         ) : (
           <p className="empty">请先由管理员生成学期快照</p>
         )}
@@ -286,7 +304,12 @@ function Recommendations({
   return (
     <section>
       <div className="between">
-        <Heading icon={Compass}>个性化科研推荐</Heading>
+        <div className="flex gap-3 flex-wrap">
+          <Heading icon={Compass}>个性化科研推荐</Heading>
+          <PageLink page="scoring" className="score-link">
+            查看验算 →
+          </PageLink>
+        </div>
         <button
           className="primary"
           disabled={busy}
@@ -311,15 +334,7 @@ function Recommendations({
       <Tabs options={targets} value={kind} onChange={choose} style="subtabs" />
       {!list.length && <p className="empty">暂无结果，请点击重算推荐</p>}
       {list.map((r) => {
-        const b = r.score_breakdown;
-        const parts = [
-          ["标签", b.tag_match_score, r.w_tag_match],
-          ["学业", b.academic_score, r.w_academic_gpa],
-          ["竞赛", b.competition_score, r.w_competition],
-          ["科研", b.research_score, r.w_research],
-          ["反馈", b.feedback_adj_raw, r.w_feedback_adj],
-        ];
-        const sum = parts.slice(0, 4).reduce((a, c) => a + Number(c[2]), 0);
+        const { items } = contributions(r);
         return (
           <article key={r.rec_id}>
             <div className="between">
@@ -343,8 +358,8 @@ function Recommendations({
             <p className="reason">{reason(r.explain_reason)}</p>
             <div className="recfoot">
               <div className="contrib">
-                {parts.map(([n, s, w], i) => {
-                  const val = (Number(s) * Number(w)) / (i === 4 ? 1 : sum);
+                {items.map(({ name, score: s, weight: w, value: val }) => {
+                  const n = name.slice(0, 2);
                   return (
                     <div key={n} title={n + "原始分 " + s + " · 权重 " + w}>
                       <span>

@@ -3,7 +3,7 @@
 import json
 import subprocess
 
-from smoke import APP, call, server
+from smoke import APP, call, check_history, server
 
 NODE = """
 import { transformWithEsbuild } from "vite";
@@ -206,6 +206,13 @@ if __name__ == "__main__":
         check=True,
     )
     actual = json.loads(result.stdout)
+    initial = {}
+    for (path, *_), response in zip(queries, actual, strict=True):
+        initial.setdefault(path, response)
+    check_history(
+        [initial[f"student/{sid}/profile"] for sid in range(1, 7)],
+        initial["admin/overview"],
+    )
     with server() as url:
         for query, got in zip(queries, actual, strict=True):
             expected = call(url, *query)

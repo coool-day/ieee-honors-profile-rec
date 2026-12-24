@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import {
+  Calculator,
   Database,
   ChevronDown,
   GraduationCap,
@@ -11,8 +12,18 @@ import {
   AlertCircle,
   ArrowRightLeft,
 } from "lucide-react";
-import { useData, Row, api, Loading, Modal, act, IS_STATIC } from "./common";
+import {
+  PageLink,
+  useData,
+  Row,
+  api,
+  Loading,
+  Modal,
+  act,
+  IS_STATIC,
+} from "./common";
 import { resetStaticState } from "./staticApi";
+import Scoring from "./Scoring";
 import Student from "./Student";
 import { Admin, Mentor } from "./Staff";
 import Modeling from "./Modeling";
@@ -22,6 +33,7 @@ const pages = [
   ["student", "学生端", GraduationCap],
   ["mentor", "导师端", BookOpenCheck],
   ["admin", "管理端", ShieldCheck],
+  ["scoring", "评分透明", Calculator],
   ["modeling", "建模工作台", Network],
 ] as const;
 function Connection({ status, close }: { status: Row; close: () => void }) {
@@ -158,11 +170,12 @@ function App() {
     [db, setDb] = useState(false);
   const [sid, student] = useState(Number(sessionStorage.getItem("sid")) || 0),
     [mid, mentor] = useState(0);
+  const studentPage = page === "student" || page === "scoring";
   const status = useData("system/status"),
     mentors = useData(
       page === "student" || page === "mentor" ? "mentor/list" : "",
     ),
-    students = useData(page === "student" ? "student/list" : "");
+    students = useData(studentPage ? "student/list" : "");
   useEffect(() => {
     const event = IS_STATIC ? "hashchange" : "popstate";
     const pop = () => {
@@ -177,7 +190,7 @@ function App() {
     students?.find((r) => r.student_no === "2024010001") ||
     students?.[0];
   const m = mentors?.find((r) => r.mentor_id === mid) || mentors?.[0];
-  const person = page === "student" ? s : page === "mentor" ? m : null;
+  const person = studentPage ? s : page === "mentor" ? m : null;
   return (
     <>
       <Notice />
@@ -194,21 +207,14 @@ function App() {
           </div>
           <nav>
             {pages.map(([key, title, Icon]) => (
-              <a
+              <PageLink
                 key={key}
-                href={(IS_STATIC ? "#/" : "/") + key}
+                page={key}
                 className={page === key ? "active" : ""}
-                onClick={(e) => {
-                  if (IS_STATIC || e.ctrlKey || e.metaKey) return;
-                  e.preventDefault();
-                  history.pushState({}, "", e.currentTarget.href);
-                  change(key);
-                  scrollTo(0, 0);
-                }}
               >
                 <Icon size={18} />
                 {title}
-              </a>
+              </PageLink>
             ))}
           </nav>
           <div className="tools">
@@ -230,16 +236,16 @@ function App() {
                 {person.full_name}
                 <ChevronDown size={15} />
                 <select
-                  aria-label={page === "student" ? "切换学生" : "切换导师"}
-                  value={page === "student" ? s.student_id : m.mentor_id}
+                  aria-label={studentPage ? "切换学生" : "切换导师"}
+                  value={studentPage ? s.student_id : m.mentor_id}
                   onChange={(e) => {
-                    if (page === "student") {
+                    if (studentPage) {
                       student(+e.target.value);
                       sessionStorage.setItem("sid", e.target.value);
                     } else mentor(+e.target.value);
                   }}
                 >
-                  {(page === "student" ? students : mentors).map((r) => (
+                  {(studentPage ? students : mentors).map((r) => (
                     <option
                       key={r.user_id || r.student_id}
                       value={r.student_id || r.mentor_id}
@@ -258,6 +264,14 @@ function App() {
           <Modeling />
         ) : page === "admin" ? (
           <Admin />
+        ) : page === "scoring" ? (
+          !students ? (
+            <Loading />
+          ) : s ? (
+            <Scoring key={s.student_id} sid={s.student_id} />
+          ) : (
+            <p className="empty">当前库暂无学生，请检查种子数据。</p>
+          )
         ) : !mentors || (page === "student" && !students) ? (
           <Loading />
         ) : page === "mentor" ? (

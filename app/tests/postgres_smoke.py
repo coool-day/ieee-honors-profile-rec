@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import psycopg
-from smoke import APP, call, server, smoke
+from smoke import APP, call, scoring_test, server, smoke
 
 SQL = APP.parent / "database_design"
 
@@ -147,13 +147,12 @@ if __name__ == "__main__":
             print("PG", c.info.server_version)
             for file in sorted(SQL.glob("0[12]*.sql")):
                 c.execute(file.read_text(encoding="utf-8-sig"))
-            try:
-                with c.transaction(force_rollback=True):
-                    c.execute(
-                        next(SQL.glob("03_*.sql")).read_text(encoding="utf-8-sig")
-                    )
-            except psycopg.Error as exc:
-                print("03 unchanged:", exc.sqlstate, exc.diag.message_primary)
+            with c.transaction(force_rollback=True):
+                c.execute(next(SQL.glob("03_*.sql")).read_text(encoding="utf-8-sig"))
+                assert c.execute(
+                    "SELECT count(*) FROM profile_snapshot"
+                ).fetchone() == (24,)
+                print("Standalone 03 (a-g) PASS")
             for file in sorted(SQL.glob("0[12]*.sql")):
                 c.execute(file.read_text(encoding="utf-8-sig"))
             seed(c, verify=True)
@@ -215,8 +214,8 @@ if __name__ == "__main__":
                 == "postgres"
             )
             live = rankings()
-            assert len(history) == 12 and snapshots() == history
-            print("12/12 snapshots match | spring -> fall", history[:2])
+            assert len(history) == 24 and snapshots() == history
+            print("24/24 snapshots match | 2024-FALL -> 2026-SPRING", history[:4])
             differences = [
                 (a, b)
                 for a, b in zip(demo, live)
@@ -224,6 +223,7 @@ if __name__ == "__main__":
             ]
             assert len(demo) == len(live) == 72 and not differences, differences
             print("72/72 demo and PostgreSQL scores, targets and ranks match")
+            scoring_test(url)
             smoke(url, "postgres")
             with psycopg.connect(**cfg, dbname="ieee_profile_rec") as c:
                 actual = c.execute("""SELECT total_recommendations, avg_total_score

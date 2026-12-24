@@ -68,6 +68,56 @@ export const termName = (code: string) =>
 export const fmt = (n: any) => Number(n).toFixed(2);
 export const colors = ["#265df0", "#0eaf98", "#f49b27", "#8656e4"];
 export const date = (s: string) => s?.replace("T", " ").slice(0, 19);
+export function PageLink({
+  page,
+  children,
+  className,
+}: {
+  page: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      className={className}
+      href={(IS_STATIC ? "#/" : "/") + page}
+      onClick={(e) => {
+        if (IS_STATIC || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+          return;
+        e.preventDefault();
+        history.pushState({}, "", e.currentTarget.href);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+        scrollTo(0, 0);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function contributions(r: Row) {
+  const b = r.score_breakdown;
+  const parts = [
+    ["标签匹配", b.tag_match_score, r.w_tag_match],
+    ["学业基础", b.academic_score, r.w_academic_gpa],
+    ["竞赛表现", b.competition_score, r.w_competition],
+    ["科研素养", b.research_score, r.w_research],
+    ["反馈调节", b.feedback_adj_raw, r.w_feedback_adj],
+  ] as const;
+  const sum = parts
+    .slice(0, 4)
+    .reduce((total, [, , weight]) => total + Number(weight), 0);
+  return {
+    sum,
+    items: parts.map(([name, score, weight], i) => ({
+      name,
+      score: Number(score),
+      weight: Number(weight),
+      value: (Number(score) * Number(weight)) / (i === 4 ? 1 : sum),
+    })),
+  };
+}
+
 export function notify(msg: string, bad = false) {
   window.dispatchEvent(new CustomEvent("notice", { detail: { msg, bad } }));
 }

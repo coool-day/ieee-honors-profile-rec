@@ -12,6 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from scoring_browser import check_scoring
 
 APP = Path(__file__).resolve().parents[1]
 BASE = "/ieee-honors-profile-rec/"
@@ -79,7 +80,7 @@ def check(browser, url):
 
     page.goto(url + "#/student")
     expect(page.locator(".graphs canvas")).to_have_count(2)
-    page.wait_for_function("""() => drawn.has('2025 春季') && drawn.has('2025 秋季')
+    page.wait_for_function("""() => drawn.has('2024 秋季') && drawn.has('2026 春季') && drawn.has('2025 春季') && drawn.has('2025 秋季')
         && [...drawn].some(t => String(t).includes('94.14'))""")
     page.evaluate("drawn.clear()")
     click("年级排名")
@@ -101,10 +102,16 @@ def check(browser, url):
     expect(cards.nth(0).locator(".score")).to_contain_text("89.07")
     expect(cards.nth(1)).to_contain_text("美国大学生数学建模竞赛")
     expect(cards.nth(1).locator(".score")).to_contain_text("86.39")
-    print(
-        "Edge radar + 2025-SPRING/FALL | DISMISS/FAVORITE 1,2 -> 2,1 (86.39, 89.07) PASS"
-    )
+    print("Edge radar + 4 terms | DISMISS/FAVORITE 1,2 -> 2,1 (86.39, 89.07) PASS")
 
+    click("查看验算 →")
+    check_scoring(page, url + "#/scoring")
+    page.locator(".rec-math .seg").get_by_text("学科竞赛").click()
+    expect(page.locator(".rec-arithmetic")).to_contain_text("89.07")
+    page.get_by_label("验算推荐对象").select_option(index=1)
+    expect(page.locator(".rec-arithmetic")).to_contain_text("86.39")
+    expect(page.locator(".rec-arithmetic")).to_contain_text("(-15.00)")
+    navigate("student")
     click("隐私授权")
     grades = page.locator(".policy").filter(has_text="课程成绩")
     grades.get_by_text("隐藏", exact=True).click()
@@ -136,6 +143,17 @@ def check(browser, url):
             re.compile("参考计划节选.*mv_student_profile_wide", re.DOTALL),
         ]
     )
+    page.locator(".slider input").first.fill("0.30")
+    click("保存并重算")
+    expect(page.locator(".note").filter(has_text="当期平均分")).to_contain_text(
+        "24 条结果"
+    )
+    navigate("scoring")
+    expect(page.locator(".rule-grid .equation")).to_contain_text("标签 0.30")
+    expect(page.locator(".rule-grid .equation")).to_contain_text("= 0.85")
+    expect(page.locator('.rec-arithmetic [data-match="true"]')).to_have_count(1)
+    navigate("admin")
+    print("Admin weight 0.45 -> 0.30, sum 0.85, 24 regenerated, live math PASS")
     print("Edge static benchmark reference + BASIC:FULL PASS")
     print("Edge COURSE_GRADES=HIDDEN [已隐藏] | access logs 0 -> 1 PASS")
 

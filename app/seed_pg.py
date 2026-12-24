@@ -25,25 +25,9 @@ def _load(conn, verify):
     )
     conn.execute(initial)
     if verify:
-        # CALL rejects scalar subqueries on PG18. Run each SELECT in this same
-        # transaction, replacing only that numeric argument with its result.
         for letter, block in re.findall(
             r"-- 验证 \(([a-g])\)(.*?)(?=-- 验证 \([a-g]\)|\Z)", checks, re.DOTALL
         ):
-
-            def resolve(match):
-                return str(int(conn.execute(match[1]).fetchone()[0]))
-
-            block = re.sub(
-                r"^CALL [^;]+;",
-                lambda m: re.sub(
-                    r"\((SELECT (?:student|term)_id FROM \w+ WHERE [^()]+)\)",
-                    resolve,
-                    m[0],
-                ),
-                block,
-                flags=re.MULTILINE,
-            )
             result = conn.execute("-- " + block)
             counts = []
             while True:
@@ -53,26 +37,14 @@ def _load(conn, verify):
                     break
             print(f"03 ({letter}) rows={counts}")
     else:
-        # Mirror demo.initialize: only dated facts change between captures.
-        terms = dict(conn.execute("SELECT term_code, term_id FROM academic_term"))
-        spring, current = terms["2025-SPRING"], terms["2025-FALL"]
-        facts = (
-            "student_course_record",
-            "student_competition_award",
-            "student_research_output",
-        )
-        for table in facts:
-            conn.execute(
-                f"""CREATE TEMP TABLE later_{table} ON COMMIT DROP AS
-                WITH held AS (DELETE FROM {table} WHERE term_id = %s RETURNING *)
-                SELECT * FROM held""",
-                (current,),
-            )
-        conn.execute("CALL sp_create_term_snapshots(%s::int)", (spring,))
-        for table in facts:
-            conn.execute(f"INSERT INTO {table} SELECT * FROM later_{table}")
-        # The procedure refreshes the materialized view before each capture.
-        conn.execute("CALL sp_create_term_snapshots(%s::int)", (current,))
+        # Share the chronological loop with standalone 03 (d). Only the
+        # replay block runs here, leaving audit requests and feedback intact.
+        start = checks.index("DO $replay$")
+        end = checks.index("$replay$;", start) + len("$replay$;")
+        conn.execute(checks[start:end])
+        current = conn.execute(
+            "SELECT term_id FROM academic_term WHERE is_current"
+        ).fetchone()[0]
         for (sid,) in conn.execute("SELECT student_id FROM student"):
             conn.execute(
                 "CALL sp_generate_recommendations(%s::bigint,%s::int,NULL)",

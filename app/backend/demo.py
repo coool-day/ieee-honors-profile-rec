@@ -121,27 +121,34 @@ def initialize(db):
     db.run("CREATE VIEW computed_profile AS " + mv)
     db.run("CREATE TABLE mv_student_profile_wide AS SELECT * FROM computed_profile")
     db.run("CREATE UNIQUE INDEX wide_key ON mv_student_profile_wide(student_id)")
-    # Reconstruct the first capture from dated facts, then restore all facts in place.
+    # Mirror the cumulative replay in 03 (d), including GPA trigger updates.
     facts = (
         "student_course_record",
         "student_competition_award",
         "student_research_output",
+        "student_tag",
     )
     for table in facts:
-        db.run(
-            f"CREATE TEMP TABLE later_{table} AS SELECT * FROM {table} WHERE term_id IN (SELECT term_id FROM academic_term WHERE is_current)"
-        )
-        db.run(
-            f"DELETE FROM {table} WHERE term_id IN (SELECT term_id FROM academic_term WHERE is_current)"
-        )
-    snapshot(
-        db, db.one("SELECT term_id FROM academic_term WHERE NOT is_current")["term_id"]
-    )
+        db.run(f"CREATE TEMP TABLE held_{table} AS SELECT * FROM {table}")
+        db.run(f"DELETE FROM {table}")
+    for term in db.all(
+        "SELECT term_id, term_code, end_date, is_current FROM academic_term ORDER BY start_date ASC"
+    ):
+        for table in facts:
+            where, args = "term_id = ?", (term["term_id"],)
+            if table == "student_tag":
+                where = "? OR substr(verified_at, 1, 10) <= ?"
+                args = (term["is_current"], term["end_date"])
+            db.run(
+                f"INSERT INTO {table} SELECT * FROM held_{table} WHERE {where}", *args
+            )
+            db.run(f"DELETE FROM held_{table} WHERE {where}", *args)
+        snapshot(db, term["term_id"])
     for table in facts:
-        db.run(f"INSERT INTO {table} SELECT * FROM later_{table}")
-        db.run(f"DROP TABLE later_{table}")
+        if db.all(f"SELECT 1 FROM held_{table} LIMIT 1"):
+            raise RuntimeError(f"学期回放未恢复全部记录：{table}")
+        db.run(f"DROP TABLE held_{table}")
     term = db.term()
-    snapshot(db, term)
     for s in db.all("SELECT student_id FROM student"):
         generate(db, s["student_id"], term, None)
     db.conn.commit()
