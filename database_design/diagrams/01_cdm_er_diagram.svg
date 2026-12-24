@@ -5,7 +5,7 @@
 <rect x="0" y="0" width="3072" height="136" rx="0" fill="#122846" stroke="none" fill-opacity="1"/>
 <text x="48" y="39" class="" text-anchor="start" font-size="16" font-weight="700" fill="#82d7f9">IEEE   /   HONORS PROGRAM     +     DATABASE DESIGN                                         FIG. 01</text>
 <text x="46" y="99" class="" text-anchor="start" font-size="38" font-weight="700" fill="white">概念数据模型  /  CDM</text>
-<text x="3024" y="91" class="" text-anchor="end" font-size="21" font-weight="500" fill="#e3ebfa">19 个核心实体     +     7 个带属性联系     /     E-R</text>
+<text x="3024" y="91" class="" text-anchor="end" font-size="21" font-weight="500" fill="#e3ebfa">26 实体（19 核心 + 7 关联实体） / E-R</text>
 <rect x="50" y="174" width="18" height="18" rx="4" fill="#2258bf" stroke="none" fill-opacity="1"/>
 <text x="80" y="191" class="" text-anchor="start" font-size="20" font-weight="700" fill="#2258bf">01   用户与学期</text>
 <rect x="29" y="245" width="1502" height="614" rx="20" fill="#2258bf" stroke="#2258bf55" fill-opacity="0.055"/>

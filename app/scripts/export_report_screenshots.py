@@ -19,7 +19,7 @@ from smoke import call, server
 
 OUT = APP.parent / "report_screenshots"
 FIGURES = [
-    ("01_modeling_cdm", "CDM 概念模型工作台中的 19 个实体与 7 个带属性的联系"),
+    ("01_modeling_cdm", "CDM 概念模型工作台中的 26 实体（19 核心 + 7 关联实体）"),
     ("02_modeling_ldm", "LDM 逻辑模型中的 26 张逻辑表与 47 条关系"),
     ("03_modeling_pdm_inspector", "PDM 中的推荐结果表 rec_result 及其字段与约束"),
     (
@@ -119,7 +119,7 @@ def capture(page, url, cfg):
     shot(6)
     click("导师端")
     expect(grades).to_contain_text("[已隐藏]")
-    expect(grades.locator(".badge")).to_contain_text("HIDDEN")
+    expect(grades.locator(".badge")).to_have_text("隐藏")
     shot(7)
     with page.expect_response("**/api/admin/profile-benchmark") as measured:
         click("管理端")
@@ -130,7 +130,7 @@ def capture(page, url, cfg):
         plan = page.locator(".plans pre").nth(i)
         expect(plan).to_have_text(result[key + "_plan_text"])
         assert "Execution Time" in plan.inner_text()
-    page.get_by_text("BASIC:FULL|GRADES:HIDDEN").wait_for()
+    page.get_by_text("学籍 · 完整可见　成绩 · 隐藏").wait_for()
     expect(page.get_by_text("审批", exact=True)).to_have_count(2)
     shot(8)
     return result

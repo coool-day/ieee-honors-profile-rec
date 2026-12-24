@@ -44,6 +44,17 @@ for(const [path, body, method, expected] of JSON.parse(readFileSync(0,"utf8"))){
   }
 }
 const logs = await api("admin/access-logs");
+const hidden = results.find(r => r?.effective_visibility?.BASIC_PROFILE === "HIDDEN");
+assert.equal(hidden.major_track, "[已隐藏]");
+const summary = results.flat().find(r => r?.target_type === "COMPETITION" && r.dismiss_cnt === 2);
+const rows = JSON.parse(readFileSync("public/static-seed.json")).tables.rec_result
+  .filter(r => r.target_type === "COMPETITION");
+assert.equal(summary.total_recommendations, rows.length);
+assert.equal(summary.avg_total_score,
+  Math.round(rows.reduce((n,r) => n + Math.round(r.total_score * 100), 0) / rows.length) / 100);
+assert.deepEqual([summary.impression_cnt, summary.click_cnt, summary.favorite_cnt,
+  summary.apply_cnt, summary.dismiss_cnt, summary.ctr_pct, summary.apply_rate_pct],
+  [1,1,1,1,2,100,4.17]);
 assert.ok(logs[0].effective_visibility.startsWith("BASIC:MASKED|GRADES:MASKED|"));
 assert.ok(logs[1].effective_visibility.startsWith("BASIC:HIDDEN|GRADES:HIDDEN|"));
 await resetStaticState();
@@ -97,7 +108,7 @@ def cases():
     claim = {"tag_id": 1, "claimed_score": "95", "evidence_desc": "课程实验"}
     add(base + "tag-audit", {**claim, "evidence_desc": " "}, expected=422)
     add(base + "tag-audit", claim)
-    review = "admin/audits/3/review"
+    review = "admin/audits/5/review"
     add(review, {"audit_status": "APPROVED", "approved_score": "97"})
     add(review, {"audit_status": "REJECTED"}, expected=409)
     add("admin/audits/1/review", {"audit_status": "APPROVED"})
@@ -117,6 +128,7 @@ def cases():
         (10, "IMPRESSION"),
     ]:
         add(f"recommendations/{rid}/feedback", {"action_type": action})
+    add("admin/rec-performance")
     add(base + "recommendations/generate", {"term_id": 1})
     add(base + "recommendations?term_id=1")
     add(base + "recommendations/generate", {})

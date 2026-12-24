@@ -252,7 +252,9 @@ def visible(db, mid, sid):
     return {
         "student_id": sid,
         "grade_year": s["grade_year"],
-        "major_track": s["major_track"],
+        "major_track": hidden
+        if levels["BASIC_PROFILE"] == "HIDDEN"
+        else s["major_track"],
         "student_no": show(
             "BASIC_PROFILE", s["student_no"], s["student_no"][:4] + "****"
         ),

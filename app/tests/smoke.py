@@ -8,6 +8,7 @@ import tempfile
 import threading
 import time
 from contextlib import contextmanager
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -89,8 +90,8 @@ def smoke(url, mode="demo"):
         "course": 6,
         "competition": 4,
         "research_project": 5,
-        "tag_definition": 16,
-        "tag_audit_request": 2,
+        "tag_definition": 19,
+        "tag_audit_request": 4,
         "rec_weight_config": 3,
         "privacy_scope": 6,
     }.items():
@@ -145,7 +146,28 @@ def smoke(url, mode="demo"):
         len(s["dimensions"]) == 4 and all(d["grade_rank"] >= 1 for d in s["dimensions"])
         for s in p["snapshots"]
     )
-    assert len(p["tag_tree"]) == 16 and max(t["depth"] for t in p["tag_tree"]) == 3
+    assert [float(s["composite_score"]) for s in p["snapshots"]] == [68.1, 89.34]
+    assert len(p["tag_tree"]) == 19 and max(t["depth"] for t in p["tag_tree"]) == 3
+    courses = {
+        t["tag_code"]: t for t in p["tag_tree"] if t["category_code"] == "COURSE"
+    }
+    assert set(courses) == {"COURSE_FOUND", "COURSE_ALGO_HONORS", "COURSE_DB_SYS"}
+    root = courses.pop("COURSE_FOUND")
+    assert root["depth"] == 1 and all(
+        t["depth"] == 2 and t["parent_tag_id"] == root["tag_id"]
+        for t in courses.values()
+    )
+    freshman = api("student/6/profile")
+    for student in (p, freshman):
+        assert any(
+            t["tag_code"] == "COURSE_ALGO_HONORS" and t["is_verified"]
+            for t in student["tags"]
+        )
+        assert any(
+            a["tag_code"] == "COURSE_ALGO_HONORS" and a["audit_status"] == "APPROVED"
+            for a in student["audits"]
+        )
+    assert float(freshman["wide"]["skill_dim_score"]) == 0
     assert list(map(float, p["radar"].values())) == [94.14, 88, 88, 86]
     print("radar", p["radar"], "snapshots=2")
     assert api("admin/overview")["pending"] == 2
@@ -180,7 +202,7 @@ def smoke(url, mode="demo"):
 
     before = score()
     a, b = list(before)[:2]
-    assert float(before[a]["total_score"]) == 88.64
+    assert [float(before[k]["total_score"]) for k in (a, b)] == [88.64, 87.87]
     for rec, action in [(a, "DISMISS"), (b, "FAVORITE")]:
         api(f"recommendations/{rec}/feedback", {"action_type": action})
     after = score()
@@ -193,7 +215,34 @@ def smoke(url, mode="demo"):
         "DISMISS/FAVORITE ranks 1,2 -> 2,1 | scores",
         *[after[k]["total_score"] for k in (a, b)],
     )
-    assert len(api("admin/rec-performance")) == 3
+    assert [float(after[k]["total_score"]) for k in (b, a)] == [89.07, 86.39]
+    for rec, action in [
+        (a, "IMPRESSION"),
+        (a, "CLICK"),
+        (b, "IMPRESSION"),
+        (b, "APPLY"),
+    ]:
+        api(f"recommendations/{rec}/feedback", {"action_type": action})
+    perf = api("admin/rec-performance")
+    assert len(perf) == 3
+    group = next(r for r in perf if r["target_type"] == "COMPETITION")
+    scores = [
+        Decimal(str(r["total_score"]))
+        for sid in range(1, 7)
+        for r in api(f"student/{sid}/recommendations")
+        if r["target_type"] == "COMPETITION"
+    ]
+    mean = (sum(scores) / len(scores)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+    assert group["total_recommendations"] == len(scores) == 24
+    assert Decimal(str(group["avg_total_score"])) == mean
+    assert [
+        group[k + "_cnt"]
+        for k in ("impression", "click", "favorite", "apply", "dismiss")
+    ] == [2, 1, 1, 1, 1]
+    assert float(group["ctr_pct"]) == 50 and float(group["apply_rate_pct"]) == 4.17
+    print(
+        f"6 events on 2 recommendations | count=24 mean={mean} CTR=50% apply=4.17% PASS"
+    )
     assert len(api("mentor/1/students")) == 6
 
     def visit(mid=1):
@@ -205,11 +254,11 @@ def smoke(url, mode="demo"):
         and "*" not in visit(2)["visible_email"]
     )
 
-    def privacy(kind, level, mid=None):
+    def privacy(kind, level, mid=None, scope="COURSE_GRADES"):
         api(
             base + "privacy",
             {
-                "scope_code": "COURSE_GRADES",
+                "scope_code": scope,
                 "grantee_type": kind,
                 "visibility_level": level,
                 "grantee_mentor_id": mid,
@@ -231,6 +280,10 @@ def smoke(url, mode="demo"):
     privacy("SPECIFIC_MENTOR", "MASKED", 2)
     assert visit()["visible_gpa"] == "[已隐藏]" and "脱敏" in visit(2)["visible_gpa"]
     print("COURSE_GRADES=HIDDEN visible_gpa=[已隐藏] log +1 | priority PASS")
+    privacy("ALL_MENTORS", "HIDDEN", scope="BASIC_PROFILE")
+    assert visit()["major_track"] == "[已隐藏]"
+    assert api("mentor/1/students")[0]["major_track"] == "[已隐藏]"
+    print("BASIC_PROFILE=HIDDEN major_track=[已隐藏] profile + directory PASS")
     assert api("admin/snapshots/create", {"term_id": 2})["count"] == 6
     w = api("admin/weights")[0]
     w.update(w_tag_match=0.1, recalculate=True)

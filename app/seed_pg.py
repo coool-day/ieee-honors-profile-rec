@@ -11,6 +11,11 @@ SQL = Path(__file__).resolve().parent.parent / "database_design"
 
 
 def seed(conn, verify=False):
+    with conn.transaction():
+        _load(conn, verify)
+
+
+def _load(conn, verify):
     if conn.execute(
         "SELECT EXISTS(SELECT FROM sys_user) OR EXISTS(SELECT FROM academic_term)"
     ).fetchone()[0]:
@@ -48,13 +53,26 @@ def seed(conn, verify=False):
                     break
             print(f"03 ({letter}) rows={counts}")
     else:
-        for (term,) in conn.execute(
-            "SELECT term_id FROM academic_term ORDER BY start_date"
-        ):
-            conn.execute("CALL sp_create_term_snapshots(%s::int)", (term,))
-        current = conn.execute(
-            "SELECT term_id FROM academic_term WHERE is_current"
-        ).fetchone()[0]
+        # Mirror demo.initialize: only dated facts change between captures.
+        terms = dict(conn.execute("SELECT term_code, term_id FROM academic_term"))
+        spring, current = terms["2025-SPRING"], terms["2025-FALL"]
+        facts = (
+            "student_course_record",
+            "student_competition_award",
+            "student_research_output",
+        )
+        for table in facts:
+            conn.execute(
+                f"""CREATE TEMP TABLE later_{table} ON COMMIT DROP AS
+                WITH held AS (DELETE FROM {table} WHERE term_id = %s RETURNING *)
+                SELECT * FROM held""",
+                (current,),
+            )
+        conn.execute("CALL sp_create_term_snapshots(%s::int)", (spring,))
+        for table in facts:
+            conn.execute(f"INSERT INTO {table} SELECT * FROM later_{table}")
+        # The procedure refreshes the materialized view before each capture.
+        conn.execute("CALL sp_create_term_snapshots(%s::int)", (current,))
         for (sid,) in conn.execute("SELECT student_id FROM student"):
             conn.execute(
                 "CALL sp_generate_recommendations(%s::bigint,%s::int,NULL)",

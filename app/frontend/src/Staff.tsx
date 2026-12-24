@@ -20,7 +20,8 @@ import {
   Tabs,
   Heading,
   Table,
-  levelNames,
+  enumName,
+  termName,
   targets,
   notify,
   Modal,
@@ -57,9 +58,9 @@ export function Mentor({ mentor: m }) {
             {t.project_title}
             <span className="muted">
               　·　
-              {t.project_status === "RECRUITING"
-                ? "招募中 · " + t.recruit_quota + " 人"
-                : t.project_status}
+              {enumName(t.project_status)}
+              {t.project_status === "RECRUITING" &&
+                " · " + t.recruit_quota + " 人"}
               　·　GPA ≥ {t.required_gpa}
             </span>
           </p>
@@ -120,7 +121,13 @@ function Detail({ path, version }) {
     COMPETITION_AWARDS: [
       "学科竞赛获奖",
       p.visible_awards.map((a) =>
-        [a.comp_name, a.comp_tier, a.award_tier, a.team_role, a.award_date]
+        [
+          a.comp_name,
+          enumName(a.comp_tier),
+          enumName(a.award_tier),
+          enumName(a.team_role),
+          a.award_date,
+        ]
           .filter(Boolean)
           .join(" · "),
       ),
@@ -130,7 +137,7 @@ function Detail({ path, version }) {
       p.visible_research.map((a) =>
         [
           a.output_title,
-          a.output_type,
+          enumName(a.output_type),
           a.venue_or_pub,
           "署名 " + a.author_order,
         ]
@@ -154,9 +161,7 @@ function Detail({ path, version }) {
       <div className="policy" key={k}>
         <div className="between">
           <h3>{name}</h3>
-          <span className={"badge " + l}>
-            {levelNames[l]} · {l}
-          </span>
+          <span className={"badge " + l}>{enumName(l)}</span>
         </div>
         <div className="mt-2 text-slate-600">
           {l === "HIDDEN"
@@ -314,6 +319,24 @@ function ProfileBenchmark() {
   );
 }
 
+const scopes = {
+  BASIC: "学籍",
+  GRADES: "成绩",
+  AWARDS: "竞赛",
+  RESEARCH: "科研",
+  TAGS: "标签",
+  CONTACT: "联系",
+};
+function visibility(text: string) {
+  return text
+    .split("|")
+    .map((entry) => {
+      const [scope, level] = entry.split(":");
+      return level ? (scopes[scope] ?? scope) + " · " + enumName(level) : entry;
+    })
+    .join("　");
+}
+
 export function Admin() {
   const [v, update] = useState(0),
     [audit, review] = useState<Row>(),
@@ -352,6 +375,7 @@ export function Admin() {
     });
   }
   const chart = {
+    color: ["#2563b8", "#008272", "#b86600", "#7c49b6", "#bf395a"],
     legend: { bottom: 0 },
     tooltip: { trigger: "axis" },
     grid: { top: 24, left: 36, right: 10, bottom: 65 },
@@ -409,7 +433,7 @@ export function Admin() {
             >
               {overview.terms.map((t) => (
                 <option value={t.term_id} key={t.term_id}>
-                  {t.term_code}
+                  {termName(t.term_code)}
                 </option>
               ))}
             </select>
@@ -444,7 +468,10 @@ export function Admin() {
             .map((a) => ({
               ...a,
               action: (
-                <button className="btn" onClick={() => review(a)}>
+                <button
+                  className="btn"
+                  onClick={() => review({ ...a, audit_status: "APPROVED" })}
+                >
                   审批
                 </button>
               ),
@@ -467,12 +494,14 @@ export function Admin() {
             rows={perf.map((p) => ({
               ...p,
               kind: targets[p.target_type],
-              ctr: (p.ctr_pct ?? 0) + "%",
+              ctr: p.ctr_pct == null ? "—" : p.ctr_pct + "%",
               rate: (p.apply_rate_pct ?? 0) + "%",
             }))}
             columns={{
               kind: "方向",
               avg_total_score: "平均分",
+              impression_cnt: "曝光",
+              click_cnt: "点击",
               ctr: "点击率",
               rate: "投递率",
             }}
@@ -490,7 +519,11 @@ export function Admin() {
             access_purpose: "用途",
             time: "访问时间",
           }}
-          rows={logs.map((l) => ({ ...l, time: date(l.accessed_at) }))}
+          rows={logs.map((l) => ({
+            ...l,
+            effective_visibility: visibility(l.effective_visibility),
+            time: date(l.accessed_at),
+          }))}
         />
       </section>
       {audit && (
@@ -516,7 +549,13 @@ export function Admin() {
           >
             <label>
               审核结果
-              <select name="audit_status">
+              <select
+                name="audit_status"
+                value={audit.audit_status}
+                onChange={(e) =>
+                  review({ ...audit, audit_status: e.target.value })
+                }
+              >
                 <option value="APPROVED">通过</option>
                 <option value="REJECTED">驳回</option>
               </select>
@@ -526,6 +565,7 @@ export function Admin() {
               <input
                 type="number"
                 name="approved_score"
+                disabled={audit.audit_status === "REJECTED"}
                 min="0"
                 max="100"
                 step=".01"

@@ -29,6 +29,8 @@ import {
   Heading,
   Table,
   labels,
+  enumName,
+  termName,
   levelNames,
   fmt,
   targets,
@@ -186,7 +188,7 @@ function Graphs({ p }: { p: Row }) {
     xAxis: {
       type: "category",
       boundaryGap: false,
-      data: p.snapshots.map((t) => t.term_code),
+      data: p.snapshots.map((t) => termName(t.term_code)),
       axisTick: { show: false },
       axisLabel: { margin: 14, color: "#6b7992" },
       axisLine: { lineStyle: { color: "#dce4f2" } },
@@ -195,7 +197,7 @@ function Graphs({ p }: { p: Row }) {
       type: "value",
       inverse: rank,
       min: rank ? 1 : 0,
-      max: rank ? undefined : 100,
+      max: rank ? ({ max }) => Math.max(2, Math.ceil(max)) : 100,
       minInterval: 1,
       axisLabel: { color: "#75839d" },
       splitLine: { lineStyle: { color: "#e1e8f2", type: "dashed" } },
@@ -237,6 +239,8 @@ function Graphs({ p }: { p: Row }) {
     </div>
   );
 }
+const reason = (text: string) =>
+  text.replace(/（([A-Z_]+)）/g, (_, code) => "（" + enumName(code) + "）");
 const actions = [
   ["FAVORITE", "收藏", Star],
   ["APPLY", "投递意向", Send],
@@ -336,7 +340,7 @@ function Recommendations({
                 {fmt(r.total_score)} <small>分</small>
               </strong>
             </div>
-            <p className="reason">{r.explain_reason}</p>
+            <p className="reason">{reason(r.explain_reason)}</p>
             <div className="recfoot">
               <div className="contrib">
                 {parts.map(([n, s, w], i) => {
@@ -378,7 +382,7 @@ function Recommendations({
       {item && (
         <Modal title={item.target_name} close={() => open(undefined)}>
           <p>{item.summary}</p>
-          <p className="note mt-4">{item.explain_reason}</p>
+          <p className="note mt-4">{reason(item.explain_reason)}</p>
           {item.score_breakdown.meets_gpa_req !== undefined && (
             <p className="mt-3">
               {item.score_breakdown.meets_gpa_req
@@ -392,13 +396,34 @@ function Recommendations({
   );
 }
 function Tags({ p, base, reload }) {
-  const [tag, set] = useState(p.tag_tree[0]?.tag_id);
+  const groups = Object.entries(labels).map(([code, name]) => ({
+    code,
+    name,
+    tags: p.tag_tree.filter((t) => t.category_code === code && t.is_active),
+  }));
+  const [tag, set] = useState(
+    () => groups.find((g) => g.tags.length)?.tags[0].tag_id,
+  );
+  const group = groups.find((g) => g.tags.some((t) => t.tag_id === tag));
   return (
     <div className="graphs">
       <section>
         <Heading icon={Tag}>能力标签树</Heading>
+        <div className="seg mt-4">
+          {groups.map(({ code, name, tags }) => (
+            <button
+              key={code}
+              disabled={!tags.length}
+              aria-pressed={group?.code === code}
+              className={group?.code === code ? "active" : ""}
+              onClick={() => set(tags[0].tag_id)}
+            >
+              {name} · {tags.length}
+            </button>
+          ))}
+        </div>
         <div className="tree">
-          {p.tag_tree.map((t) => (
+          {group?.tags.map((t) => (
             <button
               key={t.tag_id}
               className={tag === t.tag_id ? "active" : ""}
@@ -470,9 +495,7 @@ function Tags({ p, base, reload }) {
             }}
             rows={p.audits.map((a) => ({
               ...a,
-              state: { PENDING: "待审", APPROVED: "通过", REJECTED: "驳回" }[
-                a.audit_status
-              ],
+              state: enumName(a.audit_status),
             }))}
           />
         </section>
@@ -521,7 +544,7 @@ function Privacy({ base, mentors }) {
             <div>
               <h3>{s.scope_name}</h3>
               <p className="muted">
-                {s.description} · 默认{levelNames[s.default_level]}
+                {s.description} · 默认{enumName(s.default_level)}
               </p>
             </div>
             <Tabs
@@ -602,7 +625,10 @@ export default function Student({ sid, mentors }) {
           <section>
             <Heading icon={BookOpen}>课程成绩</Heading>
             <Table
-              rows={p.courses}
+              rows={p.courses.map((c) => ({
+                ...c,
+                term_code: termName(c.term_code),
+              }))}
               columns={{
                 term_code: "学期",
                 course_name: "课程",
@@ -615,9 +641,15 @@ export default function Student({ sid, mentors }) {
           <section>
             <Heading icon={Trophy}>竞赛获奖</Heading>
             <Table
-              rows={p.awards}
+              rows={p.awards.map((a) => ({
+                ...a,
+                comp_tier: enumName(a.comp_tier),
+                award_tier: enumName(a.award_tier),
+                team_role: enumName(a.team_role),
+              }))}
               columns={{
                 comp_name: "竞赛",
+                comp_tier: "级别",
                 award_tier: "奖项",
                 team_role: "团队角色",
                 award_score: "分数",
@@ -627,9 +659,13 @@ export default function Student({ sid, mentors }) {
           <section>
             <Heading icon={FlaskConical}>科研成果</Heading>
             <Table
-              rows={p.research}
+              rows={p.research.map((a) => ({
+                ...a,
+                output_type: enumName(a.output_type),
+              }))}
               columns={{
                 output_title: "成果",
+                output_type: "类型",
                 venue_or_pub: "发布渠道",
                 author_order: "署名",
                 quality_score: "质量分",

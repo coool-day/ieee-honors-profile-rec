@@ -34,6 +34,37 @@ export const labels = {
   RESEARCH: "科研",
 };
 export const levelNames = { FULL: "完整可见", MASKED: "脱敏", HIDDEN: "隐藏" };
+const enumNames: Record<string, string> = {
+  INTERNATIONAL: "国际级",
+  NATIONAL: "国家级",
+  PROVINCIAL: "省级",
+  SCHOOL: "校级",
+  GRAND: "特等奖",
+  FIRST: "一等奖",
+  SECOND: "二等奖",
+  THIRD: "三等奖",
+  PARTICIPATION: "参与奖",
+  CAPTAIN: "队长",
+  CORE: "核心成员",
+  MEMBER: "队员",
+  PAPER: "论文",
+  PATENT: "专利",
+  SOFTWARE_COPYRIGHT: "软件著作权",
+  PROJECT_REPORT: "项目报告",
+  OPEN_SOURCE: "开源成果",
+  ACTIVE: "进行中",
+  RECRUITING: "招募中",
+  COMPLETED: "已结项",
+  ARCHIVED: "已归档",
+  PENDING: "待审",
+  APPROVED: "通过",
+  REJECTED: "驳回",
+  WITHDRAWN: "已撤回",
+  ...levelNames,
+};
+export const enumName = (value: string) => enumNames[value] ?? value;
+export const termName = (code: string) =>
+  code.replace(/-SPRING$/, " 春季").replace(/-FALL$/, " 秋季");
 export const fmt = (n: any) => Number(n).toFixed(2);
 export const colors = ["#265df0", "#0eaf98", "#f49b27", "#8656e4"];
 export const date = (s: string) => s?.replace("T", " ").slice(0, 19);

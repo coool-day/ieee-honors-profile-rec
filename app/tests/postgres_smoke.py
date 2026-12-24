@@ -188,7 +188,24 @@ if __name__ == "__main__":
                     for r in call(url, f"student/{sid}/recommendations")
                 ]
 
+            def snapshots():
+                return [
+                    (
+                        s["term_code"],
+                        float(s["gpa_at_snapshot"]),
+                        float(s["total_credits_at_snapshot"]),
+                        float(s["composite_score"]),
+                        [
+                            (d["category_code"], float(d["dim_score"]), d["grade_rank"])
+                            for d in s["dimensions"]
+                        ],
+                    )
+                    for sid in range(1, 7)
+                    for s in call(url, f"student/{sid}/profile")["snapshots"]
+                ]
+
             demo = rankings()
+            history = snapshots()
             assert (
                 call(
                     url,
@@ -198,6 +215,8 @@ if __name__ == "__main__":
                 == "postgres"
             )
             live = rankings()
+            assert len(history) == 12 and snapshots() == history
+            print("12/12 snapshots match | spring -> fall", history[:2])
             differences = [
                 (a, b)
                 for a, b in zip(demo, live)
@@ -206,5 +225,15 @@ if __name__ == "__main__":
             assert len(demo) == len(live) == 72 and not differences, differences
             print("72/72 demo and PostgreSQL scores, targets and ranks match")
             smoke(url, "postgres")
+            with psycopg.connect(**cfg, dbname="ieee_profile_rec") as c:
+                actual = c.execute("""SELECT total_recommendations, avg_total_score
+                    FROM v_rec_performance_summary WHERE target_type='COMPETITION'""").fetchone()
+                expected = c.execute("""SELECT COUNT(*), ROUND(AVG(total_score), 2)
+                    FROM rec_result WHERE target_type='COMPETITION'""").fetchone()
+                assert actual == expected and actual[0] == 24
+                assert c.execute("""SELECT major_track FROM
+                    fn_get_mentor_visible_profile(1,1,'验收')""").fetchone() == (
+                    "[已隐藏]",
+                )
             assert call(url, "system/db-connect", {"mode": "demo"})["mode"] == "demo"
             print("postgres -> demo PASS")

@@ -129,7 +129,9 @@ function refresh() {
       );
       const verified = all.filter((r) => r.is_verified);
       const skills = verified.filter((r) => r.category_code === "SKILL");
-      const pool = skills.length ? skills : verified;
+      const pool = skills.length
+        ? skills
+        : verified.filter((r) => r.category_code !== "COURSE");
       const course = score(
         sum(courses, (r) => r.numeric_score * r.credits) /
           (sum(courses, (r) => r.credits) || 1),
@@ -447,7 +449,7 @@ function basic(s: Row, level: string) {
         full_name: s.full_name[0] + "**",
         student_no: s.student_no.slice(0, 4) + "****",
       }
-    : { full_name: "[匿名学生]", student_no: hidden };
+    : { full_name: "[匿名学生]", student_no: hidden, major_track: hidden };
 }
 function visible(mid: number, sid: number) {
   const t = state.tables,
@@ -690,7 +692,13 @@ function tune(id: number, b: Row, term: number) {
 
 function performanceSummary() {
   const t = state.tables;
-  // SQL's LEFT JOIN contributes one score per feedback event or one for an untouched recommendation.
+  const counts = new Map<number, Row>();
+  for (const f of t.rec_feedback_log) {
+    const events = counts.get(f.rec_id) ?? {};
+    const key = f.action_type.toLowerCase() + "_cnt";
+    events[key] = (events[key] ?? 0) + 1;
+    counts.set(f.rec_id, events);
+  }
   const groups = new Map<string, Row>();
   for (const r of t.rec_result) {
     const { config_name } = one(t.rec_weight_config, "config_id", r.config_id);
@@ -701,7 +709,6 @@ function performanceSummary() {
         config_name,
         total_recommendations: 0,
         points: 0,
-        n: 0,
         impression_cnt: 0,
         click_cnt: 0,
         favorite_cnt: 0,
@@ -709,17 +716,16 @@ function performanceSummary() {
         dismiss_cnt: 0,
       });
     const g = groups.get(key)!;
-    const events = t.rec_feedback_log.filter((f) => f.rec_id === r.rec_id);
     g.total_recommendations++;
-    g.points += r.total_score * (events.length || 1);
-    g.n += events.length || 1;
-    for (const f of events) g[f.action_type.toLowerCase() + "_cnt"]++;
+    g.points += r.total_score;
+    for (const [key, count] of Object.entries(counts.get(r.rec_id) ?? {}))
+      g[key] += count;
   }
   return [...groups.values()]
     .sort((a, b) => a.target_type.localeCompare(b.target_type))
-    .map(({ points, n, ...g }) => ({
+    .map(({ points, ...g }) => ({
       ...g,
-      avg_total_score: round(points / n),
+      avg_total_score: round(points / g.total_recommendations),
       ctr_pct: g.impression_cnt
         ? round((100 * g.click_cnt) / g.impression_cnt)
         : null,

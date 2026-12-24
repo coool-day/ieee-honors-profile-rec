@@ -471,7 +471,7 @@ export default function Modeling() {
           />
           <span className="muted">
             {mode === "CDM"
-              ? "19 实体 + 7 带属性联系"
+              ? "26 实体（19 核心 + 7 关联实体）"
               : mode === "PDM"
                 ? "26 物理表 + mv_student_profile_wide"
                 : "26 逻辑表"}

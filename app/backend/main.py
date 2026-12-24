@@ -280,6 +280,8 @@ def cards(db, mentor_id: int):
     )
     for row in rows:
         level = db.levels(mentor_id, row["student_id"])["BASIC_PROFILE"]
+        if level == "HIDDEN":
+            row["major_track"] = "[已隐藏]"
         if level != "FULL":
             row["full_name"] = (
                 row["full_name"][:1] + "**" if level == "MASKED" else "[匿名学生]"

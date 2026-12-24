@@ -79,14 +79,22 @@ def check(browser, url):
 
     page.goto(url + "#/student")
     expect(page.locator(".graphs canvas")).to_have_count(2)
-    page.wait_for_function("""() => drawn.has('2025-SPRING') && drawn.has('2025-FALL')
+    page.wait_for_function("""() => drawn.has('2025 春季') && drawn.has('2025 秋季')
         && [...drawn].some(t => String(t).includes('94.14'))""")
+    page.evaluate("drawn.clear()")
+    click("年级排名")
+    page.wait_for_function("() => drawn.has('3') && drawn.has('1')")
+    assert page.evaluate(r"() => ![...drawn].some(t => /^\d+\.\d+$/.test(t))")
     click("学科竞赛")
     cards = page.locator("article")
     expect(cards).to_have_count(4)
     expect(cards.nth(0)).to_contain_text("美国大学生数学建模竞赛")
     expect(cards.nth(1)).to_contain_text("ICPC")
+    expect(cards.first).to_contain_text("国际级")
     cards.nth(0).get_by_text("不感兴趣").click()
+    toast = page.locator(".toast")
+    expect(toast).to_be_visible()
+    assert toast.bounding_box()["y"] > 800
     cards.nth(1).get_by_text("收藏").click()
     click("重算推荐")
     expect(cards.nth(0)).to_contain_text("ICPC")
@@ -111,7 +119,11 @@ def check(browser, url):
     expect(grades).to_contain_text("[已隐藏]")
     navigate("admin")
     expect(logs).to_have_count(1)
-    expect(logs).to_contain_text("BASIC:FULL|GRADES:HIDDEN")
+    expect(logs).to_contain_text("学籍 · 完整可见　成绩 · 隐藏")
+    conversion = page.locator("section").filter(has_text="推荐转化效果")
+    expect(conversion.locator("th")).to_have_text(
+        ["方向", "平均分", "曝光", "点击", "点击率", "投递率"]
+    )
     benchmark = page.locator(".benchmark")
     expect(benchmark).to_contain_text("静态参考数据")
     expect(benchmark).to_contain_text("当前为 GitHub Pages 静态演示参考数据")
@@ -132,13 +144,29 @@ def check(browser, url):
     page.locator("tr").filter(has_text="陆明远").get_by_text("审批").click()
     click("确认审批")
     expect(pending).to_have_text("1")
+    page.get_by_text("审批", exact=True).click()
+    page.locator('[name="audit_status"]').select_option("REJECTED")
+    expect(page.locator('[name="approved_score"]')).to_be_disabled()
+    assert page.locator(".dialog form").evaluate(
+        "form => !new FormData(form).has('approved_score')"
+    )
+    click("确认审批")
+    expect(pending).to_have_text("0")
     click("刷新画像宽表")
     page.get_by_text("画像刷新完成 · 6 人").wait_for()
     navigate("student")
     expect(page.locator(".chips")).to_contain_text("PostgreSQL")
     click("标签申报")
     expect(page.locator("tbody")).to_contain_text("通过")
-    print("Edge pending 2 -> 1 | verified tag + wide refresh 6 PASS")
+    expect(page.locator(".seg button")).to_have_text(
+        ["课程 · 3", "技能 · 5", "竞赛 · 1", "科研 · 10"]
+    )
+    expect(page.locator(".tree")).to_contain_text("算法设计与分析（荣誉）")
+    click("技能 · 5")
+    expect(page.locator(".tree")).to_contain_text("PostgreSQL")
+    print(
+        "Edge pending 2 -> 1 -> 0 | reject without score + 4 tag groups + wide refresh 6 PASS"
+    )
 
     def test_svg(route):
         response = route.fetch()

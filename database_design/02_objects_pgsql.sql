@@ -64,7 +64,8 @@ skill_agg AS (
         ROUND(
             COALESCE(
                 AVG(st.proficiency_score) FILTER (WHERE tc.category_code = 'SKILL' AND st.is_verified),
-                AVG(st.proficiency_score) FILTER (WHERE st.is_verified),
+                -- 课程成绩已有独立维度，不作为缺少技能标签时的替代分数。
+                AVG(st.proficiency_score) FILTER (WHERE st.is_verified AND tc.category_code <> 'COURSE'),
                 0.00
             ),
             2
@@ -256,30 +257,46 @@ JOIN tag_category tc ON tc.category_id = tt.category_id;
 
 -- 视图 2：推荐效果转化分析视图（按目标类型与权重配置统计曝光/点击/收藏/投递/忽略率）
 CREATE OR REPLACE VIEW v_rec_performance_summary AS
+WITH feedback AS (
+    SELECT
+        rec_id,
+        COUNT(*) FILTER (WHERE action_type = 'IMPRESSION') AS impression_cnt,
+        COUNT(*) FILTER (WHERE action_type = 'CLICK')      AS click_cnt,
+        COUNT(*) FILTER (WHERE action_type = 'FAVORITE')   AS favorite_cnt,
+        COUNT(*) FILTER (WHERE action_type = 'APPLY')      AS apply_cnt,
+        COUNT(*) FILTER (WHERE action_type = 'DISMISS')    AS dismiss_cnt
+    FROM rec_feedback_log
+    GROUP BY rec_id
+),
+summary AS (
+    SELECT
+        rr.target_type,
+        rwc.config_name,
+        COUNT(DISTINCT rr.rec_id) AS total_recommendations,
+        ROUND(AVG(rr.total_score), 2) AS avg_total_score,
+        CAST(COALESCE(SUM(f.impression_cnt), 0) AS BIGINT) AS impression_cnt,
+        CAST(COALESCE(SUM(f.click_cnt), 0) AS BIGINT)      AS click_cnt,
+        CAST(COALESCE(SUM(f.favorite_cnt), 0) AS BIGINT)   AS favorite_cnt,
+        CAST(COALESCE(SUM(f.apply_cnt), 0) AS BIGINT)      AS apply_cnt,
+        CAST(COALESCE(SUM(f.dismiss_cnt), 0) AS BIGINT)    AS dismiss_cnt
+    FROM rec_result rr
+    JOIN rec_weight_config rwc ON rwc.config_id = rr.config_id
+    LEFT JOIN feedback f ON f.rec_id = rr.rec_id
+    GROUP BY rr.target_type, rwc.config_name
+)
 SELECT
-    rr.target_type,
-    rwc.config_name,
-    COUNT(DISTINCT rr.rec_id) AS total_recommendations,
-    ROUND(AVG(rr.total_score), 2) AS avg_total_score,
-    COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'IMPRESSION') AS impression_cnt,
-    COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'CLICK')      AS click_cnt,
-    COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'FAVORITE')   AS favorite_cnt,
-    COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'APPLY')      AS apply_cnt,
-    COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'DISMISS')    AS dismiss_cnt,
-    ROUND(
-        100.0 * COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'CLICK')
-        / NULLIF(COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'IMPRESSION'), 0),
-        2
-    ) AS ctr_pct,
-    ROUND(
-        100.0 * COUNT(rfl.feedback_id) FILTER (WHERE rfl.action_type = 'APPLY')
-        / NULLIF(COUNT(DISTINCT rr.rec_id), 0),
-        2
-    ) AS apply_rate_pct
-FROM rec_result rr
-JOIN rec_weight_config rwc ON rwc.config_id = rr.config_id
-LEFT JOIN rec_feedback_log rfl ON rfl.rec_id = rr.rec_id
-GROUP BY rr.target_type, rwc.config_name;
+    target_type,
+    config_name,
+    total_recommendations,
+    avg_total_score,
+    impression_cnt,
+    click_cnt,
+    favorite_cnt,
+    apply_cnt,
+    dismiss_cnt,
+    ROUND(100.0 * click_cnt / NULLIF(impression_cnt, 0), 2) AS ctr_pct,
+    ROUND(100.0 * apply_cnt / NULLIF(total_recommendations, 0), 2) AS apply_rate_pct
+FROM summary;
 
 -- 视图 3：导师视角的学生公开画像卡片视图（依据 ALL_MENTORS 与默认权限自动脱敏/隐藏）
 CREATE OR REPLACE VIEW v_mentor_student_public_card AS
@@ -1217,7 +1234,8 @@ BEGIN
              WHEN v_vis_basic = 'MASKED' THEN (LEFT(v_stu.full_name, 1) || '**')::VARCHAR(60)
              ELSE v_stu.full_name END,
         v_stu.grade_year,
-        v_stu.major_track,
+        CASE WHEN v_vis_basic = 'HIDDEN' THEN '[已隐藏]'::VARCHAR(60)
+             ELSE v_stu.major_track END,
         CASE v_vis_grades
             WHEN 'FULL'   THEN TO_CHAR(v_stu.cumulative_gpa, 'FM90.00')
             WHEN 'MASKED' THEN CASE WHEN v_stu.cumulative_gpa >= 3.70 THEN 'GPA>=3.70 (脱敏分段)' ELSE 'GPA<3.70 (脱敏分段)' END

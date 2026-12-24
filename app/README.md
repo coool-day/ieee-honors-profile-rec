@@ -64,7 +64,7 @@ $psql = if ($env:IEEE_PG_BIN) { Join-Path $env:IEEE_PG_BIN 'psql.exe' } else { '
 
 **关于 03 的兼容性**　PostgreSQL 18.6 会对验证段 (d)、(e)、(f) 的 CALL 子查询参数返回 `0A000 cannot use subquery in CALL argument`。请在空表中选用以下一种方式，避免重复插入。两种方式都直接读取原文件，不改动源 SQL 或数据库对象。
 
-- 默认的 `seed_pg.py` 只载入初始化段，保留两个待审申请，调用原过程生成两期累计快照和全班当期推荐。
+- 默认的 `seed_pg.py` 只载入初始化段，保留两个待审申请，在同一事务中暂存秋季成绩、获奖与科研记录，生成春季快照后恢复记录，再生成秋季累计快照和全班当期推荐。两期共用初始标签。
 - 如需执行 03 的完整七组验证，最后一行改为 `.\app\.venv\Scripts\python.exe .\app\seed_pg.py --verify`。工具在同一事务先求出 CALL 中的整数 ID，再调用原过程，并打印分组查询行数。此路径会审批一张申请、生成陆明远的推荐、写入示例反馈与访问日志并隐藏 GPA，对应原验证脚本的最终状态。
 
 ## 构建与验收

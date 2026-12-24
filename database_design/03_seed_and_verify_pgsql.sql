@@ -143,6 +143,14 @@ INSERT INTO tag_definition (category_id, parent_tag_id, tag_code, tag_name, tag_
 ((SELECT category_id FROM tag_category WHERE category_code='RESEARCH'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_MPC'), 'RES_3PC_GRAPH', '三方安全计算图学习', 3, (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
 ((SELECT category_id FROM tag_category WHERE category_code='RESEARCH'), (SELECT tag_id FROM tag_definition WHERE tag_code='RES_LLM'), 'RES_LLM_AGENT', '多智能体协作推理',   3, (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501'));
 
+-- 课程标签（先建根节点，再引用其主键）
+INSERT INTO tag_definition (category_id, parent_tag_id, tag_code, tag_name, tag_level, created_by) VALUES
+((SELECT category_id FROM tag_category WHERE category_code='COURSE'), NULL, 'COURSE_FOUND', '核心课程', 1, (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501'));
+
+INSERT INTO tag_definition (category_id, parent_tag_id, tag_code, tag_name, tag_level, created_by) VALUES
+((SELECT category_id FROM tag_category WHERE category_code='COURSE'), (SELECT tag_id FROM tag_definition WHERE tag_code='COURSE_FOUND'), 'COURSE_ALGO_HONORS', '算法设计与分析（荣誉）', 2, (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501')),
+((SELECT category_id FROM tag_category WHERE category_code='COURSE'), (SELECT tag_id FROM tag_definition WHERE tag_code='COURSE_FOUND'), 'COURSE_DB_SYS', '数据库系统', 2, (SELECT admin_id FROM academic_admin WHERE staff_no='ADM202501'));
+
 -- 10. 学生、导师、课题、竞赛标签关联
 INSERT INTO student_tag (student_id, tag_id, source_type, proficiency_score, is_verified, verified_at) VALUES
 ((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PYTORCH'),  'MENTOR_ENDORSED', 90.0, TRUE, NOW()),
@@ -194,6 +202,22 @@ INSERT INTO competition_tag (competition_id, tag_id, tag_weight) VALUES
 INSERT INTO tag_audit_request (student_id, tag_id, claimed_score, evidence_desc, evidence_url, audit_status) VALUES
 ((SELECT student_id FROM student WHERE student_no='2024010001'), (SELECT tag_id FROM tag_definition WHERE tag_code='SKILL_PG_DB'), 93.0, '独立完成IEEE荣誉班学生画像与推荐系统PostgreSQL 3NF建模及物化视图/存储过程开发。', 'https://gitee.com/ieee-honor/lab4-demo', 'PENDING'),
 ((SELECT student_id FROM student WHERE student_no='2025010006'), (SELECT tag_id FROM tag_definition WHERE tag_code='COMP_ALGO'),   78.0, '通过新生算法选拔赛并完成LeetCode周赛前15%证明。', 'https://example.org/cert/2025010006', 'PENDING');
+
+-- 两份课程认证按荣誉算法课成绩核定，审核触发器写入已认证的 student_tag。
+INSERT INTO tag_audit_request (student_id, tag_id, claimed_score, evidence_desc)
+SELECT s.student_id, td.tag_id, r.numeric_score, '荣誉课程成绩：' || c.course_name
+FROM student_course_record r
+JOIN course c ON c.course_id = r.course_id
+JOIN student s ON s.student_id = r.student_id
+JOIN tag_definition td ON td.tag_code = 'COURSE_ALGO_HONORS'
+WHERE c.course_code = 'IEEE201' AND s.student_no IN ('2024010001', '2025010006')
+ORDER BY s.student_id;
+
+UPDATE tag_audit_request
+SET audit_status = 'APPROVED',
+    reviewer_user_id = (SELECT user_id FROM academic_admin WHERE staff_no='ADM202501')
+WHERE tag_id = (SELECT tag_id FROM tag_definition WHERE tag_code='COURSE_ALGO_HONORS')
+  AND audit_status = 'PENDING';
 
 -- 12. 推荐权重配置（3 类目标各 1 套默认启用权重）
 INSERT INTO rec_weight_config (config_name, target_type, w_tag_match, w_academic_gpa, w_competition, w_research, w_feedback_adj, is_active, updated_by) VALUES

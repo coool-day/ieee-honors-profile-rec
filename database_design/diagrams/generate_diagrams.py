@@ -218,7 +218,7 @@ def network(cdm):
         (top + 2) * G,
         0 if cdm else 1,
         "概念数据模型  /  CDM" if cdm else "物理数据模型  /  PDM",
-        "19 个核心实体     +     7 个带属性联系     /     E-R"
+        "26 实体（19 核心 + 7 关联实体） / E-R"
         if cdm
         else f"PostgreSQL 18     /     {len(M['tables'])} 张 3NF 表     +     1 个物化视图     /     {len(M['foreign_keys'])} 条外键",
     )
